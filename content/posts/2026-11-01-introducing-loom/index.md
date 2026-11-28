@@ -1,7 +1,7 @@
 ---
 title: "Introducing loom: A Zero-Dependency Sandboxed Leaf-Agent CLI for Reproducible Multi-Agent Workflows"
 date: "2026-11-01T12:00:00.000-05:00"
-lastmod: "2026-11-28T11:30:00.000-05:00"
+lastmod: "2026-11-28T18:00:00.000-05:00"
 math: true
 categories:
   - "news"
@@ -18,13 +18,8 @@ tags:
   - "Go"
   - "CLI"
   - "Google Colab"
-  - "Antigravity"
-  - "Gemini"
-  - "Anthropic"
   - "Ollama"
-  - "HIPAA"
   - "PHI"
-  - "IBSI-SUV"
   - "Radiomics"
   - "Reproducibility"
 cover:
@@ -36,243 +31,256 @@ aliases:
   - /nexus-loom/
   - /2026/11/01/introducing-loom/
   - /projects/loom/
-description: "Introducing loom (v0.5.0, adding per-model context budgets, google-agent-platform-openai, turn-cap notices, --context-pack and recoverable path escapes), a dependency-free Go stdlib single-agent CLI with workspace and --tools/glob confinement, shared-workspace per-file locking, background ML job tools (job_start/wait/log), shell-less run_readonly (git/glab), multi-turn context piping (loom.context.v1), loom serve persistent file-bus loop mode (pkg/filebus), hard budgets, --phi local-model confinement, and hidden-test IBSI radiomics verification with nexus-lite (v0.5.0)."
+description: "loom v0.5.0 is a Go standard-library CLI that runs one budgeted, traced coding agent per task with a machine-readable contract, and nexus-lite turns several of them into a multi-agent team."
 ---
 
-Today we are releasing **[loom](https://github.com/choilab-jefferson/nexus.loom)** (`v0.5.0`, MIT License), a small, zero-dependency (**Go 1.22+ standard library only**) single-agent CLI engineered to execute bounded coding or scientific tasks per run as an unattended leaf worker—either in one-shot bounded mode or in persistent file-bus loop mode (`loom serve`).
+**[loom](https://github.com/choilab-jefferson/nexus.loom)** (`v0.5.0`, MIT) is a small single-agent CLI written in Go (standard library only, no third-party modules). One call runs one bounded task for an unattended worker: it talks to a model, runs the tools the model asks for inside a workspace, stops on hard budgets, and reports a JSON result, a trace and an exit code. It can run one-shot or stay alive as a worker on a shared file bus (`loom serve`).
 
-Across our open-source computational oncology stack, each layer has a distinct responsibility:
-- **[qradiomics](/qradiomics/)** (`v0.9.9`, [PyPI](https://pypi.org/project/qradiomics/)) provides the domain-specific Python CLI (`qr`) and atomic library for DICOM/RTSTRUCT conversion, pair manifests (`qr select validate`), pure-Python `rtools` set as the default extraction engine everywhere (`qradiomics.feature.rtools`, simultaneously supporting IBSI-1 and legacy `rtools` features with `pyradiomics`/`pysera` strictly opt-in) & **IBSI-SUV v3.1** PET normalization, deformable registration (`sitk`, `plastimatch`, `elastix`), longitudinal contour QC (`qr longitudinal`), 3D shape biomarkers (`AHSN`, `spic6` cMCF, solid-core remodeling), packaged Nextflow execution (`qr workflow run --executor nextflow`), and survival/ML benchmarking (`qr bench`).
-- **[medimage](/posts/2026-08-04-introducing-medimage/)** teaches those quantitative imaging workflows through a 13-chapter zero-setup Google Colab curriculum.
-- **[nexus-lite](/nexus-lite/)** (`v0.5.0`, [PyPI: `pip install nexus-lite`](https://pypi.org/project/nexus-lite/)) provides the zero-server multi-agent orchestration kernel (dependency-free stdlib PTYs `nexus_lite.pty` with `pty ls`/`attach` and Google Drive FUSE `/tmp` socket fallback, file-native Bus `nexus_lite.filebus` + rebuildable `lite.db` index & Unix-datagram `bus wait`, 3-tier memory `stm`/`mtm`/`ltm`, `agent run` & `LoomAdapter.serve()` loop orchestration, `ballot` voting, `xrun`-parity detached `job` `--mem-max`/`--notify`/roots index & ledger primitives, parallel swarms, role pipelines, and zero-preinstall Colab/sandbox compute).
-- **`loom` (`nexus.loom` `v0.5.0`) is the deterministic leaf-worker binary**: one agent, one bounded task via `-p`/`run` (or composable multi-turn piping via `loom.context.v1` stdin/stdout), plus persistent `loom serve` loop mode over a shared Nexus file bus via pure Go-stdlib `pkg/filebus` (zero SQLite), strict workspace and capability/glob confinement (`--tools`, `--read-glob`/`--write-glob`), allowlisted command execution with timeout clamping (`--max-cmd-timeout`), background ML job tools (`job_*`), shell-less `run_readonly` (`git`/`glab`), hard budgets + tool-result compaction (`--max-tool-result-bytes`, `--keep-tool-results`), and a resumable JSONL trace—with **zero external runtime dependencies**, **zero implicit host-state reads**, and **zero configuration files**.
+loom is deliberately **not** an orchestrator. In our stack each layer has one job:
 
-- **Repository:** [github.com/choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom) · **Version:** `v0.5.0` · **License:** MIT
-- **Prebuilt Releases:** [github.com/choilab-jefferson/nexus.loom/releases](https://github.com/choilab-jefferson/nexus.loom/releases) (`loom-linux-amd64`, `loom-linux-arm64`, `loom-darwin-arm64`, `loom-darwin-amd64` + SHA-256 `checksums.txt`)
-- **Python Installer (via `nexus-lite` on PyPI):** `pip install nexus-lite && nexus-lite loom install`
-- **Interactive Google Colab Notebooks Featuring `loom`:**
-  - **Loom Multi-Agent, 93-Test IBSI Radiomics & Remote Compute (`loom_multi_agent_colab.ipynb`):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/loom_multi_agent_colab.ipynb)
-  - **Nexus-Lite Core Primitives + Cell 9 Loom Verification (`nexus_lite_colab_demo.ipynb`):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/nexus_lite_colab_demo.ipynb)
-  - **QRadiomics + MedImage Suite + Demo 7 Loom IBSI Suite (`qradiomics_medimage_colab_demo.ipynb`):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb)
+| Layer | Project | Job |
+| :--- | :--- | :--- |
+| Domain tools | **[qradiomics](/qradiomics/)** (`qr`) and **[medimage](/posts/2026-08-04-introducing-medimage/)** | Radiomics, DICOM, shape biomarkers, and a 13-chapter Colab course |
+| Multi-agent environment | **[nexus-lite](/nexus-lite/)** | File bus, wake-up, detached jobs, ledgers, orchestration, team roles |
+| Single agent worker | **loom** | One sandboxed agent run with a contract |
 
-### What's New in `v0.5.0`
+- **Repository:** [github.com/choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom) · **Releases:** [binaries for linux and darwin (amd64, arm64) with `checksums.txt`](https://github.com/choilab-jefferson/nexus.loom/releases) · **Contract:** [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md)
+- **Colab notebooks that use loom:** [Loom + IBSI suite](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/loom_multi_agent_colab.ipynb) · [Core primitives](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/nexus_lite_colab_demo.ipynb) · [QRadiomics + MedImage](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb)
 
-`v0.5.0` focuses on long-running agent runs that must stay inside a model's context window and recover from tool mistakes instead of stopping.
+## How a loom run works
 
-- **Per-model budgets:** `--model-config PATH` / `LOOM_MODEL_CONFIG` and `--reserve-tokens N` set context and output limits per model. Provider-reported `prompt_tokens` now drives pre-send compaction, with an optional `keep_recent_tokens` window and one compact-and-retry when a provider reports a context overflow. Traces gain `run_start.budgets`, `turn_start.context_tokens_used_for_decision` and `compaction` events (`reason: "threshold"` or `"overflow"`).
-- **New provider and request knobs:** `google-agent-platform-openai` reaches partner and open models through Google Agent Platform's OpenAI-compatible endpoint, `LOOM_EXTRA_BODY` merges a JSON object into OpenAI-compatible chat requests, and `LOOM_GENERATION_CONFIG` merges into Gemini `generationConfig`, for the sampling and thinking settings a model card prescribes. `tools/providerprobe` sends one provider-layer request with one tool and no agent loop.
-- **Turn-cap notices:** `--turn-warning W` (default `5`) and a final-turn notice are appended to the conversation without changing the frozen prefix, and appear as `turn_notice` trace events. `--no-turn-notices` disables both.
-- **Context packs:** `--context-pack F` injects an IKB context-pack text file (or stdin with `-`) into the cached prompt prefix.
-- **Recoverable errors:** a file-tool path outside the workspace, or a write through a symlink, is now a recoverable `path_escape` (the model gets a tool error and the run continues; `--phi` mode keeps it fatal with exit `2`). Consecutive tool errors no longer abort a run by default; the opt-in `--max-consecutive-tool-errors N` restores a limit. A second identical failing tool call gets a recovery hint.
-- **Better results on `max_turns_exhausted`:** `TaskResult` carries `partial_output`, `partial_output_turn`, `last_error`, `turns_used` and `max_turns`, and `tool_result` trace events include `is_error` and `consecutive_errors`.
-- **Read tool fixes:** `read_file` and `search` count lines like `wc -l`, strip `\r` on CRLF files and append a `[loom: ...]` footer with the total line count, newline status and a `continue with start_line=K` hint.
+One loom call is one user turn. The caller owns the prompt loop and the history.
 
-**Companion version.** `loom v0.5.0` works with **[nexus-lite](/nexus-lite/) `v0.5.0`**. Loop mode needs loom `v0.4.0` or newer, but the `nexus-lite` installer still pins loom `0.4.0` by default, so use `nexus-lite loom install --version 0.5.0`.
+![A frozen prefix and the prompt go to the model, loom runs tool calls in the workspace, compaction runs before each send, and the run ends in a result, trace and context file](images/loom-run-loop.svg)
 
----
+1. **Frozen prefix.** The system prompt, the sorted tool schemas, `AGENTS.md` (if found) and an optional context pack are hashed once. The hash must not change during the run, so provider prompt caches stay valid.
+2. **Tool loop.** The model answers or asks for tools. loom runs each call and feeds the observation back. The 13 built-in tools are `read_file`, `list_dir`, `search`, `edit_file`, `write_file`, `run_command`, `run_readonly`, `job_start`, `job_status`, `job_log`, `job_wait`, `job_kill` and `escalate`. Which of them the model sees is decided by your flags, not by the prompt.
+3. **Compaction.** Before every send, old tool results are folded when the context nears the budget. One provider overflow triggers one compact-and-retry.
+4. **Stop.** The run ends on `end_turn` (exit `0`), a budget limit (`4`), the model calling `escalate` (`3`), a failure (`1`), a harness or policy error (`2`) or an interrupt (`130`). loom writes a `TaskResult`, a JSONL trace and, if asked, an updated `loom.context.v1` file.
 
-## Why `loom`? The Bounded Leaf-Worker Philosophy
+## What the sandbox does and does not do
 
-Full interactive coding terminals (`agy`, `claude`, `opencode`) excel at open-ended interactive sessions, but unattended multi-agent pipelines in Google Colab, CI runners, and hospital HPC clusters also require a **hermetic, single-shot leaf worker** that obeys strict operational contracts:
+Be precise about the boundary. loom confines its **file tools**: they resolve symlinks and refuse paths outside `--workspace` or the `--read-glob` / `--write-glob` patterns. `run_command` runs only allowlisted `argv` prefixes (`--allow-cmd`), never through a shell, and rejects interpreter eval flags (`python -c`).
 
-1. **Zero Dependencies (Go Standard Library Only) & Zero Host-State Leakage**: `loom` compiles to a single static binary with no third-party Go modules (`go.mod` has zero `require` directives), no Node/Python runtime dependencies, no background daemon, and no interactive TTY prompts. In `v0.5.0`, `loom` reads **no implicit host Nexus state**—the caller owns all context via the prompt, `task_slice.context_files`, or explicit `--context-in` / `--context-out` (`loom.context.v1`) files.
-2. **Workspace Sandbox, Capability/Glob Confinement, Safe Edits & `run_readonly`**: File tools (`read_file`, `search`, `edit_file`, `write_file`) resolve symlinks, refuse paths escaping `--workspace` or deny globs, and support fine-grained `--tools`, `--read-glob` / `--write-glob` confinement (recoverable `path_not_allowed` / `tool_not_available` observations, terminating repeated refusals at `--max-disallowed-tool-requests` with `constraint_failure`). `edit_file` applies unique multi-block replacements (preserving CRLF/BOM) and returns a unified diff, while `write_file` enforces a SHA-256 stale-write guard against unread or externally modified files. `run_command` executes only explicitly allowlisted `argv` prefixes (`--allow-cmd`, computed as $\text{global} \cap \text{agent} \cap \text{task}$) with `--max-cmd-timeout` clamping (default `300s`), never invokes a shell (`sh -c`), and rejects interpreter eval flags (`python -c`, `node -e`). For read-only inspection without write/command access, `constraints.readonly_commands` enables shell-less `run_readonly` (`git` and `glab` allowlist, mutually exclusive with `allow_commands` and write tools).
-3. **Composable Multi-Turn Context Piping (`loom.context.v1`) & Tool-Result Compaction**: Each `loom` invocation answers one bounded turn, while `--context-out` and `--context-in` serialize and restore `loom.context.v1` JSON over files or Unix pipes (`-` for stdin/stdout)—allowing callers to chain turns across different providers (`anthropic` → `gemini` → `ollama`) or inspect and prune history between turns. To keep multi-turn prompts compact, `--max-tool-result-bytes` caps each tool output (default `16384`, preserving head+tail) and `--keep-tool-results K` retains only the last `K` tool results verbatim (`[loom:elided ...]` stubs for older turns) alongside prompt-cache breakpoints on the latest tool result.
-4. **Hard Budgets, Detached Background ML Jobs (`job_*`) & Structured Exit Codes**: Every invocation is bounded by turn (`--max-turns`), token (`--max-total-tokens`, `--max-output-tokens`), tool-call (`--max-tool-calls`), and wall-clock (`--deadline`) budgets. For long ML training runs or sweeps that exceed `run_command` timeouts, `job_start`, `job_status`, `job_log`, `job_wait`, and `job_kill` manage allowlisted background jobs in `<workspace>/.loom/jobs/` (persisting across `loom resume` and optionally surviving run exit via `detach: true`). When a run finishes or hits a boundary, `loom` emits a structured exit code and JSON summary that **[nexus-lite](/nexus-lite/)** maps directly to retry, escalation, or provider fallback logic.
-5. **Clinical `--phi` Local-Only Confinement & Secret Scrubbing**: Passing `--phi` enforces strict local-only model execution (refusing non-local cloud API endpoints). API keys (`*_API_KEY`, `*TOKEN*`) are automatically scrubbed from child-process environments and redacted from all error streams and traces.
-6. **Shared-Workspace Per-File Locking (`flock`) & Atomic Checkpointing**: Multiple `loom` workers can run concurrently on subtasks using distinct `--trace` files (each guarded by a non-blocking kernel `flock` with zero stale lock files) and **may now share a single `--workspace`**, coordinated by exclusive per-file advisory `flock` locks inside `write_file` and `edit_file`. Every turn is atomically checkpointed to `<trace>.ckpt` for instant `loom resume <trace>`.
-7. **Persistent File-Bus Loop Mode (`loom serve` & `pkg/filebus`, New in `v0.4.0`)**: `loom serve --bus-dir DIR --name ID` keeps a single `loom` worker alive across turns through a shared Nexus file-bus directory—with no TTY, no stdin, no chat UI, and no SQLite dependency (`pkg/filebus` is pure Go stdlib). It registers `sess/<ID>.json` heartbeats, wakes immediately on Unix datagrams (with adaptive poll fallback), reads its inbox only at turn boundaries, persists `state/<ID>.context.json` (`loom.context.v1`) across restarts, handles `loom.task`/`loom.prompt`, `loom.inject`, `loom.extract` (`blob/<requester>/<id>.json` + SHA-256), `loom.resume`, and `loom.stop`, and advertises `loop_mode` in `loom capabilities --json`.
+That is not a container. **The globs and the workspace do not confine children started by `run_command` or `job_start`**, which run with your user's file permissions and can read or write anything you can. Since `v0.5.0`, a file-tool path escape is a recoverable tool error, and the operating-system sandbox around loom (container, VM, restricted user) is the hard boundary. The exception is `--phi`, where an escape is fatal (exit `2`). With an empty `--allow-cmd` list, `run_command` and the job tools are not exposed to the model at all.
 
----
+What loom reads on its own is also small but not zero. No configuration file is required, and loom reads no Nexus memory state. Optional inputs are `AGENTS.md` auto-loading (walks up from the workspace to the git root; `--no-agents-md` turns it off), a `~/.config/nexus/tokens.env` key fallback if that file exists, the `NEXUS_SENSITIVITY=phi` environment variable (which turns on PHI mode), and `LOOM_*` variables.
 
-## Installation & 60-Second Quickstart
+## Why loom
 
-### Install via `nexus-lite` (PyPI), Prebuilt Release, or Go Source
+Interactive terminals such as `agy`, `claude` and `opencode` are good for open-ended sessions. Unattended pipelines in Colab, CI and HPC also need a worker with a contract:
+
+1. **Standard library only.** One static binary, no daemon, no TTY prompts. `go.mod` has zero `require` lines.
+2. **Safe edits.** `edit_file` applies unique multi-block replacements and returns a unified diff. `write_file` refuses to overwrite a file the run has not read, using a SHA-256 stale-write guard. `constraints.readonly_commands` enables a shell-less `run_readonly` for `git` and `glab` inspection.
+3. **Hard budgets.** `--max-turns`, `--max-total-tokens`, `--max-output-tokens`, `--max-tool-calls` and `--deadline`, each with a defined exit code. Background `job_*` tools handle ML runs that outlive a command timeout.
+4. **Composable context.** `--context-out` and `--context-in` serialize the conversation as `loom.context.v1`, a plain JSON file you can trim, redact or hand to a different provider.
+5. **Local-only mode.** `--phi` refuses non-local model endpoints. API keys (`*_API_KEY`, `*TOKEN*`) are scrubbed from child environments, and error messages and the traced `argv` of commands are redacted.
+6. **Parallel and resumable.** Workers may share one `--workspace` (per-file `flock` in the write tools) as long as each has its own `--trace`. Every turn is checkpointed, so `loom resume <trace>` continues an interrupted run.
+
+## Install and 60-second quickstart
 
 ```bash
-# Option 1: Install via nexus-lite (PyPI) - downloads & SHA-256-verifies ~/.local/bin/loom
-pip install nexus-lite
-nexus-lite loom install --version 0.5.0   # nexus-lite v0.5.0 still pins loom 0.4.0 by default
+# Option 1: via nexus-lite (downloads and SHA-256-verifies ~/.local/bin/loom).
+# The installer's default pin is loom 0.4.0, so ask for 0.5.0 explicitly.
+pip install nexus-lite && nexus-lite loom install --version 0.5.0
 
-# Option 2: Download checksum-verified prebuilt binary directly (e.g., Linux amd64 for Colab)
+# Option 2: checksum-verified prebuilt binary (Linux amd64 shown)
 curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/loom-linux-amd64
 curl -fsSL -o checksums.txt https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/checksums.txt
 grep loom-linux-amd64 checksums.txt | sed 's/loom-linux-amd64/loom/' | sha256sum -c -
 chmod +x loom && ./loom version
 
-# Option 3: Build from Go 1.22+ source (zero external dependencies)
-git clone https://github.com/choilab-jefferson/nexus.loom.git
-cd nexus.loom && make build   # produces ./bin/loom
+# Option 3: Go
+go install github.com/choilab-jefferson/nexus.loom/cmd/loom@latest
 ```
 
-### 60-Second CLI Usage, Context Piping & Persistent Loop Mode (`v0.5.0`)
-
 ```bash
-# 1. Offline smoke test (no model, no network, no API key)
-loom -p "hello" --provider mock --json
-
-# 2. Local model via Ollama (`ollama serve` running locally or on a Colab GPU)
+loom -p "hello" --provider mock --json                  # offline smoke test, no key, no network
 loom -p "Add unit tests for foo()" --workspace ./work --provider ollama
-
-# 3. Hosted model with an allowlisted test command, command timeout clamp, and turn budget
 export ANTHROPIC_API_KEY=sk-...
-loom -p "Fix the failing edge case in discretise.py" \
-  --workspace ./work \
-  --provider anthropic \
-  --allow-cmd "pytest -q" \
-  --max-cmd-timeout 60s \
-  --max-turns 8 \
-  --trace run.jsonl \
-  --json
-
-# 4. Multi-turn conversation piping across providers (loom.context.v1 via stdin/stdout `-`)
-loom -p "Draft discretise.py with IBSI fixed_bin_width" --provider anthropic --context-out - \
-  | loom -p "Now add edge-case tests for exact bin boundaries" --provider gemini --context-in - --context-out ctx.json
-
-# 5. Persistent file-bus loop mode (since v0.4.0, no TTY / no SQLite)
-loom serve --bus-dir .nexus/bus --name loom-a1 --workspace ./work \
-  --provider anthropic --allow-cmd "pytest -q" \
-  --max-turns 20 --max-wall 2h --idle-timeout 30m
+loom -p "Fix the failing edge case in discretise.py" --workspace ./work --provider anthropic \
+  --allow-cmd "pytest -q" --max-cmd-timeout 60s --max-turns 8 --trace run.jsonl --json
+# one conversation across providers
+loom -p "Draft discretise.py" --provider anthropic --context-out - \
+  | loom -p "Add edge-case tests" --provider gemini --context-in - --context-out ctx.json
+# persistent worker on a file bus
+loom serve --bus-dir .nexus/bus --name loom-a1 --workspace ./work --provider anthropic --allow-cmd "pytest -q"
 ```
 
-The default `--provider auto` selects the first configured key among `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` / `GOOGLE_API_KEY`, or `OPENAI_API_KEY`, falling back to a reachable local Ollama server (`OLLAMA_HOST`, default `127.0.0.1:11434`).
+`--provider auto` (the default) picks the first configured key among `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` / `GOOGLE_API_KEY` and `OPENAI_API_KEY`, then falls back to a reachable local Ollama server.
 
----
+## Build your own harness on loom
 
-## Providers, CLI Flags & Structured Exit Codes
+loom was designed as a contract-first leaf. The supported integration surface is [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md): `schema_version` is `1`, changes are additive, and consumers must ignore unknown keys. Nothing here requires nexus-lite. It is one harness that uses this surface, and yours can too. loom leaves verification, memory editing, routing and policy to the harness.
 
-### Supported Model Providers
+**1. Task JSON in.** A minimal task file, then run it. These examples were run with loom `v0.5.0` and the mock provider.
 
-| Provider (`--provider`) | Default Model (`--model` / `LOOM_MODEL`) | Credential / Endpoint |
-| :--- | :--- | :--- |
-| `auto` *(default)* | Provider default | First available key (`ANTHROPIC` → `GEMINI` → `OPENAI`) else local `ollama` |
-| `gemini` | `gemini-3.8-flash` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
-| `anthropic` | `claude-sonnet-5-5` | `ANTHROPIC_API_KEY` |
-| `openai` | `gpt-4o-mini` | `OPENAI_API_KEY` |
-| `ollama` | `qwen3:4b` (`qwen3.5:4b-mlx` on macOS) | `OLLAMA_HOST` (default `http://127.0.0.1:11434`) |
-| `google-agent-platform` | Platform default | `NEXUS_GCP_PROJECT` + `NEXUS_GOOGLE_AGENT_API_KEY` |
-| `google-agent-platform-openai` *(new in `v0.5.0`)* | Partner/open MaaS models, e.g. `openai/gpt-oss-120b-maas` | Same project/location (`NEXUS_GCP_PROJECT`, `NEXUS_GCP_LOCATION`), key sent as `x-goog-api-key` |
-| `typesafe` | Provider default | `TYPESAFE_API_KEY` |
-| `mock` | Scripted offline responder | None (offline deterministic smoke testing) |
-
-Query live model IDs available to your credentials at any time with:
+```json
+{"task_id": "demo-1", "instruction": "hello", "constraints": {"max_turns": 4}}
+```
 
 ```bash
-loom models --provider gemini --json
+loom run --task-file task.json --workspace work --provider mock --json --trace t.jsonl --context-out ctx.json
 ```
 
-### Core CLI Flags & Subcommands (`v0.5.0`)
+`constraints` also takes `max_total_tokens`, `allow_commands`, `tools`, `read_globs`, `write_globs`, `readonly_commands`, `pass_env`, `keep_tool_results` and more (see the contract). `seed_files`, `error_trace`, `system_prompt`, `repo_summary` and `context_in` / `context_out` are top-level keys.
 
-| Flag / Command | Purpose |
-| :--- | :--- |
-| `-p "<prompt>"` / `loom run --task-file task.json` | Execute a one-shot prompt or structured JSON task specification |
-| `loom serve --bus-dir <dir> --name <id>` | Run persistent file-bus loop mode (`--max-turns`, `--max-agent-turns`, `--max-wall`, `--idle-timeout`, `--on-job-exit notify\|turn`, `--report-to`) with zero TTY or SQLite (`pkg/filebus`) |
-| `--workspace <dir>` | Confine all file reads, edits, writes, and searches to `<dir>` (symlinks resolved; shared workspaces coordinate via per-file `flock`) |
-| `--tools <a,b>`, `--read-glob <G>`, `--write-glob <G>`, `--max-disallowed-tool-requests <N>` | Expose only listed built-in tools, confine file tools to workspace globs (recoverable refusal), and abort repeated refusals with `constraint_failure` |
-| `--context-in <file\|->`, `--context-out <file\|->` | Read/write multi-turn `loom.context.v1` conversation history JSON (supports `-` for Unix pipes across providers) |
-| `--allow-cmd "<prefix>"` | Allowlist a command prefix for `run_command` and `job_*` (repeatable; empty by default) |
-| `--max-cmd-timeout <S\|duration>` | Clamp `run_command` / `job_wait` timeout per call (default `300s`; supports durations like `10m` or `LOOM_MAX_CMD_TIMEOUT`) |
-| `--max-tool-result-bytes <N>`, `--keep-tool-results <K>` | Cap per-tool result bytes (default `16384`, head+tail) and retain only the last `K` tool results verbatim (`[loom:elided ...]` compaction) |
-| `--pass-env NAME[,PREFIX*]` | Pass extra environment variables to `run_command` children (ML vars like `PYTHONPATH`, `CUDA_*`, `HF_HOME` pass by default; secrets require exact name) |
-| `--no-agents-md` (`LOOM_NO_AGENTS_MD=1`) | Disable automatic loading of `<workspace>/AGENTS.md` into the system prompt |
-| `--max-turns`, `--max-total-tokens`, `--max-output-tokens`, `--max-tool-calls`, `--deadline` | Hard execution budgets per invocation |
-| `--model-config PATH` (`LOOM_MODEL_CONFIG`), `--reserve-tokens N`, `--max-context-tokens N` | *(new in `v0.5.0`)* Per-model context and output budgets from a JSON file (template: `examples/models.example.json`); precedence is flag, then task spec, then file, then `LOOM_MAX_OUTPUT_TOKENS` / `LOOM_MAX_CONTEXT_TOKENS`, then default. Invalid files exit `2` at startup |
-| `--max-consecutive-tool-errors N` | *(new in `v0.5.0`)* End with `tool_error_strikes` (exit `1`) after `N` consecutive tool errors, with an in-band warning at `N-1`. Default `0` means unlimited |
-| `--turn-warning W`, `--no-turn-notices` | *(new in `v0.5.0`)* Append a warning `W` turns before the cap (default `5`, `0` disables it) and a final-turn notice; `--no-turn-notices` turns both off |
-| `--context-pack F` | *(new in `v0.5.0`)* Inject an IKB context-pack text file (`-` = stdin) into the cached prompt prefix, e.g. `ikb search ... --format context-pack \| loom -p '<task>' --context-pack -` |
-| `--phi` | Enforce local-only model endpoints for PHI/HIPAA workloads |
-| `--trace <file.jsonl>`, `--json` | Write per-turn JSONL execution trace and emit machine-readable final result |
-| `job_start` / `job_status` / `job_log` / `job_wait` / `job_kill` & `run_readonly` | Built-in tools for allowlisted background ML jobs (`.loom/jobs/`, optional `detach: true`) and shell-less read-only `git`/`glab` inspection (`constraints.readonly_commands`) |
-| `loom resume <trace.jsonl>` | Resume an interrupted (`130`) run from its atomic `<trace>.ckpt` checkpoint |
-| `loom capabilities --json` | Emit the machine-readable contract (available tools, providers, exit codes, `loop_mode`, version) |
+**2. TaskResult out.** The process exit code equals `exit_code`:
 
-### Deterministic Exit Code Contract
+```json
+{"schema_version":1,"exit_code":0,"status":"success","output":"mock task complete","turns":1,"prefix_hash":"c1bf99...","compactions":0,"run_id":"fd422f59a3d4b3b1","usage":{"prompt_tokens":616,"completion_tokens":0,"total_tokens":616},"files_changed":{"added":[],"modified":[],"deleted":[],"truncated":false},"user_turn":1,"cumulative_usage":{"prompt_tokens":616,"completion_tokens":0,"total_tokens":616},"context_path":"ctx.json"}
+```
 
-| Exit Code | Policy Constant | Meaning & Orchestrator Action |
+`files_changed` (workspace-relative paths) is the field a verifier wants. On exit `3` loom prints an `EscalationPayload` instead: `reason`, `attempts`, `last_error`, optional `patch` and `branch`, `cloud_eligible` and a `task_slice` that you can hand to a stronger model or a human.
+
+**3. Exit codes.** Branch on them:
+
+| Code | Meaning | Typical harness action |
 | :---: | :--- | :--- |
-| `0` | `policy.ExitOK` | Task completed within turn and token budgets (`ok`) |
-| `1` | `policy.ExitTaskFail` | Task failure: provider error, `max_turns` exhausted, `tool_error_strikes` (only when `--max-consecutive-tool-errors` is set), or `constraint_failure` (`task_failure`) |
-| `2` | `policy.ExitHarnessErr` | Fatal harness/config error, missing key, lock collision, or `PolicyViolationError` (`harness_or_policy_error`) |
-| `3` | `policy.ExitEscalate` | Structured `escalation_required` JSON payload emitted on stdout (`escalation_required`) |
-| `4` | `policy.ExitBudget` | Token, wall-clock deadline, or tool-call budget exhausted (`budget`) |
-| `130` | `policy.ExitInterrupted` | `SIGINT` / `SIGTERM`; resumable via `loom resume <trace>` (`interrupted`) |
+| `0` | Success (`ok`) | Verify `files_changed` with your own tests |
+| `1` | Task failure: provider error, `max_turns`, `constraint_failure` | Retry on another provider with `--context-in` |
+| `2` | Harness or policy error, bad flags | Fix the call; do not retry blindly |
+| `3` | The model called `escalate` | Send `task_slice` to a stronger model or a person |
+| `4` | Token, deadline or tool-call budget exhausted | Raise the budget or split the task |
+| `130` | Interrupted | `loom resume <trace>` |
 
----
-
-## Orchestrating `loom` from `nexus-lite v0.5.0` in Google Colab & Remote Compute
-
-While `loom` is intentionally a single-agent CLI, **[nexus-lite](/nexus-lite/)** (`v0.5.0`, on [PyPI](https://pypi.org/project/nexus-lite/)) turns `loom` into a multi-agent team (`Orchestrator → Workers → Reviewer`) via `nexus_lite.loom` and `nexus_lite.demos.loom_multi_agent`, drives long-lived `loom serve` workers directly over the shared file bus via `LoomAdapter.serve()` (`LoomLoop`: `task`, `inject`, `extract`, `resume`, `stop`), turns `loom` into a FIFO bus-driven team agent via `nexus-lite agent run analyst -- loom -p ... --context-in '{context_in}' --context-out '{context_out}'` (automatically promoting `loom.context.v1` state across bus messages), and can ship `loom` workflows to remote Colab or sandbox runtimes with zero pre-installation via `nexus_lite.compute`.
-
-### 1. Explicit SHA-256 Installer, Subprocess Adapter & File-Bus Loop Mode (`nexus_lite.loom`)
+**4. A complete loop in 20 lines.** This provider-agnostic Python harness was run with the mock provider (success path). The retry and escalation branches are the contract's documented behaviour.
 
 ```python
+import json, subprocess, sys
+
+def run_loom(task, provider, ctx_in=None, ctx_out="ctx.json"):
+    json.dump(task, open("task.json", "w"))
+    cmd = ["loom", "run", "--task-file", "task.json", "--workspace", "work",
+           "--provider", provider, "--json", "--trace", "run.jsonl", "--context-out", ctx_out]
+    if ctx_in:
+        cmd += ["--context-in", ctx_in]
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    return p.returncode, json.loads(p.stdout)       # exit 3 prints the EscalationPayload itself
+
+task = {"task_id": "t1", "instruction": "Write discretise.py", "constraints": {"max_turns": 8}}
+rc, out = run_loom(task, "mock")
+if rc == 1:                                          # task failure: retry elsewhere, same context
+    rc, out = run_loom(task, "mock2", ctx_in="ctx.json")
+if rc == 3:                                          # model asked for a handoff
+    print("escalate:", out["reason"], out["task_slice"])
+elif rc == 0:
+    print("changed:", out["files_changed"])
+else:                                                # 4 budget, 130 interrupted, 2 harness error
+    sys.exit(rc)
+```
+
+**5. Trace events.** `--trace` writes one JSON object per line (mode `0600`, append-only). Event types are `run_start`, `turn_start`, `compaction`, `stop`, `tool_call`, `tool_result`, `policy_violation_recovered`, `escalation_required`, `checkpoint`, `turn_notice` and exactly one `done`. Argument values are never traced, only an `args_hash` (plus the redacted `argv` of commands). The last line of the run above, verbatim:
+
+```json
+{"exit_code":0,"run_id":"fd422f59a3d4b3b1","schema_version":1,"status":"success","t":"done","tool_errors_total":0,"turns":1,"usage":{"prompt_tokens":616,"completion_tokens":0,"total_tokens":616},"wall_ms":0}
+```
+
+**6. Feature gating.** `loom capabilities --json` returns the tools, providers, exit codes and `default_models` the installed binary supports. Its `loop_mode` entry, verbatim:
+
+```json
+{"bus_format": "nexus.filebus", "bus_version": 1, "command": "loom serve --bus-dir DIR --name ID", "kinds": ["loom.task", "loom.prompt", "loom.inject", "loom.extract", "loom.stop", "loom.resume", "loom.result", "loom.extracted", "loom.state", "job"]}
+```
+
+**7. A file-bus host.** `loom serve` speaks a language-neutral protocol: one JSON file per message, written by temp file plus rename, so a Python or Go program needs only its standard library. A host sends `loom.task` (or `loom.prompt`), `loom.inject`, `loom.extract`, `loom.resume` and `loom.stop`, and receives `loom.result`, `loom.extracted`, `loom.state` and `job` messages. The bus layout and message schema are in the nexus-lite [file-bus spec](https://github.com/choilab-jefferson/nexus.lite/blob/main/docs/specs/file-bus.md), and section 13 describes an external runner that creates a bus directory per task, launches `loom serve` and keeps its own policy gates.
+
+**8. Go embedding.** The Go packages are importable (`engine.RunTask`, a one-method `providers.Provider`, `pkg/filebus`). The contract versions only the JSON surfaces, so treat the Go API as possible but not stable.
+
+## loom + nexus-lite as a multi-agent environment
+
+| | **loom** | **nexus-lite** |
+| :--- | :--- | :--- |
+| Role | One sandboxed agent worker | The environment around the workers |
+| Provides | Bounded run, tool confinement, trace, resume, `loom serve` | File bus, wake-up, cursors, `agent run`, detached jobs with `--notify`, ledgers, ballots, team roles, compute shipping |
+| Leaves out | Sub-agents and orchestration | Running a model's tool calls safely |
+
+![One shared bus directory with a human lead, a planner harness, two loom workers and CLI runners around it](images/bus-topology.svg)
+
+Every participant reads and writes the same bus directory, which can sit on a VM, a sandbox or a Colab Drive mount. A `loom serve` worker registers a session file, wakes on the same signals as other participants, reads its inbox between turns and answers with `loom.result` messages. Background jobs report through the shared `job` message kind, whether they were started by `nexus-lite job start --notify` or by loom's own `job_start`. nexus-lite also ships a team protocol (lead, planner, builder, runner) in its `nexus-agent-team` skill; the roles and the rule that approvals come from the human lead are described in the [nexus-lite post](/posts/2026-10-28-introducing-nexus-lite/#team-roles).
+
+Two ways to make loom a bus member from nexus-lite:
+
+```python
+import os
 from nexus_lite import loom
 from nexus_lite.loom import probe, LoomAdapter
 
-# Explicitly install a checksum-verified loom binary (~/.local/bin/loom) if missing.
-# nexus-lite v0.5.0 still pins loom 0.4.0 by default, so ask for 0.5.0.
 if not probe().available:
-    loom.install_loom(version="0.5.0")
-
-# Discover binary availability, version (>= 0.1.0), and JSON capabilities (including loop_mode)
-status = probe()
-print(f"Loom available: {status.available}, version: {status.version}")
-
-# One-shot bounded prompt with strict environment allowlisting
-adapter = LoomAdapter()
-result = adapter.run_prompt(
-    "Implement fixed_bin_width(values, width, minimum) in discretise.py",
-    provider="auto",
-)
-print(result.status, result.ok, result.returncode)
-
-# Persistent file-bus loop mode (examples/loom_loop_mode.py; requires loom v0.4.0+)
-with adapter.serve("./bus", "worker", provider="mock", workspace="./work") as loop:
-    t1 = loop.task("Summarise persistent loom context in one sentence.")
+    os.environ["LOOM_BIN"] = str(loom.install_loom(version="0.5.0"))   # ~/.local/bin may not be on PATH
+bus, work = os.path.abspath("bus"), os.path.abspath("work")             # loom serve starts inside the workspace
+os.makedirs(work, exist_ok=True)
+with LoomAdapter().serve(bus, "worker", provider="mock", workspace=work) as loop:
+    loop.task("Summarise persistent loom context in one sentence.")
     loop.inject("Remember: the project codename is BLUEBIRD.")
-    t2 = loop.task("What is the project codename?")
-    ctx = loop.extract("context")
+    loop.task("What is the project codename?")
     loop.stop("done")
 ```
 
-### 2. Multi-Agent Team vs. Single-Agent Baseline with 93 Hidden IBSI Radiomics Acceptance Tests
+The second is a command agent, `nexus-lite agent run NAME --shell 'loom -p "$(cat)" ... --context-in {context_in} --context-out {context_out}'`, shown in full in the nexus-lite post. Both were run with the mock provider.
 
-In [`notebooks/loom_multi_agent_colab.ipynb`](https://github.com/choilab-jefferson/nexus.lite/blob/main/notebooks/loom_multi_agent_colab.ipynb) (and in Cell 9 of `nexus_lite_colab_demo.ipynb` and Demo 7 of `qradiomics_medimage_colab_demo.ipynb`), `nexus-lite` benchmarks a multi-agent `loom` workflow against a single-agent `loom` baseline under strict anti-leakage rules:
-1. **Orchestrator (`loom`)**: Splits a multi-module specification into per-file worker assignments.
-2. **Parallel Workers (`loom`)**: Each worker writes its assigned Python module inside an isolated sandbox (`--workspace`).
-3. **External Hidden Test Suite**: The Python harness runs **hidden unit tests** stored outside the workspace sandbox (never shown to any agent in any prompt).
-4. **Advisory Reviewer (`loom`) & Targeted Rework**: If hidden tests fail, the reviewer receives only the failing test names and failure kinds (never the test source code or expected assertion values) and routes rework instructions back to the responsible worker (up to 2 rework rounds), with automatic retry, secret redaction (`redact()`), and cross-provider fallback (`anthropic` ↔ `gemini`).
+**Several workers on one bus.** The pattern is two or more named `loom serve` instances, for example `builder` and `reviewer`, each with its own workspace and tool limits, plus a verifier written as ordinary code. A tested multi-instance example is not published yet; the [nexus-lite repository](https://github.com/choilab-jefferson/nexus.lite) is where it will land, so this post describes the pattern and does not show code for it.
 
-### 3. Three Pluggable IBSI Radiomics Verification Suites (93 Hidden Tests, 12 Modules)
+For a medical imaging example (a planner, `qr` extraction runners and a reviewer on one bus), see the [nexus-lite post](/posts/2026-10-28-introducing-nexus-lite/#medical-imaging-use-case-coordinating-qr-over-the-bus).
 
-To benchmark coding agents on real quantitative medical imaging math—where off-by-one bin boundaries, slice-stacking inversions, or data leakage invalidate clinical studies—`nexus_lite.demos.loom_radiomics_tasks` includes three pluggable IBSI radiomics benchmark suites (`--task NAME[,NAME...]|all`) totaling **93 hidden unit tests** across **12 pure-stdlib modules**:
+## Providers, flags and exit codes
 
-| Task Name | Sandboxed Worker Modules | Hidden Tests | Hidden-Test Medical Physics & IBSI Edge Cases |
+| Provider (`--provider`) | Default model | Credential or endpoint |
+| :--- | :--- | :--- |
+| `auto` (default) | provider default | First key among Anthropic, Gemini, OpenAI, else local `ollama` |
+| `gemini`, `gemini-api` | `gemini-3.8-flash` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
+| `anthropic`, `anthropic-api` | `claude-sonnet-5-5` | `ANTHROPIC_API_KEY` |
+| `openai` | `gpt-4o-mini` | `OPENAI_API_KEY` (any OpenAI-compatible endpoint) |
+| `ollama` | `qwen3:4b` (`qwen3.5:4b-mlx` on macOS) | `OLLAMA_HOST`, default `http://127.0.0.1:11434` |
+| `google-agent-platform` | `gemini-3.8-flash` | `NEXUS_GCP_PROJECT` + `NEXUS_GOOGLE_AGENT_API_KEY` |
+| `google-agent-platform-openai` (new in `v0.5.0`) | partner and open models, for example `openai/gpt-oss-120b-maas` | same project and location, key sent as `x-goog-api-key` |
+| `typesafe` | `jev-latest` | `TYPESAFE_API_KEY` |
+| `mock`, `mock2` | scripted offline responders | none |
+
+`loom models --provider gemini --json` lists the model ids your credentials can use.
+
+| Flag or command | Purpose |
+| :--- | :--- |
+| `-p "<prompt>"`, `loom run --task-file task.json` | One-shot prompt or structured task |
+| `loom serve --bus-dir D --name ID` | Persistent worker (`--max-turns`, `--max-wall`, `--idle-timeout`, `--on-job-exit`, `--report-to`) |
+| `--workspace`, `--tools`, `--read-glob`, `--write-glob` | File-tool scope and exposed tools (not a confinement for commands) |
+| `--allow-cmd "<prefix>"`, `--max-cmd-timeout` | Command allowlist and timeout clamp |
+| `--context-in`, `--context-out`, `--context-pack` | Conversation files, and an IKB context pack in the cached prefix |
+| `--max-turns`, `--max-total-tokens`, `--deadline` and friends | Hard budgets |
+| `--model-config`, `--reserve-tokens` | Per-model context and output budgets |
+| `--phi`, `--no-agents-md` | Local-only endpoints; no `AGENTS.md` auto-load |
+| `--trace`, `--json`, `loom resume`, `loom capabilities --json` | Trace, result, resume, contract |
+
+The README and [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md) list every flag.
+
+## What's new in v0.5.0
+
+The [v0.5.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/tag/v0.5.0) focuses on long runs that must stay inside a context window and recover from tool mistakes.
+
+- **Per-model budgets** (`--model-config`, `--reserve-tokens`), provider-reported token counts for compaction, and one compact-and-retry on a context overflow.
+- **`google-agent-platform-openai`**, `LOOM_EXTRA_BODY` and `LOOM_GENERATION_CONFIG` for sampling and thinking settings, and `tools/providerprobe`.
+- **Turn-cap notices** (`--turn-warning`, `--no-turn-notices`) that leave the frozen prefix unchanged.
+- **`--context-pack`** for an IKB context pack.
+- **Recoverable `path_escape`** (fatal only under `--phi`), unlimited consecutive tool errors by default, and extra `TaskResult` fields (`partial_output`, `last_error`, `turns_used`, `max_turns`).
+- **Read-tool footers** with the total line count and a `continue with start_line=K` hint.
+
+**Companion version.** loom `v0.5.0` pairs with [nexus-lite](/nexus-lite/) `v0.5.0`. Loop mode needs loom `v0.4.0` or newer.
+
+## Three IBSI radiomics verification suites
+
+`nexus_lite.demos.loom_radiomics_tasks` defines three pluggable benchmark tasks (`--task NAME[,NAME...]|all`) with **93 hidden unit tests** across 12 pure-stdlib modules. The tests live outside the workspace and never appear in any prompt. A reviewer agent sees only failing test names and failure kinds, and rework is bounded to two rounds.
+
+| Task | Worker modules | Hidden tests | Focus |
 | :--- | :--- | :---: | :--- |
-| **`radiomics-firstorder`** | `discretise.py`<br>`roi.py`<br>`moments.py`<br>`distribution.py` | **33** | • **IBSI Discretization**: `fixed_bin_width` ($\lfloor (x - \min)/w \rfloor + 1$, exact bin-edge goes to higher bin) & `fixed_bin_number` (maximum value clamped to $n_{\text{bins}}$)<br>• **3D ROI & Re-Segmentation**: Row-major mask extraction (rejecting `bool` as `int`), inclusive $[lo, hi]$ range filtering<br>• **First-Order Statistics**: Population variance ($1/n$), zero-variance skewness/kurtosis handling, $\log_2$ Shannon entropy, and P10–P90 robust MAD (`rMAD`) |
-| **`radiomics-texture`** | `glcm.py`<br>`glcm_features.py`<br>`glrlm.py`<br>`glrlm_features.py` | **34** | • **Mask-Aware 2D GLCM**: Symmetric normalized co-occurrence across $0^\circ, 45^\circ, 90^\circ, 135^\circ$ (only in-mask pairs), joint max, energy, contrast, homogeneity, entropy, correlation, autocorrelation<br>• **Mask-Aware 2D GLRLM**: Maximal contiguous run lengths per angle, SRE, LRE, GLNU, RLNU, Run Percentage ($N_r / N_p$), LGRE, HGRE |
-| **`radiomics-stats`** | `icc.py`<br>`fdr.py`<br>`standardise.py`<br>`cindex.py` | **26** | • **Reproducibility & Multiple Testing**: Two-way mixed consistency $\text{ICC}(3,1)$ and Benjamini–Hochberg monotone FDR $q$-values (preserving original feature order)<br>• **Leakage-Safe Modeling**: Train-only z-score (`fit_zscore` / `apply_zscore`) and Harrell's survival concordance index ($C$-index) with censoring and tie rules |
+| `radiomics-firstorder` | `discretise`, `roi`, `moments`, `distribution` | 33 | IBSI fixed bin width and number, 3D ROI extraction and re-segmentation, first-order statistics |
+| `radiomics-texture` | `glcm`, `glcm_features`, `glrlm`, `glrlm_features` | 34 | Mask-aware 2D GLCM and GLRLM across four angles and their features |
+| `radiomics-stats` | `icc`, `fdr`, `standardise`, `cindex` | 26 | ICC(3,1), Benjamini-Hochberg FDR, train-only z-scoring, Harrell's C-index |
 
-*(For full DICOM PET **IBSI-SUV v3.1** standardization—including `BW`, `LBM`, `LBMJAMES128`, `LBMJANMA`, `IBW`, `BSA`, `START`/`ADMIN` decay, and frame-duration $t_{\text{ave}}$ scan-start reconstruction—see **[qradiomics](/qradiomics/) `v0.9.9`**'s native `qradiomics.io.dicom.pet_suv` engine.)*
+Two notes on what is runnable:
 
-Run the `loom` radiomics multi-agent benchmarks and zero-preinstall remote compute bundle locally or in Google Colab:
+- `python examples/loom_radiomics.py --providers mock` is an **offline scripted run**. loom's mock provider cannot call tools, so scripted in-process agents write the files and loom is never called. It checks the harness, not a model.
+- The **live-provider path is currently broken** with loom `v0.5.0`: `nexus_lite/demos/loom_multi_agent.py` passes `--no-stm`, which loom removed in `v0.2.3` (`flag provided but not defined: -no-stm`). The one documented set of real runs used loom `v0.2.0`. Wait for an upstream fix before relying on it.
 
-```bash
-# Offline deterministic smoke run across all 3 IBSI suites (93 hidden tests, zero API keys required)
-python examples/loom_radiomics.py --providers mock
-
-# Live multi-agent benchmark on IBSI statistics with Anthropic + Gemini fallback
-python examples/loom_radiomics.py --task radiomics-stats --providers anthropic,gemini --json-out stats_run.json
-
-# Run via module entrypoint on texture features
-python -m nexus_lite.demos.loom_multi_agent --task radiomics-texture --providers anthropic,gemini
-
-# Run persistent file-bus loop mode from Python (mock or live provider)
-python examples/loom_loop_mode.py
-
-# Run zero-preinstall remote compute + Loom multi-agent verification over a Colab tunnel
-python examples/remote_compute_and_loom.py
-```
+For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.9` (`qradiomics.io.dicom.pet_suv`).
 
 ---
 
