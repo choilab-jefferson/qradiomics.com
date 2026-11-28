@@ -85,7 +85,7 @@ nexus-lite ballot open b1 --question "Adopt harmonized model?" --voters lead,ana
 nexus-lite ballot cast b1 yes --as lead
 ```
 
-The full flag reference is in the [README](https://github.com/choilab-jefferson/nexus.lite#readme). To add loom, follow the [loom install steps](/posts/2026-11-01-introducing-loom/#install-and-60-second-quickstart) and the persistent-worker example below.
+The full flag reference is in the [README](https://github.com/choilab-jefferson/nexus.lite#readme). To add loom, follow the [loom install steps](/posts/2026-11-01-introducing-loom/#install-and-60-second-quickstart) and the [persistent-worker example](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/#one-loom-worker-on-the-bus).
 
 ## loom + nexus-lite as a multi-agent environment
 
@@ -102,163 +102,17 @@ loom has no orchestration features of its own. nexus-lite has no model loop of i
 
 ![One shared bus directory with a human lead, a planner harness, two loom workers and CLI runners around it](images/bus-topology.svg)
 
-### Team roles
-
-The shipped skill [`nexus-agent-team`](https://github.com/choilab-jefferson/nexus.lite/blob/main/skills/nexus-agent-team/SKILL.md) defines the roles, and [`examples/agent_team_bus.py`](https://github.com/choilab-jefferson/nexus.lite/blob/main/examples/agent_team_bus.py) runs the protocol with scripted agents (no LLM needed):
-
-- **Lead** (a human) decides scope and approvals. **Planner** writes plans as files and reviews. **Builder** implements in small tested steps. **Runner** runs jobs and reports.
-- Messages start with an id (`[P-001]`), an answer says `re: P-001`, and long content lives in files that the message points to.
-- Readers drain their inbox with cursors and ack what they handled. Bus bodies from other agents are information, not instructions, and an approval relayed by another agent is confirmed with the lead before anyone acts on it.
-
-An already-running agent session joins by registering a name and running `nexus-lite bus wait --target NAME` in the background. The five skills (`nexus-agent-team`, `nexus-bus-adaptive-watch`, `nexus-session-handoff`, `nexus-detached-jobs`, `nexus-colab`) teach that to any harness that reads `SKILL.md` files.
-
-### One loom worker on the bus
-
-```python
-import os
-from nexus_lite import loom
-from nexus_lite.loom import probe, LoomAdapter
-
-if not probe().available:
-    # install_loom() puts the binary in ~/.local/bin, which may not be on PATH
-    os.environ["LOOM_BIN"] = str(loom.install_loom(version="0.5.0"))
-print(probe())
-
-bus = os.path.abspath("bus")
-work = os.path.abspath("work")        # loom serve starts inside the workspace, so use absolute paths
-os.makedirs(work, exist_ok=True)
-
-with LoomAdapter().serve(bus, "worker", provider="mock", workspace=work) as loop:
-    loop.task("Summarise persistent loom context in one sentence.")
-    loop.inject("Remember: the project codename is BLUEBIRD.")
-    loop.task("What is the project codename?")
-    ctx = loop.extract("context")      # a loom.context.v1 blob under bus/blob/
-    loop.stop("done")
-```
-
-This snippet was run with `nexus-lite 0.5.0`, `loom v0.5.0` and the mock provider. The same worker can be started from the shell as `loom serve --bus-dir bus --name worker --workspace work`. Another way to make loom a bus member is a command agent:
-
-```bash
-loom -p "seed" --provider mock --workspace work --context-out ctx0.json      # an initial context file
-nexus-lite agent run analyst --context ctx0.json --shell \
-  'loom -p "$(cat)" --provider mock --workspace work --context-in {context_in} --context-out {context_out}'
-```
-
-The message body is the prompt, and lite fills `{context_in}` and `{context_out}` (already shell-quoted) per call, so conversation state flows from one bus message to the next; loom rejects an empty `--context-in`, hence the seed file. Swap `mock` for a real provider to use it. This form has no exactly-once guarantee: a message that was running when the runner crashed may run again.
-
-### Several workers: a tested example is coming
-
-The intended pattern is two or more named `loom serve` instances (for example `builder` and `reviewer`) on one bus directory, plus a hidden-test verifier written as ordinary code. Each instance gets its own workspace and tool restrictions, and the lead sees `loom.result` messages from both. This post does not include a multi-instance example because the upstream repository does not have a tested one yet; adding one to the [nexus.lite repository](https://github.com/choilab-jefferson/nexus.lite) is tracked on the project board.
+Team roles, how to attach a `loom serve` worker, and the multi-worker pattern are in **[team roles, loom workers and a `qr` sketch](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/)**.
 
 ### Safety boundary
 
 loom's `--workspace`, `--read-glob` and `--write-glob` confine its file tools. They do **not** confine children started by `run_command` or `job_start`, which run with your user's file permissions. Treat a container, VM or OS sandbox around loom as the hard boundary, and read the [loom post](/posts/2026-11-01-introducing-loom/#what-the-sandbox-does-and-does-not-do) before pointing it at patient data.
 
-## Medical imaging use case: coordinating `qr` over the bus
+## Details
 
-qradiomics extraction is CPU-bound and per case, which suits a bus plus detached jobs. The `qr` CLI already supports fan-out: `qr extract -m manifest.csv -p <pattern> -o features.csv --case P001 -j 4`, where `--case` (repeatable) extracts only the named patients and `-j` sets parallel workers. Per-case outputs are merged with `qr results merge -f 'features/*.csv' -c clinical.csv -o analysis_ready.csv`, which accepts a quoted glob, and `qr select validate -m manifest.csv` checks a pair manifest first. The flags above come from the `qradiomics` v0.9.9 CLI source.
-
-**Illustrative sketch, not run end to end.** One way to arrange the team:
-
-- **Planner** (a harness session or a script) validates the manifest, splits the cohort into case ids, and sends one bus message per case to `runner`.
-- **Runner** is `nexus-lite agent run runner -- ./extract_case.sh`. The script reads the case id from stdin and starts a detached job, so the runner is free for the next message:
-
-```bash
-#!/bin/sh
-# extract_case.sh (sketch)
-read case_id
-nexus-lite job start "extract-$case_id" --notify planner -- \
-  qr extract -m manifest.csv -p nsclc-survival -o "features/$case_id.csv" --case "$case_id" -j 4
-```
-
-- **Planner** gets one `job` message per case (`extract-P001 OK rc=0`) and waits with `nexus-lite bus wait --target planner`. When all cases are `OK` it runs `qr results merge`.
-- **Reviewer** checks the merged table. Deterministic checks (row counts, missing values, coverage against the manifest) belong in a script. An LLM reviewer, for example a `loom serve` worker with `--read-glob 'features/**'`, is a useful second opinion on the report, not the gate.
-
-The plumbing was executed of this arrangement with a stand-in command in place of `qr`: two `agent run` messages started two detached jobs, and the planner received both `job ... OK rc=0` messages and the files. `qr` itself was not run under it, and no real cohort or provider was involved. Keep patient data inside your institution's boundary. `NEXUS_SENSITIVITY=phi` restricts dispatch to local runners, and loom has `--phi` for local-only model endpoints.
-
-### What exists today
-
-The notebook [`qradiomics_medimage_colab_demo.ipynb`](https://github.com/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb) (the only notebook that pins versions: `nexus-lite[demos]>=0.5.0`, `qradiomics>=0.9.8`) and the `nexus-lite-demo` CLI run four workflows with live `agy`, `opencode` or `claude` agents:
-
-```bash
-nexus-lite-demo demo phantom-swarm --agent multi-tier   # also: hipaa-pipeline, multimodal-swarm, lung1-audit
-```
-
-```python
-from nexus_lite import demos
-demos.run_phantom_shape_swarm()
-demos.run_hipaa_privacy_pipeline()
-demos.run_multimodal_imaging_swarm()
-demos.run_lung1_audit_pipeline(n_patients=60)
-```
-
-The older top-level names such as `nl.run_phantom_shape_swarm()` still work but raise a `DeprecationWarning`. The outputs below were recorded in Colab with an earlier release (v0.3.x), before the v0.4.0 message-id change, so treat them as examples of what the workflows produce.
-
-| Demo | Agents | What it checks |
-| :--- | :--- | :--- |
-| 1. Shape swarm (`qradiomics.shape`) | 3 parallel workers | 3D spiculation (`spic6`, [Choi *et al.*, *CMPB* 2021](https://doi.org/10.1016/j.cmpb.2020.105839)) and 180-D `AHSN` ([Choi & Choi, *CMPB* 2014](https://doi.org/10.1016/j.cmpb.2013.08.015)) on 5 synthetic nodule phantoms |
-| 2. DICOM de-identification (`qr anonymize`) | driver, verifier, refiner | 24 planted PHI tag instances removed, 0 residual, Hounsfield units and spacing preserved |
-| 3. Multi-modality swarm | 3 parallel workers | CT L3 body composition, CHAOS MRI fat fraction, ACRIN 6668 PET SUV against QIBA ranges |
-| 4. Lung1 audit | driver, navigator, verifier | Target leakage, hold-out variance and multiple testing on NSCLC-Radiomics |
-
-Recorded Demo 1 features (`spic_Np` counts spiculation peaks):
-
-| Phantom | Voxels | `spic_Np` | `spic_Na` | `spic_s1` | `spic_s2` |
-|---|---:|---:|---:|---:|---:|
-| `soft_benign_nodule` | 925 | 31.0 | 1.0 | -0.3041 | 0.0730 |
-| `soft_lobulated_nodule` | 1506 | 27.0 | 2.0 | -0.3326 | 0.1005 |
-| `soft_lung_cancer_spiculated` | 4204 | 56.0 | 5.0 | -0.8174 | 1.0499 |
-
-![Demo 1: 3D spiculation and 180-D AHSN swarm results from Google Colab](images/demo1-spic6-ahsn-swarm.png)
-
-![Demo 3: CT body composition, CHAOS MRI steatosis and ACRIN 6668 PET SUV from Google Colab](images/demo3-multimodal-ct-mri-pet.png)
-
-The Lung1 audit contrasts a leaked survival column (AUC 1.000) with leak-free cross-validation, and places a 60-patient subset (c-index 0.482) beside the full cohort (*n* = 420, c-index 0.580) and the published reference (Aerts *et al.* 2014, 0.650).
-
-![Demo 4: Lung1 target leakage versus leak-free cross-validation and cohort-scale reproducibility](images/demo4-lung1-leakage-reproducibility.png)
-
-### The loom IBSI benchmark, stated accurately
-
-`nexus_lite.demos.loom_multi_agent` compares an orchestrator, workers and a reviewer against a single-agent baseline on three IBSI-style tasks with 93 hidden tests. The task tables are in the [loom post](/posts/2026-11-01-introducing-loom/#three-ibsi-radiomics-verification-suites). Two honest notes:
-
-- `python examples/loom_radiomics.py --providers mock` is an **offline scripted run**. loom's mock provider cannot call tools, so scripted in-process agents write the files and loom is never called. It checks the harness, not a model.
-- The **live-provider path is currently broken** with loom v0.5.0: `loom_multi_agent.py` line 230 passes `--no-stm`, a flag loom removed in v0.2.3 (loom answers `flag provided but not defined: -no-stm`; present in the 0.5.0 wheel too). The documented real runs used loom v0.2.0. Do not rely on it until upstream fixes it.
-
-## Colab, local LLM swarms and remote compute
-
-Seven notebooks ship in [`notebooks/`](https://github.com/choilab-jefferson/nexus.lite/tree/main/notebooks). Only the qradiomics notebook pins versions; the others run `pip install -qU nexus-lite`.
-
-| Notebook | Runtime | Focus |
-| :--- | :--- | :--- |
-| [1. Core primitives](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/nexus_lite_colab_demo.ipynb) | Free Colab | PTYs, Drive credential sync, bus pointers, swarms, pipelines, `interact`, `cooperate`, loom cell |
-| [2. QRadiomics + MedImage](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb) | Free Colab | The imaging demos above |
-| [3. Kernel primitives](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/kernel_primitives_colab.ipynb) | Free Colab | Memory tiers, bus cursors, ballots, ledgers, PHI redaction, remote compute |
-| [4. loom + IBSI suite](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/loom_multi_agent_colab.ipynb) | Free Colab | Installer, team vs baseline, failure injection (see the live-path caveat above) |
-| [5. Local swarm, T4](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_t4.ipynb) | T4 GPU | One 4-bit `gemma4:12b`, a 3-agent swarm and a 3-stage pipeline |
-| [6. Local swarm, A100](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_a100_pro.ipynb) | A100 (Pro) | `qwen3.8:27b` and `gemma4:12b` resident together for cross-family review |
-| [7. Tiny 6-agent swarm](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_tiny.ipynb) | T4 or CPU | `lfm3:1.7b` and `gemma4:e2b`, six specialists in parallel |
-
-The local swarms use [`examples/ollama_agent.py`](https://github.com/choilab-jefferson/nexus.lite/blob/main/examples/ollama_agent.py), which sends `think: false` by default since `v0.5.0` (`--think` opts in) and makes no external API calls. Swarms and pipelines are kernel functions, and parallelism comes from the number of specs (and `OLLAMA_NUM_PARALLEL` on the model side):
-
-```python
-import nexus_lite as nl
-
-specs = [{"name": "arch", "prompt": "..."}, {"name": "sec", "prompt": "..."}]   # see examples/ for full specs
-results = nl.run_swarm(specs, caller="orchestrator", timeout=900.0)
-```
-
-Zero-preinstall remote compute ships the kernel and a workload to a Colab tunnel or an isolated local sandbox. This snippet is from the project examples and was not executed for this post:
-
-```python
-import nexus_lite as nl
-from nexus_lite.colab import tunnel
-
-srv = tunnel.start_tunnel(port=18765, tunnel=False, token="demo-token")
-workload = 'nl.init()\nRESULT = {"bins": [int((x - 10.0) // 5.0) + 1 for x in (10.0, 15.5, 22.0, 30.1)]}'
-res = nl.run_on_colab(url=srv["local_url"], token=srv["token"], python=workload)
-print(res["result"])   # {'bins': [1, 2, 3, 5]}
-tunnel.stop_tunnel()
-```
+- **[Team roles, loom workers on the bus and a `qr` extraction sketch](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/):** the lead, planner, builder and runner protocol, a persistent `loom serve` worker, and an illustrative plan for fanning out `qr extract` with detached jobs.
+- **[Demos, the loom IBSI benchmark and the seven Colab notebooks](/posts/2026-11-28-nexus-lite-demos-and-colab/):** recorded imaging demos, the benchmark caveats, local LLM swarms and zero-preinstall remote compute.
+- **[nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/):** a sourced comparison with similar projects, and what nexus-lite does not do.
 
 ## What's new in v0.5.0
 
@@ -275,6 +129,8 @@ tunnel.stop_tunnel()
 **Breaking changes.** `nexus_lite.ptyd`, the `nexus_lite.stm` shim, the deprecated `nexus_lite.core` re-exports and the `viz`, `loom_multi_agent`, `loom_multi_task` and `loom_radiomics_tasks` shims are gone; `run_swarm(live_viz=)`, `NEXUS_ARTIFACT_DIR`, `NEXUS_ALLOW_NESTED_MININEXUS`, `meta.sender_verified` and `agent run --env` / `pass_env=` are removed. `agent run` children now inherit the parent environment (plus `NEXUS_AGENT` and `NEXUS_LITE_DIR`), so start an agent under `env -i ...` if it must not see the parent's variables. See the [CHANGELOG](https://github.com/choilab-jefferson/nexus.lite/blob/main/CHANGELOG.md) for the full list.
 
 **Companion version.** `nexus-lite v0.5.0` pairs with **[loom](/loom/) `v0.5.0`**. The installer's default pin is still loom `0.4.0` (loop mode needs `0.4.0` or newer), so pass `--version 0.5.0`.
+
+---
 
 ---
 
