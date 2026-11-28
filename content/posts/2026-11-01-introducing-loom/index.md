@@ -68,6 +68,8 @@ What loom reads on its own is also small but not zero. No configuration file is 
 
 ## Why loom
 
+In one line: loom is one agent, nexus-lite is the coordination mechanism, and the policy sits above both. loom is a single-agent worker, so the nearest alternatives are other minimal coding-agent harnesses such as [pi](https://github.com/badlogic/pi-mono); the multi-agent neighbours are covered in the nexus-lite post. loom's niche is the contract around one run: hard budgets, a JSON result, a trace and an exit code, with a standard-library Go binary. A first, small comparison against pi (n=3 per cell, measured before two loom fixes) is in [nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/#early-runtime-comparison-loom-vs-pi). A note on the name: "loom" is a common name, and this one is [choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom), a Go single-agent worker, unrelated to other tools called Loom.
+
 Interactive terminals such as `agy`, `claude` and `opencode` are good for open-ended sessions. Unattended pipelines in Colab, CI and HPC also need a worker with a contract:
 
 1. **Standard library only.** One static binary, no daemon, no TTY prompts. `go.mod` has zero `require` lines.

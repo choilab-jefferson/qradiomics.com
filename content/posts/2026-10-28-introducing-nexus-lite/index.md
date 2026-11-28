@@ -37,6 +37,8 @@ description: "nexus-lite v0.5.0 is a dependency-free Python kernel that lets CLI
 
 ## Why nexus-lite
 
+nexus-lite is mechanism, not policy: independent primitives (bus, sessions, memory, ballots, a CAS with a step ledger, jobs, a PHI gate) with no scheduler, fixed roles or team composition in the core. Policy lives in the layer above, and the demos are example policies. Near neighbours differ in shape: MCP Agent Mail needs an HTTP server, Beads is a task graph, Claude Code agent teams are Claude only, and tmux launchers such as tutti need tmux. nexus-lite needs no server or tmux, drives vendor-neutral CLI agents, and adds research primitives for teams that must replay what happened. A sourced comparison, and what nexus-lite does not do, is in [nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/).
+
 Many agent frameworks wrap model APIs. nexus-lite goes the other way and coordinates existing CLI agents as processes, so a team can mix tools and vendors.
 
 | Design choice | What it means in practice |
