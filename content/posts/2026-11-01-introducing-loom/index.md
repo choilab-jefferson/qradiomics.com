@@ -68,7 +68,7 @@ What loom reads on its own is also small but not zero. No configuration file is 
 
 ## Why loom
 
-In one line: loom is one agent, nexus-lite is the coordination mechanism, and the policy sits above both. loom is a single-agent worker, so the nearest alternatives are other minimal coding-agent harnesses such as [pi](https://github.com/badlogic/pi-mono); the multi-agent neighbours are covered in the nexus-lite post. loom's niche is the contract around one run: hard budgets, a JSON result, a trace and an exit code, with a standard-library Go binary. A first, small comparison against pi (n=3 per cell, measured before two loom fixes) is in [nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/#early-runtime-comparison-loom-vs-pi). A note on the name: "loom" is a common name, and this one is [choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom), a Go single-agent worker, unrelated to other tools called Loom.
+In one line: loom is one agent, nexus-lite is the coordination mechanism, and the policy sits above both. loom is a single-agent worker, so the nearest alternatives are other minimal coding-agent harnesses such as [pi](https://github.com/badlogic/pi-mono); the multi-agent neighbours are covered in the nexus-lite post. loom's niche is the contract around one run: hard budgets, a JSON result, a trace and an exit code, with a standard-library Go binary. A small comparison of loom v0.5.0 against pi and mini-swe-agent (n=3 per cell, all three at ceiling) is in [nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/#runtime-comparison-loom-vs-pi-vs-mini-swe-agent). A note on the name: "loom" is a common name, and this one is [choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom), a Go single-agent worker, unrelated to other tools called Loom.
 
 Interactive terminals such as `agy`, `claude` and `opencode` are good for open-ended sessions. Unattended pipelines in Colab, CI and HPC also need a worker with a contract:
 
@@ -133,7 +133,7 @@ The code for making loom a bus member from nexus-lite (an adapter and a command 
 
 - **[Building a harness on loom](/posts/2026-11-28-loom-harness-integration/):** task JSON, `TaskResult`, exit codes, trace events, capabilities, the file-bus host and a complete Python loop.
 - **[loom v0.5.0 reference](/posts/2026-11-28-loom-reference/):** provider and flag tables, what changed in `v0.5.0`, and the three IBSI verification suites (93 hidden tests).
-- **[nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/):** similar projects and an early runtime comparison.
+- **[nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/):** similar projects and a three-runtime comparison (loom, pi, mini-swe-agent).
 
 For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.9` (`qradiomics.io.dicom.pet_suv`).
 
