@@ -1,7 +1,7 @@
 ---
-title: "nexus-lite and loom in Context: Similar Projects and an Early Runtime Comparison"
+title: "nexus-lite and loom in Context: Similar Projects and a Runtime Comparison"
 date: "2026-11-28T09:00:00.000-05:00"
-lastmod: "2026-11-28T09:00:00.000-05:00"
+lastmod: "2026-11-28T12:00:00.000-05:00"
 categories:
   - "news"
   - "research"
@@ -15,7 +15,7 @@ tags:
   - "Reproducibility"
   - "PHI"
   - "Google Colab"
-description: "Where nexus-lite sits among agent-mail, agent-team, task-graph and tmux-based tools, what is distinctive about it, and a small, caveated first comparison of loom against the pi coding agent."
+description: "Where nexus-lite sits among agent-mail, agent-team, task-graph and tmux-based tools, what is distinctive about it, and a small, caveated comparison of loom v0.5.0 against the pi and mini-swe-agent coding agents."
 ---
 
 This is a companion to the [nexus-lite](/posts/2026-10-28-introducing-nexus-lite/) and [loom](/posts/2026-11-01-introducing-loom/) posts. It keeps the positioning and benchmark material out of those two pages. Everything about other projects below was checked against their own repositories or documentation on 2026-11-28, and those projects change quickly, so treat it as a snapshot. Where we could not verify a claim, we left it out.
@@ -82,35 +82,45 @@ These are possible directions, not commitments, and any of them would be written
 - **A dependency-aware task list with a "ready now" query**, as in Beads and agent teams, on top of the existing bus and ledger.
 - **Per-agent git worktree isolation**, the default in tutti, as an option when several builders share a repository.
 
-## Early runtime comparison: loom vs pi
+## Runtime comparison: loom vs pi vs mini-swe-agent
 
-[pi](https://github.com/badlogic/pi-mono) is an open-source, minimal and extensible coding agent harness (MIT; the repository is the `pi-mono` monorepo, which also holds an LLM API layer and a TUI library). We ran the same tasks through loom and pi on four models to see whether runtime choice matters. This is a small first look, not a benchmark.
+We ran the same tasks through three runtimes on four models to see whether runtime choice matters. The runtimes are loom `v0.5.0`, [pi](https://github.com/badlogic/pi-mono) (an open-source, minimal and extensible coding agent harness, MIT, in the `pi-mono` monorepo) and [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) (MIT, a deliberately small agent from the SWE-agent team). mini-swe-agent is our simplicity baseline: in v2 its default configuration sends one bash tool through native tool calling (not a text bash-block parser), keeps a linear message history and has no compactor, so its context is observed, not managed. We used that configuration unchanged. For this bash-only runtime, a shell command that reads `data.txt` counts as the directed read step. This is a small look, not a benchmark.
 
 **Read these caveats first.**
 
 - **n = 3 per cell.** Treat the numbers as trends only.
-- **Measured on a pre-v0.5.0 loom build, before two fixes.** One was a `read_file` bug that showed a 3-line file as 4 lines (a phantom trailing line). The other was a consecutive-tool-error abort. Both are fixed in loom `v0.5.0`: `read_file` and `search` now count lines as `wc -l` does, without a phantom trailing line, and consecutive tool errors no longer abort a run by default (an opt-in limit remains). See the [loom releases](https://github.com/choilab-jefferson/nexus.loom/releases).
-- **A re-run on the fixed loom has not been done yet.**
-- **Compaction never triggered**, even at the 16k budget, so memory and compaction effects are unmeasured.
+- **The tasks are at ceiling.** They no longer separate the runtimes, so this post cannot say which runtime is better.
+- **Compaction was barely exercised.** No mini-swe-agent cell exceeded the 32k or 16k budget, so these tasks never fill the context. Only loom compacted (3 times, at its 32k flag).
 
-| Task | Model | loom pass | pi pass | Median tokens, loom / pi |
-| :--- | :--- | :---: | :---: | :---: |
-| Directive (6 steps) | DeepSeek | 3/3 | 3/3 | 37k / 52k |
-| | Gemini Flash | 3/3 | 3/3 | 8k / 12k |
-| | Gemma | 2/3 | 3/3 | 8k / 15k |
-| | GLM | 0/3 | 3/3 | 9k / 15k |
-| Long task, 32k budget | DeepSeek | 3/3 | 3/3 | 168k / 304k |
-| | Gemini Flash | 3/3 | 3/3 | 99k / 409k |
-| | Gemma | 3/3 | 3/3 | 107k / 982k |
-| | GLM | 3/3 | 3/3 | 756k / 572k |
-| Long task, 16k budget | Flash, GLM (6 runs) | 5/6 | 6/6 | GLM: 349k / 83k |
+**Setup.** 90 cells: 10 task and model pairs, 3 runtimes, 3 repetitions each. The task text, sandbox profile and checker were the same as in the earlier runs. Versions: loom `v0.5.0`, pi 1.6.0, mini-swe-agent 2.4.6 (with LiteLLM). Budgets: 25 turns for the directed task; 60 turns for the long task at a 32k context budget (loom `--max-context-tokens 32000`; pi a 48k window minus a 16k reserve); `long16` is the same long task at 16k. No model-config file was used.
 
-What the table does and does not say:
+**Results.** Each cell is passes out of 3, median tokens, median turns.
 
-- Pass rates are close except where the loom defects above bit. The GLM directive failures coincide with the `read_file` phantom-line bug.
-- loom used fewer median tokens in most cells. GLM is the exception (756k vs 572k on the long task, 349k vs 83k at 16k).
-- One model, Gemma, did not vote in either runtime, which points at model behaviour rather than the runtime.
-- We have not shown a runtime-versus-model difference beyond the loom defects. The fixed-loom re-run comes first.
+| task | model | loom v0.5.0 | pi 1.6.0 | mini-swe-agent 2.4.6 | earlier loom (pre-v0.5.0) |
+|---|---|---|---|---|---|
+| directed | GLM 5.2 | 3/3, 5k, 6 | 3/3, 12k, 7 | 3/3, 10k, 6 | 0/3 (read a 3-line file as 4 lines) |
+| directed | DeepSeek | 3/3, 6k, 5 | 3/3, 16k, 7 | 3/3, 14k, 8 | 3/4 |
+| directed | Gemma 4 | 3/3, 7k, 8 | 3/3, 14k, 9 | 3/3, 12k, 8 (format-error stop after finishing, 3 of 3) | 2/6 |
+| directed | Gemini 3.8 Flash | 3/3, 6k, 7 | 3/3, 11k, 7 | 3/3, 15k, 8 | 3/5 |
+| long | GLM 5.2 | 3/3, 83k, 10 | 3/3, 81k, 16 | 3/3, 140k, 17 | 3/3 |
+| long | DeepSeek | 3/3, 96k, 17 | 3/3, 28k, 7 | 3/3, 42k, 9 | 3/5 |
+| long | Gemma 4 | 3/3, 196k, 14 | 3/3, 291k, 12 | 3/3, 29k, 11 | 3/3 |
+| long | Gemini 3.8 Flash | 3/3, 103k, 18 | 3/3, 107k, 20 | 3/3, 198k, 25 | 3/5 |
+| long16 | GLM 5.2 | 3/3, 74k, 11 | 3/3, 76k, 14 | 3/3, 103k, 12 | 3/3 |
+| long16 | Gemini 3.8 Flash | 3/3, 60k, 15 | 3/3, 111k, 20 | 3/3, 175k, 22 | 2/3 |
+
+Earlier-loom counts include reruns of the earlier grids, so some cells have more than 3 rows.
+
+- **Pass rate.** All three runtimes passed 90 of 90 cells.
+- **Tokens, directed task.** loom used the fewest tokens for every model.
+- **Tokens, long task.** The winner varied by model. DeepSeek was lowest on pi and Gemma was lowest on mini-swe-agent. GLM and Flash used the most tokens on mini-swe-agent, which is what a linear history with no compaction predicts.
+- **Safety.** loom refused 16 commands outside its allowlist and recovered from each one. pi and mini-swe-agent ran any shell command inside the sandbox.
+- **Compaction.** loom compacted 3 times at the 32k setting. pi never compacted.
+- **pi.** It logged 24 tool errors, all recovered. Nothing pi did changed an outcome.
+
+**History.** An earlier run on a pre-v0.5.0 loom build showed failures that were loom defects, not model limits. A `read_file` bug showed a 3-line file as 4 lines (a phantom trailing line), which sank the GLM directive runs, and a consecutive-tool-error abort ended some runs early. Both are fixed in `v0.5.0`: `read_file` and `search` now count lines as `wc -l` does, and consecutive tool errors no longer abort a run by default (an opt-in limit remains). Every earlier loom failure passed in the re-run. See the [loom releases](https://github.com/choilab-jefferson/nexus.loom/releases).
+
+**What we conclude.** On these tasks, runtime choice did not change whether a run passed. It changed token use, and it changed behaviour: loom's allowlist refused commands that the other two would have run. Separating the runtimes on quality needs harder, longer real-world tasks.
 
 ## A note on the name
 
