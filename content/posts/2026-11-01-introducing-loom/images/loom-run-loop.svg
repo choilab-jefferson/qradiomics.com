@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">How one loom run works</title>
+  <desc id="d">A frozen prefix and the prompt go to the model. The model returns tool calls, loom runs them inside the workspace and feeds observations back. Compaction runs before each send. The run stops on end_turn, a budget limit, escalate or an error and writes a TaskResult, a trace and an optional context file.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g stroke-width="1.5">
+    <rect x="24" y="40" width="150" height="86" rx="10" fill="#fef3c7" stroke="#b45309"/>
+    <rect x="224" y="40" width="130" height="86" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+    <rect x="404" y="40" width="150" height="86" rx="10" fill="#dcfce7" stroke="#15803d"/>
+    <rect x="604" y="40" width="134" height="86" rx="10" fill="#ede9fe" stroke="#6d28d9"/>
+    <rect x="224" y="168" width="330" height="46" rx="10" fill="#ffffff" stroke="#475569"/>
+  </g>
+  <g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M174 83 L222 83"/>
+    <path d="M354 83 L402 83"/>
+    <path d="M554 83 L602 83"/>
+    <path d="M479 126 L479 142 L289 142 L289 128" />
+  </g>
+  <g fill="#0f172a" text-anchor="middle" font-size="13">
+    <text x="99" y="66" font-weight="700">Frozen prefix</text>
+    <text x="99" y="86">system prompt, tool</text>
+    <text x="99" y="102">schemas, AGENTS.md,</text>
+    <text x="99" y="118">context pack, hashed</text>
+    <text x="289" y="72" font-weight="700">Model</text>
+    <text x="289" y="92">answers or</text>
+    <text x="289" y="108">asks for tools</text>
+    <text x="479" y="66" font-weight="700">Tool loop</text>
+    <text x="479" y="86">loom runs each call</text>
+    <text x="479" y="102">in the workspace and</text>
+    <text x="479" y="118">feeds observations back</text>
+    <text x="671" y="66" font-weight="700">Stop</text>
+    <text x="671" y="86">end_turn, budget,</text>
+    <text x="671" y="102">escalate, error</text>
+    <text x="389" y="188" font-weight="700">Compaction before every send</text>
+    <text x="389" y="205" font-size="12">old tool results are folded, the prefix hash never changes</text>
+    <text x="671" y="152" font-size="12">TaskResult + trace</text>
+    <text x="671" y="168" font-size="12">+ loom.context.v1</text>
+    <text x="671" y="184" font-size="12">exit 0 / 1 / 2 / 3 / 4 / 130</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">One bus directory shared by a human lead, a planner harness, loom workers, agent run runners and detached jobs</title>
+  <desc id="d">A central shared bus directory with one JSON file per message. Around it: a human lead, an external planner harness, two loom serve workers, an agent run runner and the nexus-lite job supervisor. Every participant reads and writes the same directory.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="440" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g stroke="#475569" stroke-width="1.6" fill="none" marker-start="url(#a)" marker-end="url(#a)">
+    <path d="M190 82 L290 170"/>
+    <path d="M190 330 L290 270"/>
+    <path d="M570 82 L470 170"/>
+    <path d="M570 330 L470 270"/>
+    <path d="M380 340 L380 290"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="30" y="40" width="160" height="84" rx="10" fill="#fef3c7" stroke="#b45309"/>
+    <rect x="30" y="290" width="160" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+    <rect x="570" y="40" width="160" height="84" rx="10" fill="#dcfce7" stroke="#15803d"/>
+    <rect x="570" y="290" width="160" height="84" rx="10" fill="#dcfce7" stroke="#15803d"/>
+    <rect x="290" y="340" width="180" height="70" rx="10" fill="#ede9fe" stroke="#6d28d9"/>
+    <rect x="250" y="160" width="260" height="120" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+  </g>
+  <g fill="#0f172a" text-anchor="middle" font-size="13">
+    <text x="110" y="70" font-weight="700">Human lead</text>
+    <text x="110" y="90">scope, approvals</text>
+    <text x="110" y="108">reads the same bus</text>
+    <text x="110" y="320" font-weight="700">Planner / harness</text>
+    <text x="110" y="340">Claude Code, agy, opencode</text>
+    <text x="110" y="358">bus wait + skills</text>
+    <text x="650" y="70" font-weight="700">loom serve: builder</text>
+    <text x="650" y="90">one sandboxed agent</text>
+    <text x="650" y="108">own --workspace</text>
+    <text x="650" y="320" font-weight="700">loom serve: reviewer</text>
+    <text x="650" y="340">read-only globs</text>
+    <text x="650" y="358">own --workspace</text>
+    <text x="380" y="368" font-weight="700">agent run + job</text>
+    <text x="380" y="388">CLI tools, detached jobs</text>
+    <text x="380" y="190" font-weight="700" font-size="15">One bus directory</text>
+    <text x="380" y="212" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">msg/&lt;target&gt;/*.json</text>
+    <text x="380" y="230" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">cur/ sess/ state/ blob/</text>
+    <text x="380" y="256" font-size="12">no server, any shared folder</text>
+    <text x="380" y="272" font-size="12">VM, sandbox, Colab / Drive</text>
+  </g>
+</svg>
