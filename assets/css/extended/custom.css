@@ -10,11 +10,10 @@
 .profile-icons a {
     display: inline-flex;
     color: var(--secondary);
-    transition: color 0.15s ease, transform 0.15s ease;
+    transition: color 0.15s ease;
 }
 .profile-icons a:hover {
-    color: #f39800;
-    transform: translateY(-2px);
+    color: var(--link);
 }
 .profile-icons svg {
     width: 22px;
@@ -22,48 +21,46 @@
     fill: currentColor;
 }
 
-/* medimage curriculum cards — grouped grid replacing plain tables/text links */
+/* medimage curriculum: grouped index of chapters. Flat rows with rule borders,
+   no radius, no lift, no shadow. The accent colour appears only on hover and focus. */
 .mi-part {
-    margin: 2.2rem 0 0.6rem;
+    margin: 2.4rem 0 0.6rem;
 }
 .mi-part-eyebrow {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: #f39800;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--secondary);
 }
 .mi-part-title {
-    margin: 0.2rem 0 1rem;
-    font-size: 1.35rem;
+    margin: 0.1rem 0 1rem;
+    font-size: 1.3rem;
 }
 .mi-chapter-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
 }
 a.mi-chapter {
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding: 16px 18px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--entry);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: transparent;
     text-decoration: none;
     color: inherit;
-    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    transition: background-color 0.15s ease;
 }
 a.mi-chapter:hover {
-    border-color: #f39800;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(243, 152, 0, 0.12);
+    background: var(--code-bg);
 }
 .mi-chapter-num {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: #f39800;
-    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--link);
 }
 .mi-chapter-title {
     font-size: 1.02rem;
@@ -72,19 +69,16 @@ a.mi-chapter:hover {
     line-height: 1.3;
 }
 .mi-chapter-hook {
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     color: var(--secondary);
-    line-height: 1.4;
+    line-height: 1.45;
     flex: 1;
 }
 .mi-chapter-cta {
     margin-top: 6px;
-    font-size: 0.78rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    color: #f39800;
-}
-.mi-chapter-cta::after {
-    content: " \2197";
+    color: var(--link);
 }
 
 /* Heading spacing.
@@ -236,10 +230,8 @@ a.mi-chapter:hover {
         overflow-wrap: anywhere;
     }
     .post-content.md-content .table-wrap.table-wrap--kv table td:first-child {
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-size: 0.8rem;
+        font-weight: 600;
         color: var(--secondary);
         margin-bottom: 2px;
     }
@@ -308,11 +300,9 @@ a.mi-chapter:hover {
     .post-content.md-content .table-wrap.table-wrap--cards table td:first-child[data-label]::before {
         content: attr(data-label);
         display: block;
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: #f39800;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--link);
         margin-bottom: 3px;
         line-height: 1.25;
     }
@@ -369,10 +359,8 @@ a.mi-chapter:hover {
     .post-content.md-content .table-wrap.table-wrap--cards table td:not(:first-child).td-prose[data-label]::before {
         content: attr(data-label);
         display: block;
-        font-size: 0.71rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-size: 0.8rem;
+        font-weight: 600;
         color: var(--secondary);
         margin-bottom: 4px;
         line-height: 1.3;
@@ -404,13 +392,12 @@ a.mi-chapter:hover {
    --------------------------------------------------------------------------- */
 
 :root {
-    /* 720px up to a 1160px viewport, then widening to 880px. */
-    --main-width: clamp(720px, 62vw, 880px);
+    /* Article column. Landing pages widen it with :has(.q-wide). */
+    --main-width: 740px;
 }
 
 body {
-    /* 17px on a phone, 21px on a wide desktop. */
-    font-size: clamp(17px, 0.6vw + 14.5px, 21px);
+    font-size: 17px;
 }
 
 .post-content {
@@ -421,13 +408,13 @@ body {
    most oversized on a phone. */
 .post-header .post-title,
 .md-content h1 {
-    font-size: clamp(28px, 1.6vw + 22px, 40px);
+    font-size: clamp(29px, 1.6vw + 22px, 41.5px);
 }
 .md-content h2 {
-    font-size: clamp(23px, 1.2vw + 18px, 32px);
+    font-size: clamp(23px, 0.6vw + 20px, 26.5px);
 }
 .md-content h3 {
-    font-size: clamp(19px, 0.8vw + 15px, 24px);
+    font-size: clamp(19px, 0.4vw + 17.5px, 21px);
 }
 
 /* Table text runs a notch smaller than prose: a table is scanned, not read
@@ -553,5 +540,5 @@ img,
     white-space: nowrap;
 }
 .slideshare-hint .slideshare-open:hover {
-    color: #f39800;
+    color: var(--link);
 }
