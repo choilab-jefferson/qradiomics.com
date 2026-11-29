@@ -1,6 +1,8 @@
 ---
 title: "QuaLIA CAD"
 date: "2016-01-11T21:29:41.000-05:00"
+summary: "QuaLIA (Quantitative Lung Image Analysis)"
+legacy: true
 aliases:
   - /portfolio/qualia-cad/
 description: "> ⚠️ This project is no longer maintained. It has been superseded by QRadiomics, which provides a unified modern Python implementation...."
