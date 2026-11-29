@@ -1,0 +1,79 @@
+{{- /* Grouped horizontal bar chart (inline SVG, no JS) or the turns table, built
+       from data.json in the page bundle. Parameters:
+         mode   "tokens" (default) or "turns"
+         tasks  comma list of task keys, in order (tokens mode)
+         heads  comma list of sub-headings, one per task (optional)
+         max    axis maximum in thousands (tokens mode)
+         ticks  tick step in thousands (tokens mode)
+         title  chart title for the label (tokens mode)
+       Colors come from CSS variables in qualia.css, so the chart follows the
+       theme. Each bar carries a native <title> tooltip. */ -}}
+{{- $d := .Page.Resources.Get "data.json" | transform.Unmarshal -}}
+{{- $mode := .Get "mode" | default "tokens" -}}
+{{- $rt := $d.runtimes -}}
+{{- if eq $mode "turns" }}
+<div class="rc-scroll"><table class="rc-table">
+<thead><tr><th>task</th><th>model</th>{{ range $rt }}<th>{{ .name }}</th>{{ end }}</tr></thead>
+<tbody>
+{{- range $d.rows }}{{ $row := . }}
+<tr><td>{{ .task }}</td><td>{{ .model }}</td>{{ range $rt }}<td>{{ index (index $row .id) 1 }}</td>{{ end }}</tr>
+{{- end }}
+</tbody></table></div>
+{{- else }}
+{{- $tasks := split (.Get "tasks") "," -}}
+{{- $heads := slice -}}{{ with .Get "heads" }}{{ $heads = split . "|" }}{{ end -}}
+{{- $max := float (.Get "max") -}}
+{{- $step := float (.Get "ticks") -}}
+{{- $title := .Get "title" -}}
+{{- $x0 := 8.0 -}}{{- $pw := 330.0 -}}{{- $bh := 14.0 -}}{{- $gap := 2.0 -}}
+{{- $y := 4.0 -}}
+{{- $out := slice -}}
+{{- $bars := "" -}}
+{{- $first := true -}}
+{{- range $ti, $task := $tasks }}
+  {{- if lt $ti (len $heads) }}
+    {{- $bars = printf "%s<text class=\"rc-sub\" x=\"%.0f\" y=\"%.1f\">%s</text>" $bars $x0 (add $y 14.0) (index $heads $ti) -}}
+    {{- $y = add $y 28.0 -}}
+  {{- end }}
+  {{- range where $d.rows "task" $task }}
+    {{- $row := . }}
+    {{- $bars = printf "%s<text class=\"rc-model\" x=\"%.0f\" y=\"%.1f\">%s</text>" $bars $x0 (add $y 13.0) .model -}}
+    {{- $y = add $y 20.0 -}}
+    {{- range $rt }}
+      {{- $v := int (index (index $row .id) 0) -}}
+      {{- $w := div (mul (float $v) $pw) $max -}}
+      {{- $tip := printf "%s, %s, %s: %dk median tokens, %d median turns" .name $row.model $task $v (int (index (index $row .id) 1)) -}}
+      {{- $r := 4.0 -}}
+      {{- $bars = printf "%s<g><title>%s</title><path class=\"rc-bar rc-%s\" d=\"M%.1f %.1fh%.1fa4 4 0 0 1 4 4v%.1fa4 4 0 0 1 -4 4h-%.1fz\"/>" $bars $tip .id $x0 $y (sub $w $r) (sub $bh 8.0) (sub $w $r) -}}
+      {{- $lab := printf "%dk" $v -}}
+      {{- if $first }}{{ $lab = printf "%dk  %s" $v .name }}{{ end -}}
+      {{- $bars = printf "%s<text class=\"rc-val\" x=\"%.1f\" y=\"%.1f\">%s</text></g>" $bars (add (add $x0 $w) 6.0) (add $y 11.0) $lab -}}
+      {{- $y = add $y (add $bh $gap) -}}
+    {{- end }}
+    {{- $first = false -}}
+    {{- $y = add $y 10.0 -}}
+  {{- end }}
+{{- end }}
+{{- $axisY := $y -}}
+{{- $grid := "" -}}
+{{- range seq 0 (int (div $max $step)) }}
+  {{- $gx := add $x0 (div (mul (float .) (mul $step $pw)) $max) -}}
+  {{- $grid = printf "%s<line class=\"rc-grid\" x1=\"%.1f\" x2=\"%.1f\" y1=\"0\" y2=\"%.1f\"/><text class=\"rc-tick\" x=\"%.1f\" y=\"%.1f\">%dk</text>" $grid $gx $gx $axisY $gx (add $axisY 14.0) (int (mul (float .) $step)) -}}
+{{- end }}
+{{- $h := add $axisY 22.0 -}}
+<figure class="rc">
+<ul class="rc-legend">{{ range $rt }}<li><span class="rc-sw rc-{{ .id }}"></span>{{ .name }}</li>{{ end }}</ul>
+<svg class="rc-svg" viewBox="0 0 480 {{ printf "%.0f" $h }}" role="img" aria-label="{{ $title }}: grouped horizontal bars, one group per model, one bar per runtime (loom, pi, mini-swe-agent). Values are in the table below." xmlns="http://www.w3.org/2000/svg">
+{{ $grid | safeHTML }}{{ $bars | safeHTML }}
+</svg>
+<details class="rc-data"><summary>Show data</summary>
+<div class="rc-scroll"><table class="rc-table">
+<thead><tr><th>task</th><th>model</th>{{ range $rt }}<th>{{ .name }}</th>{{ end }}</tr></thead>
+<tbody>
+{{- range $task := $tasks }}{{ range where $d.rows "task" $task }}{{ $row := . }}
+<tr><td>{{ $task }}</td><td>{{ .model }}</td>{{ range $rt }}<td>{{ index (index $row .id) 0 }}k</td>{{ end }}</tr>
+{{- end }}{{ end }}
+</tbody></table></div>
+</details>
+</figure>
+{{- end }}

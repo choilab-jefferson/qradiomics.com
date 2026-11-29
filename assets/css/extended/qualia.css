@@ -1026,3 +1026,134 @@ body:has(.q-hero) .pagination {
     display: block;
     margin: 2px 0 0;
 }
+
+/* ---------- Charts (layouts/shortcodes/runchart.html) ----------
+   Categorical palette, validated for light and dark. Text stays in the text
+   color; only the bar fills and legend swatches use the series colors. */
+:root {
+    --rc-loom: #c46f00;
+    --rc-pi: #2f6db5;
+    --rc-mini: #2a9d8f;
+}
+:root[data-theme="dark"] {
+    --rc-loom: #cc7700;
+    --rc-pi: #5a8ee8;
+    --rc-mini: #2aa58a;
+}
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] {
+        --rc-loom: #cc7700;
+        --rc-pi: #5a8ee8;
+        --rc-mini: #2aa58a;
+    }
+}
+.rc {
+    margin: 8px 0 20px;
+}
+.rc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 14px;
+    color: var(--content);
+}
+.rc-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+.rc-sw {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+.rc-svg {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    overflow: visible;
+}
+.rc-svg text {
+    font-family: var(--font-text);
+    font-size: 13px;
+    fill: var(--content);
+}
+.rc-svg .rc-sub {
+    font-weight: 700;
+    font-size: 14px;
+}
+.rc-svg .rc-model {
+    font-weight: 600;
+}
+.rc-svg .rc-tick {
+    fill: var(--secondary);
+    font-size: 12px;
+    text-anchor: middle;
+}
+.rc-svg .rc-val {
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+}
+.rc-grid {
+    stroke: var(--border);
+    stroke-width: 1;
+}
+.rc-loom { fill: var(--rc-loom); background: var(--rc-loom); }
+.rc-pi { fill: var(--rc-pi); background: var(--rc-pi); }
+.rc-mini { fill: var(--rc-mini); background: var(--rc-mini); }
+.rc-svg path.rc-bar { stroke: none; }
+.rc-data {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+.rc-data summary {
+    cursor: pointer;
+    color: var(--link);
+    font-weight: 600;
+}
+.rc-scroll {
+    overflow-x: auto;
+    margin: 8px 0 16px;
+}
+.rc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+.rc-table th,
+.rc-table td {
+    padding: 6px 12px 6px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+.rc-table th {
+    font-weight: 600;
+    color: var(--secondary);
+}
+@media screen and (max-width: 640px) {
+    .rc-svg text {
+        font-size: 15.5px;
+    }
+    .rc-svg .rc-sub {
+        font-size: 16px;
+    }
+    .rc-svg .rc-tick,
+    .rc-svg .rc-val {
+        font-size: 14.5px;
+    }
+    .rc-table {
+        font-size: 13px;
+    }
+    .rc-table th,
+    .rc-table td {
+        padding-right: 8px;
+        white-space: normal;
+    }
+}
