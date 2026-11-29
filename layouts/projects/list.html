@@ -1,4 +1,5 @@
-{{- /* Projects index: current tools first, then the earlier projects.
+{{- /* Projects index: research projects (data/research.yaml, from the CV),
+       then the open-source tools, then the earlier projects.
        Rows with rules, the same system as the home tools list. All plain HTML,
        so everything shows without JavaScript. Current rows read the `project:`
        params of the page they link to (medimage has none and carries its own
@@ -15,8 +16,27 @@
 <div class="post-content md-content">{{ .Content }}</div>
 {{- end }}
 
+<section class="q-section q-plist" aria-labelledby="q-research-h">
+  <h2 id="q-research-h">Research projects</h2>
+  <ul class="q-prows">
+    {{- range site.Data.research }}
+    <li class="q-prow">
+      <div class="q-prow-head">
+        <span class="q-ver q-year">{{ .period }}</span>
+        <span class="q-ver q-year">{{ if eq .status "active" }}Active{{ else }}Completed{{ end }}</span>
+      </div>
+      <div class="q-prow-body">
+        <p class="q-rtitle">{{ .title }}</p>
+        <p>{{ .funder }}</p>
+        {{- with .role }}<p class="q-note">Role: {{ . }}</p>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
 <section class="q-section q-plist" aria-labelledby="q-current-h">
-  <h2 id="q-current-h">Current</h2>
+  <h2 id="q-current-h">Open-source tools</h2>
   <ul class="q-prows">
     {{- range .Params.current }}
     {{- $item := . }}
