@@ -113,12 +113,15 @@ h1, h2, h3, h4 {
     color: var(--secondary);
 }
 
-/* ---------- Page width: landing pages use a wider column ---------- */
-.main:has(.q-wide) {
-    max-width: calc(1080px + var(--gap) * 2);
-}
+/* ---------- Page width: one container for every page (custom.css sets
+   --main-width; the footer follows it). Light-theme list pages use the page
+   background, not PaperMod's grey, so lists and articles match. ---------- */
 .footer {
-    max-width: calc(1080px + var(--gap) * 2);
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+}
+.list,
+:root[data-theme="dark"] .list {
+    background: var(--theme);
 }
 
 /* ---------- Home hero ---------- */
@@ -160,12 +163,6 @@ h1, h2, h3, h4 {
 }
 .q-affil a {
     color: var(--link);
-}
-.q-focus {
-    margin: 0 0 28px;
-    color: var(--secondary);
-    font-size: 0.94rem;
-    max-width: 40em;
 }
 .q-actions {
     display: flex;
@@ -218,13 +215,13 @@ h1, h2, h3, h4 {
     color: var(--primary);
 }
 
-/* From perception to measurement: a quiet two-column list. */
-.q-perceive h2 {
-    margin: 4px 0 4px;
+/* Focus areas: a quiet ruled list beside the hero copy. */
+.q-focus h2 {
+    margin: 0 0 4px;
     font-size: 1.05rem;
     letter-spacing: 0;
 }
-.q-perceive > p {
+.q-focus > p {
     margin: 0 0 14px;
     color: var(--secondary);
     font-size: 0.92rem;
@@ -482,8 +479,7 @@ h1, h2, h3, h4 {
     border-color: var(--secondary);
 }
 .q-chip[aria-pressed="true"] {
-    border-color: var(--mark);
-    box-shadow: inset 0 0 0 1px var(--mark);
+    border-color: var(--primary);
     font-weight: 700;
 }
 .q-chip small {
@@ -527,15 +523,22 @@ h1, h2, h3, h4 {
 .post-meta a {
     color: var(--secondary);
 }
+/* Measure: running text stays readable; tables, code, figures and images
+   take the full column. */
 .post-content {
-    max-width: 68ch;
-}
-.post-content .table-wrap,
-.post-content .highlight,
-.post-content figure,
-.post-content img,
-.post-content pre {
     max-width: none;
+}
+.post-content > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, hr) {
+    max-width: 72ch;
+}
+.post-content > p:has(> img:only-child),
+.post-content > p:has(> a:only-child > img:only-child) {
+    max-width: none;
+}
+.paginav .title {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.88rem;
 }
 .post-content.md-content,
 .post-content {
@@ -819,4 +822,338 @@ h1, h2, h3, h4 {
 /* Author display rules must not override the hidden attribute. */
 [hidden] {
     display: none !important;
+}
+
+/* ---------- Home header: the hero carries the only logo ---------- */
+.header--home {
+    border-bottom: 0;
+    background: transparent;
+}
+.header--home .logo a {
+    display: none;
+}
+.header--home .header-nav {
+    justify-content: flex-end;
+}
+.header--home .menu {
+    order: 1;
+}
+.header--home .logo {
+    order: 2;
+}
+.header--home + .main .q-hero {
+    padding-top: 12px;
+}
+/* Both columns share a top line and end together: the focus list stretches to
+   the height of the copy column. */
+.q-hero {
+    align-items: stretch;
+}
+.q-hero-copy .q-logo-hero {
+    margin-top: 0;
+}
+.q-focus {
+    display: flex;
+    flex-direction: column;
+}
+.q-focus .q-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.q-focus .q-list li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+@media screen and (max-width: 900px) {
+    .q-focus .q-list li {
+        flex: none;
+    }
+    .header--home .header-nav {
+        justify-content: space-between;
+    }
+    .header--home .menu {
+        flex: 1;
+        justify-content: flex-start;
+    }
+}
+
+/* ---------- Post columns: text and a sticky contents sidebar ---------- */
+.post-header .post-description {
+    max-width: 72ch;
+}
+.q-post-cols {
+    display: block;
+}
+@media screen and (min-width: 1200px) {
+    .q-post-cols:has(> details.toc) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        column-gap: 56px;
+        align-items: start;
+    }
+    .q-post-cols > details.toc {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        position: sticky;
+        top: 24px;
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+        margin: 0;
+        background: none;
+        border: 0;
+        border-left: 1px solid var(--border);
+        border-radius: 0;
+    }
+    .q-post-cols > details.toc summary {
+        padding: 0 0 6px 16px;
+        list-style: none;
+        pointer-events: none;
+        cursor: default;
+        font-weight: 600;
+        color: var(--secondary);
+        font-size: 14px;
+    }
+    .q-post-cols > details.toc summary::-webkit-details-marker {
+        display: none;
+    }
+    .q-post-cols > details.toc .inner {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+    .q-post-cols > details.toc .inner ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .q-post-cols > details.toc .inner li {
+        list-style: none;
+    }
+    .q-post-cols > details.toc .inner li ul {
+        padding-left: 12px;
+    }
+    .q-post-cols > details.toc .inner li {
+        margin: 0;
+    }
+    .q-post-cols > details.toc .inner a {
+        display: block;
+        padding: 4px 0 4px 16px;
+        color: var(--secondary);
+        text-decoration: none;
+    }
+    .q-post-cols > details.toc .inner a:hover,
+    .q-post-cols > details.toc .inner a.active {
+        color: var(--primary);
+    }
+    .q-post-cols > .post-content,
+    .q-post-cols > .q-wide-extra {
+        grid-column: 1;
+    }
+    .q-post-cols > .post-content {
+        grid-row: 1;
+    }
+}
+
+/* ---------- List pages: readable measure inside the shared container ---------- */
+.q-topics,
+.q-status,
+.pagination,
+.post-entry,
+.page-header .post-description,
+.list .post-content {
+    max-width: 60rem;
+}
+body:has(.q-hero) .post-entry,
+body:has(.q-hero) .pagination {
+    max-width: none;
+}
+
+/* ---------- Projects index ---------- */
+.q-plist {
+    padding-top: 36px;
+}
+.q-prows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+}
+.q-prow {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 4px 28px;
+    margin: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+.q-prow-head {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.q-prow-head a {
+    color: var(--primary);
+    text-decoration: none;
+}
+.q-prow-head a:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.q-prow-head .q-ver {
+    margin-left: 8px;
+    font-size: 14px;
+}
+.q-prow-body p {
+    margin: 0 0 8px;
+    max-width: 44em;
+    color: var(--secondary);
+}
+.q-prow-body p:last-child,
+.q-prow-body .q-links:last-child {
+    margin-bottom: 0;
+}
+.q-prow-body .q-note a {
+    color: var(--link);
+}
+@media screen and (max-width: 640px) {
+    .q-prow {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.q-prow-head .q-year {
+    display: block;
+    margin: 2px 0 0;
+}
+
+/* ---------- Charts (layouts/shortcodes/runchart.html) ----------
+   Categorical palette, validated for light and dark. Text stays in the text
+   color; only the bar fills and legend swatches use the series colors. */
+:root {
+    --rc-loom: #c46f00;
+    --rc-pi: #2f6db5;
+    --rc-mini: #2a9d8f;
+}
+:root[data-theme="dark"] {
+    --rc-loom: #cc7700;
+    --rc-pi: #5a8ee8;
+    --rc-mini: #2aa58a;
+}
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] {
+        --rc-loom: #cc7700;
+        --rc-pi: #5a8ee8;
+        --rc-mini: #2aa58a;
+    }
+}
+.rc {
+    margin: 8px 0 20px;
+}
+.rc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 14px;
+    color: var(--content);
+}
+.rc-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+.rc-sw {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+.rc-svg {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    overflow: visible;
+}
+.rc-svg text {
+    font-family: var(--font-text);
+    font-size: 13px;
+    fill: var(--content);
+}
+.rc-svg .rc-sub {
+    font-weight: 700;
+    font-size: 14px;
+}
+.rc-svg .rc-model {
+    font-weight: 600;
+}
+.rc-svg .rc-tick {
+    fill: var(--secondary);
+    font-size: 12px;
+    text-anchor: middle;
+}
+.rc-svg .rc-val {
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+}
+.rc-grid {
+    stroke: var(--border);
+    stroke-width: 1;
+}
+.rc-loom { fill: var(--rc-loom); background: var(--rc-loom); }
+.rc-pi { fill: var(--rc-pi); background: var(--rc-pi); }
+.rc-mini { fill: var(--rc-mini); background: var(--rc-mini); }
+.rc-svg path.rc-bar { stroke: none; }
+.rc-data {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+.rc-data summary {
+    cursor: pointer;
+    color: var(--link);
+    font-weight: 600;
+}
+.rc-scroll {
+    overflow-x: auto;
+    margin: 8px 0 16px;
+}
+.rc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+.rc-table th,
+.rc-table td {
+    padding: 6px 12px 6px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+.rc-table th {
+    font-weight: 600;
+    color: var(--secondary);
+}
+@media screen and (max-width: 640px) {
+    .rc-svg text {
+        font-size: 15.5px;
+    }
+    .rc-svg .rc-sub {
+        font-size: 16px;
+    }
+    .rc-svg .rc-tick,
+    .rc-svg .rc-val {
+        font-size: 14.5px;
+    }
+    .rc-table {
+        font-size: 13px;
+    }
+    .rc-table th,
+    .rc-table td {
+        padding-right: 8px;
+        white-space: normal;
+    }
 }

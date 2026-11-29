@@ -156,4 +156,13 @@
       box.hidden = false;
     }
   }
+
+  /* Contents sidebar: open on wide screens, PaperMod's closed box below. */
+  var toc = document.querySelector(".q-post-cols > details.toc");
+  if (toc && window.matchMedia) {
+    var wide = window.matchMedia("(min-width: 1200px)");
+    var sync = function () { toc.open = wide.matches; };
+    sync();
+    if (wide.addEventListener) wide.addEventListener("change", sync);
+  }
 })();

@@ -392,8 +392,9 @@ a.mi-chapter:hover {
    --------------------------------------------------------------------------- */
 
 :root {
-    /* Article column. Landing pages widen it with :has(.q-wide). */
-    --main-width: 740px;
+    /* Site container: every page shares it. Prose is capped by measure
+       (see .post-content in qualia.css), not by the container. */
+    --main-width: 1080px;
 }
 
 body {
@@ -420,7 +421,7 @@ body {
 /* Table text runs a notch smaller than prose: a table is scanned, not read
    line by line, and the smaller size buys columns the room they need. */
 .post-content .table-wrap table {
-    font-size: clamp(15px, 0.45vw + 13.3px, 18px);
+    font-size: clamp(14.5px, 0.3vw + 13px, 16.5px);
 }
 
 /* Below the widening point the column is already viewport-bound, so the phone
