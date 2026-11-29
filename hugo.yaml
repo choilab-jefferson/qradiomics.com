@@ -37,7 +37,7 @@ params:
   keywords: [Radiomics, Medical Imaging, Lung Cancer, Deep Learning, AI, Radiation Therapy]
   author: "Wookjin Choi"
   # Fallback social-share image for pages without a cover.
-  images: ["/qualia-logo-square.png"]
+  images: ["/brand/qualia-og.png"]
   DateFormat: "January 2, 2006"
   defaultTheme: auto
   disableThemeToggle: false

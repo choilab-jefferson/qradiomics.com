@@ -4,7 +4,8 @@
 {{- with site.Params.homeInfoParams }}
 <section class="q-hero q-wide" aria-labelledby="q-headline">
     <div class="q-hero-copy">
-        <img class="q-logo-hero" src="{{ "qualia-logo-square.png" | relURL }}" width="248" height="124" alt="Qualia">
+        <img class="q-logo-hero logo-light" src="{{ "brand/qualia-logo.svg" | relURL }}" width="263" height="90" alt="Qualia">
+        <img class="q-logo-hero logo-dark" src="{{ "brand/qualia-logo-dark.svg" | relURL }}" width="263" height="90" alt="Qualia">
         <h1 id="q-headline">{{ .Title }}</h1>
         <p class="q-sub">{{ .Content }}</p>
         <p class="q-affil">{{ .Affiliation | $.Page.RenderString (dict "display" "inline") }}</p>

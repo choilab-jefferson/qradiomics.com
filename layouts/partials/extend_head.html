@@ -182,3 +182,7 @@
 {{- /* Small vanilla script: copy buttons, live release versions, post topic chips. */ -}}
 {{- $q := resources.Get "js/qualia.js" | resources.Minify | resources.Fingerprint }}
 <script defer src="{{ $q.RelPermalink }}" integrity="{{ $q.Data.Integrity }}"></script>
+
+{{- /* Qualia icons. The PNG, ICO and apple-touch-icon links come from PaperMod's
+       assets.favicon* defaults (static/); the SVG icon is added here. */ -}}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">

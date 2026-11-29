@@ -16,3 +16,19 @@
         display: revert;
     }
 }
+
+/* Header logo variants (layouts/partials/header.html): same pattern as the covers. */
+:root:not([data-theme="dark"]) .logo-dark,
+:root[data-theme="dark"] .logo-light {
+    display: none;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .logo-light,
+    :root[data-theme="auto"] .logo-light {
+        display: none;
+    }
+    :root:not([data-theme]) .logo-dark,
+    :root[data-theme="auto"] .logo-dark {
+        display: revert;
+    }
+}
