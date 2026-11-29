@@ -1206,3 +1206,10 @@ h1, h2, h3, h4 {
         white-space: normal;
     }
 }
+
+/* Research projects rows: the title carries the row, so it reads as the lead line. */
+.q-prow-body .q-rtitle {
+    color: var(--primary);
+    font-weight: 600;
+    max-width: 52em;
+}
