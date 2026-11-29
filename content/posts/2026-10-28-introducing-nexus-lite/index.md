@@ -28,6 +28,72 @@ aliases:
   - /2026/10/28/introducing-nexus-lite/
   - /nexus-lite/
 description: "nexus-lite v0.5.0 is a dependency-free Python kernel that lets CLI agents, a human lead and sandboxed loom workers share one file-based message bus, detached jobs and a ledger, with 7 Google Colab notebooks and radiomics workflows built on qradiomics and medimage."
+layout: "project"
+project:
+  name: "nexus-lite"
+  version: "0.5.0"
+  source: "pypi"
+  live_id: "nexus-lite"
+  tagline: "A standard-library Python kernel that lets command-line agents and people share one bus made of plain files."
+  install: "pip install nexus-lite"
+  note: "Python 3.10 or newer. The kernel has no dependencies."
+  links:
+    - label: "GitHub"
+      url: "https://github.com/choilab-jefferson/nexus.lite"
+    - label: "PyPI"
+      url: "https://pypi.org/project/nexus-lite/"
+    - label: "File-bus spec"
+      url: "https://github.com/choilab-jefferson/nexus.lite/blob/main/docs/specs/file-bus.md"
+  artifact_title: "The bus is a folder"
+  artifact: |
+    <bus>/
+      VERSION
+      msg/
+        <target>/
+          m1763245081123-3fa9c2d1-000042.json
+        ALL/
+      cur/<target>/<consumer>.json
+      sess/<name>.json
+      state/<name>.json
+
+    id = "m" ms "-" writer "-" counter
+  artifact_note: "Layout and message id grammar from the file-bus spec. One JSON file per message. Ids sort by time, so a folder listing is the inbox."
+  gives:
+    - t: "No daemon, no broker"
+      d: "State lives in files, so any shared directory (a VM, a sandbox, Colab with Drive) is a bus."
+    - t: "Standard library only"
+      d: "The kernel installs anywhere Python runs, including a fresh Colab runtime."
+    - t: "Decisions by code"
+      d: "Votes, job verdicts and ledgers are computed deterministically, not by a model."
+    - t: "Detached jobs"
+      d: "Long work runs as a job with a step ledger and sends one message when it ends."
+    - t: "Humans stay in charge"
+      d: "The team protocol says approvals come from the human lead, never from another agent."
+    - t: "Privacy by refusal"
+      d: "With the PHI setting on, only local runners may be dispatched."
+  steps:
+    - t: "Install and point the bus at a folder."
+      cmd: |-
+        pip install nexus-lite
+        export NEXUS_BUS_DIR=$PWD/bus
+        nexus-lite init
+    - t: "Send a message to an agent called analyst."
+      cmd: "nexus-lite bus send analyst \"hello\" --sender lead"
+    - t: "Run a command as the agent. The reply goes back to the sender."
+      cmd: "nexus-lite agent run analyst --max-messages 1 -- sh -c 'tr a-z A-Z'"
+    - t: "Read the reply."
+      cmd: "nexus-lite bus read --target lead --unacked"
+  deeper:
+    - t: "Team roles, loom workers and a qr sketch"
+      url: "/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/"
+      d: "The lead, planner, builder and runner protocol, and a plan for fanning out extraction."
+    - t: "Demos, the loom IBSI benchmark and the Colab notebooks"
+      url: "/posts/2026-11-28-nexus-lite-demos-and-colab/"
+      d: "Recorded imaging demos, benchmark caveats and zero-preinstall remote compute."
+    - t: "nexus-lite and loom in context"
+      url: "/posts/2026-11-28-nexus-lite-and-loom-in-context/"
+      d: "A sourced comparison with similar projects, and what nexus-lite does not do."
+
 ---
 
 **[nexus-lite](https://github.com/choilab-jefferson/nexus.lite)** (`v0.5.0`, MIT, [PyPI](https://pypi.org/project/nexus-lite/)) is a Python standard-library kernel (`dependencies = []`) that coordinates CLI agents as processes. It gives them a shared message bus made of plain files, wake-up signals, detached jobs with a step ledger, voting done by code, and a wiki. The agents it drives are the ones you already use: Antigravity (`agy`), OpenCode, Claude Code, local Ollama models, and our sandboxed single-agent CLI **[loom](/loom/)**. It is built for labs that run imaging workflows with **[qradiomics](/qradiomics/)** (`qr`) and **[medimage](/posts/2026-08-04-introducing-medimage/)** in notebooks, on workstations and on HPC nodes. It is Alpha software (PyPI classifier `Development Status :: 3 - Alpha`, Linux).

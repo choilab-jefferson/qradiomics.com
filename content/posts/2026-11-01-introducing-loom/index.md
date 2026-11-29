@@ -32,6 +32,76 @@ aliases:
   - /2026/11/01/introducing-loom/
   - /projects/loom/
 description: "loom v0.5.0 is a Go standard-library CLI that runs one budgeted, traced coding agent per task with a machine-readable contract, and nexus-lite turns several of them into a multi-agent team."
+layout: "project"
+project:
+  name: "loom"
+  version: "0.5.0"
+  source: "github"
+  live_id: "choilab-jefferson/nexus.loom"
+  tagline: "A Go command-line agent that runs one budgeted, traced task per call and returns a machine-readable result."
+  install: "curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/loom-linux-amd64 && chmod +x loom"
+  note: "Linux amd64 binary from release v0.5.0. Other platforms and checksums are on the releases page."
+  links:
+    - label: "GitHub"
+      url: "https://github.com/choilab-jefferson/nexus.loom"
+    - label: "Releases"
+      url: "https://github.com/choilab-jefferson/nexus.loom/releases"
+    - label: "Contract"
+      url: "https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md"
+  artifact_title: "A task in, a trace and a result out"
+  artifact: |
+    task.json
+    { "schema_version": 1,
+      "task_id": "fix-discretise",
+      "instruction": "Fix the failing edge case",
+      "constraints": {
+        "max_turns": 8,
+        "allow_commands": ["pytest -q"] } }
+
+    trace.jsonl, one event per line
+    run_start, turn_start, tool_call,
+    tool_result, stop, done
+
+    TaskResult on stdout (--json)
+    { "schema_version": 1,
+      "exit_code": 0,
+      "status": "success",
+      "turns": <n>,
+      "usage": { "total_tokens": <n> },
+      "files_changed": {
+        "added": [], "modified": [], "deleted": [] } }
+  artifact_note: "Field and event names from the machine contract. The process exit code equals exit_code. Numbers are left as placeholders."
+  gives:
+    - t: "One bounded task per call"
+      d: "Hard budgets for turns, tokens, time and tool calls. The run ends with an exit code you can branch on."
+    - t: "A machine-readable contract"
+      d: "A JSON result, a JSONL trace and fixed exit codes, versioned with schema_version."
+    - t: "Confined file tools"
+      d: "File tools stay inside the workspace. Commands run only if you allow them."
+    - t: "Resumable and continuable"
+      d: "Every turn is checkpointed, and a conversation can move between providers as a context file."
+    - t: "Standard library only"
+      d: "Written in Go with no third-party modules, shipped as one binary."
+  steps:
+    - t: "Download the release binary."
+      cmd: "curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/loom-linux-amd64 && chmod +x loom"
+    - t: "Run an offline smoke test. No key and no network are needed."
+      cmd: "./loom -p \"hello\" --provider mock --json"
+    - t: "Run a real task in a workspace, with a local model."
+      cmd: "./loom -p \"Add unit tests for foo()\" --workspace ./work --provider ollama"
+    - t: "Or keep a worker on a file bus."
+      cmd: "./loom serve --bus-dir .nexus/bus --name loom-a1 --workspace ./work --provider ollama"
+  deeper:
+    - t: "Building a harness on loom"
+      url: "/posts/2026-11-28-loom-harness-integration/"
+      d: "Task JSON, TaskResult, exit codes, trace events and a complete Python loop."
+    - t: "loom v0.5.0 reference"
+      url: "/posts/2026-11-28-loom-reference/"
+      d: "Provider and flag tables, what changed in v0.5.0, and the IBSI verification suites."
+    - t: "nexus-lite and loom in context"
+      url: "/posts/2026-11-28-nexus-lite-and-loom-in-context/"
+      d: "Similar projects and a three-runtime comparison."
+
 ---
 
 **[loom](https://github.com/choilab-jefferson/nexus.loom)** (`v0.5.0`, MIT) is a small single-agent CLI written in Go (standard library only, no third-party modules). One call runs one bounded task for an unattended worker: it talks to a model, runs the tools the model asks for inside a workspace, stops on hard budgets, and reports a JSON result, a trace and an exit code. It can run one-shot or stay alive as a worker on a shared file bus (`loom serve`).
