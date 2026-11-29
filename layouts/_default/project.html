@@ -1,0 +1,109 @@
+{{- /* Project landing layout (front matter `layout: project`, data in `project:`).
+       A hero with name, one sentence, install command and links beside a real
+       text artifact; then what it gives you, a numbered quick start, and the
+       detail posts. The page's own markdown follows at article measure. The
+       release version is fetched in the browser (assets/js/qualia.js); the front
+       matter version is the fallback. */ -}}
+{{- define "main" }}
+{{- $p := .Params.project }}
+<article class="post-single q-project">
+  <header class="q-proj-hero q-wide">
+    <div class="q-proj-copy">
+      <p class="q-back"><a href="{{ "" | relURL }}#tools">All Qualia tools</a></p>
+      <h1>{{ $p.name }}
+        {{- with $p.version }} <span class="q-ver" data-q-version data-source="{{ $p.source }}" data-id="{{ $p.live_id }}" title="Latest release">v{{ . }}</span>{{ end -}}
+      </h1>
+      <p class="q-tagline">{{ $p.tagline }}</p>
+      {{- with $p.install }}
+      <div class="q-cmd">
+        <pre>{{ . }}</pre>
+        <button type="button" class="q-copy" data-copy hidden>Copy</button>
+      </div>
+      {{- end }}
+      {{- with $p.note }}<p class="q-note">{{ . }}</p>{{ end }}
+      <ul class="q-links">
+        {{- range $p.links }}
+        <li><a href="{{ .url }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- with $p.artifact }}
+    <figure class="q-artifact">
+      <figcaption>{{ $p.artifact_title }}</figcaption>
+      <pre tabindex="0">{{ . }}</pre>
+      {{- with $p.artifact_note }}<p class="q-cap">{{ . }}</p>{{ end }}
+    </figure>
+    {{- end }}
+  </header>
+
+  {{- with $p.gives }}
+  <section class="q-block" aria-labelledby="q-gives">
+    <h2 id="q-gives">What it gives you</h2>
+    <dl class="q-dl">
+      {{- range . }}
+      <div><dt>{{ .t }}</dt><dd>{{ .d }}</dd></div>
+      {{- end }}
+    </dl>
+  </section>
+  {{- end }}
+
+  {{- with $p.steps }}
+  <section class="q-block" aria-labelledby="q-start">
+    <h2 id="q-start">Quick start</h2>
+    <ol class="q-steps">
+      {{- range . }}
+      <li>
+        <div>
+          <p>{{ .t }}</p>
+          {{- with .cmd }}
+          <div class="q-cmd"><pre>{{ . }}</pre><button type="button" class="q-copy" data-copy hidden>Copy</button></div>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- with $p.deeper }}
+  <section class="q-block" aria-labelledby="q-deeper">
+    <h2 id="q-deeper">Go deeper</h2>
+    <ul class="q-deeper">
+      {{- range . }}
+      <li><a href="{{ .url | relURL }}">{{ .t }}</a><span>{{ .d }}</span></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <div class="post-meta q-proj-meta">
+    {{- partial "post_meta.html" . -}}
+  </div>
+
+  {{- if (.Param "ShowToc") }}
+  <div class="q-proj-body">{{- partial "toc.html" . }}</div>
+  {{- end }}
+
+  {{- if .Content }}
+  <div class="post-content md-content">
+    {{- if not (.Param "disableAnchoredHeadings") }}
+    {{- partial "anchored_headings.html" .Content -}}
+    {{- else }}{{ .Content }}{{ end }}
+  </div>
+  {{- end }}
+
+  {{- partial "extend_post_content.html" . }}
+
+  <footer class="post-footer">
+    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    <ul class="post-tags">
+      {{- range ($.GetTerms $tags) }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- if (.Param "ShowPostNavLinks") }}
+    {{- partial "post_nav_links.html" . }}
+    {{- end }}
+  </footer>
+</article>
+{{- end }}

@@ -173,3 +173,16 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
   onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
 {{- end -}}
+
+{{- /* Qualia type: Atkinson Hyperlegible Next for text, Mono only for code. */ -}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+
+{{- /* Small vanilla script: copy buttons, live release versions, post topic chips. */ -}}
+{{- $q := resources.Get "js/qualia.js" | resources.Minify | resources.Fingerprint }}
+<script defer src="{{ $q.RelPermalink }}" integrity="{{ $q.Data.Integrity }}"></script>
+
+{{- /* Qualia icons. The PNG, ICO and apple-touch-icon links come from PaperMod's
+       assets.favicon* defaults (static/); the SVG icon is added here. */ -}}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">

@@ -2,6 +2,7 @@ baseURL: "https://qradiomics.com/"
 languageCode: "en-us"
 title: "Qualia Radiomics"
 theme: "PaperMod"
+copyright: "Qualia, CHOI Lab, Thomas Jefferson University"
 services:
   googleAnalytics:
     ID: "G-733B4FBTFG"
@@ -36,7 +37,7 @@ params:
   keywords: [Radiomics, Medical Imaging, Lung Cancer, Deep Learning, AI, Radiation Therapy]
   author: "Wookjin Choi"
   # Fallback social-share image for pages without a cover.
-  images: ["/qualia-logo-square.png"]
+  images: ["/brand/qualia-og.png"]
   DateFormat: "January 2, 2006"
   defaultTheme: auto
   disableThemeToggle: false
@@ -51,19 +52,46 @@ params:
   TocOpen: false
 
   homeInfoParams:
-    Title: "Qualia Radiomics — Open-Source Radiomics & Interpretable AI 👋"
-    Content: |
-      **Computational Healthcare & Oncology Informatics (CHOI) Lab**
-      at Sidney Kimmel Medical College, Thomas Jefferson University,
-      led by **[Wookjin Choi, Ph.D.](/profile/)**
-
-      We develop **interpretable AI and open-source radiomics tools** (including our flagship **[QRadiomics CLI](/qradiomics/)**, **[nexus-lite](/posts/2026-10-28-introducing-nexus-lite/)** multi-agent orchestrator, and **[loom](/loom/)** sandboxed leaf-agent CLI) for medical imaging — quantitative image analysis, radiomics, and deep learning for cancer diagnosis, radiation therapy planning, and outcome prediction. New to the field? Start with **[medimage](/posts/2026-08-04-introducing-medimage/)**, our free hands-on Colab course.
-
-      **Focus areas:** Lung cancer screening · Cardiotoxicity prediction (Cardiac PET radiomics) ·
-      MR-guided adaptive radiotherapy (MRI-Linac) · Pancreatic / hepatic / head-and-neck cancer imaging ·
-      Interpretable deep learning (PathCNN, CIRDataset, Spiculation).
-
-      → [**Ecosystem Overview**](/ecosystem/) · [**About the Lab**](/about/) · [**QRadiomics CLI**](/qradiomics/) · [**nexus-lite Agents**](/posts/2026-10-28-introducing-nexus-lite/) · [**loom Agent CLI**](/loom/) · [**medimage Course**](/posts/2026-08-04-introducing-medimage/) · [**Blog & News**](/posts/) · [**Director Profile**](/profile/)
+    Title: "Open-source radiomics and interpretable AI"
+    Content: "We develop interpretable AI and open-source radiomics tools for medical imaging: quantitative image analysis, radiomics and deep learning for cancer diagnosis, radiation therapy planning and outcome prediction."
+    Affiliation: |
+      The Computational Healthcare & Oncology Informatics (CHOI) Lab at Sidney Kimmel Medical College, Thomas Jefferson University, led by [Wookjin Choi, Ph.D.](/profile/)
+    FocusTitle: "Focus areas"
+    FocusAreas:
+      - "Lung cancer screening"
+      - "Cardiotoxicity prediction (cardiac PET radiomics)"
+      - "MR-guided adaptive radiotherapy (MRI-Linac)"
+      - "Pancreatic, hepatic and head-and-neck cancer imaging"
+      - "Interpretable deep learning (PathCNN, CIRDataset, spiculation)"
+    Links:
+      - name: "Ecosystem overview"
+        url: "/ecosystem/"
+      - name: "About the lab"
+        url: "/about/"
+      - name: "Blog and news"
+        url: "/posts/"
+      - name: "Director profile"
+        url: "/profile/"
+    Tools:
+      - name: "qradiomics"
+        url: "/qradiomics/"
+        desc: "Command-line toolkit for reproducible radiomics: DICOM conversion, IBSI-1 feature extraction, survival and machine-learning analysis."
+        install: "pip install qradiomics"
+      - name: "nexus-lite"
+        url: "/posts/2026-10-28-introducing-nexus-lite/"
+        desc: "A standard-library Python kernel that lets command-line agents and people share one file-based message bus."
+        install: "pip install nexus-lite"
+      - name: "loom"
+        url: "/loom/"
+        desc: "A Go command-line agent that runs one budgeted, traced task per call and returns a machine-readable result."
+        install: "curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/loom-linux-amd64 && chmod +x loom"
+        note: "Linux amd64 binary from release v0.5.0. Other platforms are on the releases page."
+      - name: "medimage"
+        url: "/posts/2026-08-04-introducing-medimage/"
+        desc: "A free, hands-on Colab course in quantitative medical image analysis."
+        start_url: "https://colab.research.google.com/github/choilab-jefferson/medimage/blob/main/Chapter01_Exploration.ipynb"
+        start_label: "Open chapter 1 in Colab"
+        note: "Nothing to install. Each chapter runs in your browser."
 
   ShowFullTextinRSS: true
 

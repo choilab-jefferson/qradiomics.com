@@ -1,0 +1,62 @@
+{{- /* Qualia home hero: logo, statement, affiliation, two actions, and a quiet
+       perception-to-measurement list. Copy lives in hugo.yaml params.homeInfoParams.
+       Then the tools list and the heading for the recent-posts list that follows. */ -}}
+{{- with site.Params.homeInfoParams }}
+<section class="q-hero q-wide" aria-labelledby="q-headline">
+    <div class="q-hero-copy">
+        <img class="q-logo-hero logo-light" src="{{ "brand/qualia-logo.svg" | relURL }}" width="263" height="90" alt="Qualia">
+        <img class="q-logo-hero logo-dark" src="{{ "brand/qualia-logo-dark.svg" | relURL }}" width="263" height="90" alt="Qualia">
+        <h1 id="q-headline">{{ .Title }}</h1>
+        <p class="q-sub">{{ .Content }}</p>
+        <p class="q-affil">{{ .Affiliation | $.Page.RenderString (dict "display" "inline") }}</p>
+        <div class="q-actions">
+            <a class="q-btn q-btn--primary" href="#tools">Explore the tools</a>
+            {{- range first 1 (where .Tools "name" "medimage") }}
+            <a class="q-btn" href="{{ .url | relURL }}">Start the course</a>
+            {{- end }}
+        </div>
+        <ul class="q-links">
+            {{- range .Links }}
+            <li><a href="{{ .url | relURL }}">{{ .name }}</a></li>
+            {{- end }}
+        </ul>
+    </div>
+    {{- with .FocusAreas }}
+    <aside class="q-perceive" aria-labelledby="q-focus-h">
+        <h2 id="q-focus-h">{{ site.Params.homeInfoParams.FocusTitle }}</h2>
+        <ul class="q-list">
+            {{- range . }}
+            <li>{{ . }}</li>
+            {{- end }}
+        </ul>
+    </aside>
+    {{- end }}
+</section>
+
+<section class="q-section q-wide" id="tools" aria-labelledby="q-tools-h">
+    <h2 id="q-tools-h">Tools</h2>
+    <dl class="q-tools">
+        {{- range .Tools }}
+        <div class="q-tool">
+            <dt><a href="{{ .url | relURL }}">{{ .name }}</a></dt>
+            <dd>
+                <p>{{ .desc }}</p>
+                <details>
+                    <summary>Quick start<span class="q-sr"> for {{ .name }}</span></summary>
+                    {{- if .install }}
+                    <div class="q-cmd">
+                        <pre>{{ .install }}</pre>
+                        <button type="button" class="q-copy" data-copy hidden>Copy</button>
+                    </div>
+                    {{- else if .start_url }}
+                    <p class="q-note"><a href="{{ .start_url }}">{{ .start_label }}</a></p>
+                    {{- end }}
+                    {{- with .note }}<p class="q-note">{{ . }}</p>{{ end }}
+                </details>
+            </dd>
+        </div>
+        {{- end }}
+    </dl>
+</section>
+<h2 class="q-recent q-wide" id="recent">Recent posts</h2>
+{{- end -}}
