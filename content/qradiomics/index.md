@@ -27,6 +27,76 @@ aliases:
   - /projects/2026-05-17-qradiomics/
 description: "QRadiomics (v0.9.9) is an open-source CLI and library for reproducible radiomics: pure-Python rtools extraction with IBSI-1 and IBSI-SUV v3.1 parity, pair manifests, packaged Nextflow orchestration, cMCF spiculation biomarkers, TCIA automation and survival/ML benchmarking."
 schema: "software"
+layout: "project"
+project:
+  name: "qradiomics"
+  version: "0.9.9"
+  source: "pypi"
+  live_id: "qradiomics"
+  tagline: "A command-line toolkit for reproducible radiomics, from DICOM to features to survival models."
+  install: "pip install qradiomics"
+  note: "Python 3.11 or newer. The default feature engine needs no compiler."
+  links:
+    - label: "GitHub"
+      url: "https://github.com/choilab-jefferson/qradiomics"
+    - label: "PyPI"
+      url: "https://pypi.org/project/qradiomics/"
+    - label: "Lung1 survival in Colab"
+      url: "https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/lung1_survival_colab.ipynb"
+  artifact_title: "qr extract, and the IBSI-1 phantom it is checked against"
+  artifact: |
+    $ qr extract -m manifest.csv -o features.csv
+
+    IBSI-1 digital phantom, reference values
+    feature                 value
+    stat_mean               2.15
+    stat_var                3.05
+    stat_skew               1.08
+    stat_kurt              -0.355
+    stat_median             1.00
+    stat_max                6.00
+    morph_pca_elongation    0.816
+    cm_joint_entr_2D_avg    2.05
+  artifact_note: "An excerpt of the published IBSI-1 reference values for the digital phantom, not the literal CLI output. The rtools engine reproduces 270 of 270 phantom features."
+  gives:
+    - t: "IBSI-1 and IBSI-SUV v3.1"
+      d: "A pure-Python engine that matches the IBSI-1 digital phantom and the PET SUV reference objects."
+    - t: "DICOM to model in one tool"
+      d: "Convert DICOM and RTSTRUCT, validate pair manifests, extract features, merge clinical data and fit survival and machine-learning models."
+    - t: "Workflows"
+      d: "Generate and run multi-step pipelines from the same commands, inline or with Nextflow."
+    - t: "Shape and spiculation"
+      d: "cMCF shape descriptors, including the spiculation biomarkers."
+    - t: "Ready for agents"
+      d: "JSON output and structured errors, plus an agent skill shipped in the repository."
+  steps:
+    - t: "Install the package."
+      cmd: "pip install qradiomics"
+    - t: "Check that the pair manifest is valid."
+      cmd: "qr select validate pairs.parquet"
+    - t: "Extract features for every pair."
+      cmd: "qr extract -m manifest.csv -o features.csv"
+    - t: "Join the clinical table."
+      cmd: "qr results merge -f features.csv -c clinical.csv -o analysis_ready.csv"
+    - t: "Fit survival models."
+      cmd: "qr analyze survival -i analysis_ready.csv"
+  deeper:
+    - t: "Lung1 end to end"
+      url: "/posts/2026-11-28-qradiomics-lung1-end-to-end/"
+      d: "From TCIA DICOM to a ranked Cox model, one command at a time."
+    - t: "Workflows and agents"
+      url: "/posts/2026-11-28-qradiomics-workflows-and-agents/"
+      d: "Pipeline assembly, agentic radiomics and the AI-agent skill."
+    - t: "Reproducibility and validation"
+      url: "/posts/2026-11-28-qradiomics-reproducibility-and-validation/"
+      d: "Published-paper reproduction, validated cohorts and per-family IBSI parity."
+    - t: "IBSI parity summary tables"
+      url: "/posts/2026-11-28-qradiomics-ibsi-and-reproducibility-details/"
+      d: "Parity and reproduction of eight published protocols."
+    - t: "CLI and API reference"
+      url: "/posts/2026-11-28-qradiomics-cli-and-api-reference/"
+      d: "Commands, Python API, shape analysis and repository layout."
+
 ---
 
 **License:** MIT · **Python:** 3.11+ · **Version:** 0.9.9 · **Repo:** [choilab-jefferson/qradiomics](https://github.com/choilab-jefferson/qradiomics) · **PyPI:** [qradiomics](https://pypi.org/project/qradiomics/)
