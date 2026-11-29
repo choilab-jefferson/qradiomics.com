@@ -824,25 +824,44 @@ h1, h2, h3, h4 {
     display: none !important;
 }
 
-/* ---------- Home header: the hero carries the only logo ---------- */
+/* ---------- Home header: the big hero logo takes the logo's place ----------
+   The small header logo is hidden and the header takes no height, so the hero
+   logo sits in the header row. The nav row is pinned to the same top line, at
+   the right of the container, and the focus column leaves room for it. */
+:root {
+    --home-top: 20px;
+    --home-nav-h: 64px;
+}
 .header--home {
     border-bottom: 0;
     background: transparent;
+    position: relative;
+    height: 0;
+    z-index: 3;
 }
 .header--home .logo a {
     display: none;
 }
 .header--home .header-nav {
+    position: absolute;
+    top: var(--home-top);
+    left: 0;
+    right: 0;
     justify-content: flex-end;
+    --header-height: var(--home-nav-h);
 }
 .header--home .menu {
     order: 1;
 }
 .header--home .logo {
     order: 2;
+    min-height: 0;
+}
+.header--home + .main {
+    padding-top: var(--home-top);
 }
 .header--home + .main .q-hero {
-    padding-top: 12px;
+    padding-top: 0;
 }
 /* Both columns share a top line and end together: the focus list stretches to
    the height of the copy column. */
@@ -855,6 +874,7 @@ h1, h2, h3, h4 {
 .q-focus {
     display: flex;
     flex-direction: column;
+    padding-top: var(--home-nav-h);
 }
 .q-focus .q-list {
     flex: 1;
@@ -870,12 +890,49 @@ h1, h2, h3, h4 {
     .q-focus .q-list li {
         flex: none;
     }
+    .q-focus {
+        padding-top: 0;
+    }
+    /* Narrow: the nav row stacks under the logo, and the hero copy leaves
+       room for it. */
+    :root {
+        --home-nav-h: 46px;
+        --home-logo-h: 90px;
+    }
     .header--home .header-nav {
-        justify-content: space-between;
+        top: calc(var(--home-top) + var(--home-logo-h) + 8px);
+        height: var(--home-nav-h);
+        line-height: var(--home-nav-h);
+        justify-content: flex-start;
     }
     .header--home .menu {
         flex: 1;
         justify-content: flex-start;
+        line-height: var(--home-nav-h);
+        padding-bottom: 0;
+    }
+    .header--home + .main .q-logo-hero {
+        margin-bottom: calc(var(--home-nav-h) + 8px + 16px);
+    }
+}
+@media screen and (max-width: 640px) {
+    :root {
+        --home-nav-h: 72px;
+        --home-logo-h: 72px;
+    }
+    .header--home .header-nav {
+        line-height: 36px;
+    }
+    .header--home .menu {
+        flex-wrap: wrap;
+        overflow: visible;
+        column-gap: 16px;
+        line-height: 36px;
+        align-content: flex-start;
+    }
+    .header--home .logo {
+        line-height: 36px;
+        align-self: flex-start;
     }
 }
 
