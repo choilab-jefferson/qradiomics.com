@@ -1,0 +1,65 @@
+{{- /* Projects index: current tools first, then the earlier projects.
+       Rows with rules, the same system as the home tools list. All plain HTML,
+       so everything shows without JavaScript. Current rows read the `project:`
+       params of the page they link to (medimage has none and carries its own
+       fields in _index.md); the version is refreshed in the browser by
+       assets/js/qualia.js. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+
+{{- if .Content }}
+<div class="post-content md-content">{{ .Content }}</div>
+{{- end }}
+
+<section class="q-section q-plist" aria-labelledby="q-current-h">
+  <h2 id="q-current-h">Current</h2>
+  <ul class="q-prows">
+    {{- range .Params.current }}
+    {{- $item := . }}
+    {{- with site.GetPage .page }}
+    {{- $pg := . }}
+    {{- $p := $pg.Params.project | default dict }}
+    <li class="q-prow">
+      <div class="q-prow-head">
+        <a href="{{ $pg.RelPermalink }}">{{ $item.name | default $p.name }}</a>
+        {{- with $p.version }} <span class="q-ver" data-q-version data-source="{{ $p.source }}" data-id="{{ $p.live_id }}" title="Latest release">v{{ . }}</span>{{ end }}
+      </div>
+      <div class="q-prow-body">
+        <p>{{ $item.desc | default $p.tagline }}</p>
+        {{- $links := $item.links | default $p.links | default slice }}
+        {{- $shown := slice }}
+        {{- range $links }}{{ if in (slice "GitHub" "PyPI") .label }}{{ $shown = $shown | append . }}{{ end }}{{ end }}
+        {{- with $shown }}
+        <ul class="q-links">
+          {{- range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+        </ul>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</section>
+
+<section class="q-section q-plist" aria-labelledby="q-earlier-h">
+  <h2 id="q-earlier-h">Earlier projects</h2>
+  <ul class="q-prows">
+    {{- range sort .Pages "File.ContentBaseName" "desc" }}
+    <li class="q-prow">
+      <div class="q-prow-head">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="q-ver q-year">{{ substr .File.ContentBaseName 0 4 }}</span>
+      </div>
+      <div class="q-prow-body">
+        {{- with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        {{- if .Params.legacy }}<p class="q-note">No longer maintained. Superseded by <a href="{{ "qradiomics/" | relURL }}">QRadiomics</a>.</p>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

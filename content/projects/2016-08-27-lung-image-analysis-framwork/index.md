@@ -1,6 +1,8 @@
 ---
-title: "Lung Image Analysis Framwork"
+title: "Lung Image Analysis Framework"
 date: "2016-08-27T03:31:31.000-04:00"
+summary: "A basic framework for pulmonary nodule detection and characterization in CT."
+legacy: true
 aliases:
   - /portfolio/lung-image-analysis-framwork/
 description: "> ⚠️ This project is no longer maintained. It has been superseded by QRadiomics, which provides a unified modern Python implementation. A basic framework..."

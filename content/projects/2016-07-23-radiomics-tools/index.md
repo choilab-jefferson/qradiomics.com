@@ -2,6 +2,8 @@
 title: "Radiomics Tools"
 date: "2016-07-23T23:00:14.000-04:00"
 lastmod: "2026-11-15T00:25:00.000-05:00"
+summary: "Image processing tools and ruffus based pipeline for radiomics feature analysis."
+legacy: true
 aliases:
   - /portfolio/radiomics-tools/
 description: "> ⚠️ This project is no longer maintained. It has been superseded by QRadiomics, which provides a unified modern Python implementation. Image processing..."
