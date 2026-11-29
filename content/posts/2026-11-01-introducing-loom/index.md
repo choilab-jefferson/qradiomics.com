@@ -153,8 +153,8 @@ Interactive terminals such as `agy`, `claude` and `opencode` are good for open-e
 
 ```bash
 # Option 1: via nexus-lite (downloads and SHA-256-verifies ~/.local/bin/loom).
-# The installer's default pin is loom 0.4.0, so ask for 0.5.0 explicitly.
-pip install nexus-lite && nexus-lite loom install --version 0.5.0
+# Since nexus-lite 0.5.1 the installer's default is loom 0.5.0.
+pip install -U nexus-lite && nexus-lite loom install
 
 # Option 2: checksum-verified prebuilt binary (Linux amd64 shown)
 curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/loom-linux-amd64

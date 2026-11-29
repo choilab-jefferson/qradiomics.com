@@ -61,7 +61,7 @@ The [v0.5.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/ta
 - **Recoverable `path_escape`** (fatal only under `--phi`), unlimited consecutive tool errors by default, and extra `TaskResult` fields (`partial_output`, `last_error`, `turns_used`, `max_turns`).
 - **Read-tool footers** with the total line count and a `continue with start_line=K` hint.
 
-**Companion version.** loom `v0.5.0` pairs with [nexus-lite](/nexus-lite/) `v0.5.0`. Loop mode needs loom `v0.4.0` or newer.
+**Companion version.** loom `v0.5.0` pairs with [nexus-lite](/nexus-lite/) `v0.5.1`. Loop mode needs loom `v0.4.0` or newer, and since nexus-lite `v0.5.1` the installer defaults to loom `0.5.0`.
 
 ## Three IBSI radiomics verification suites
 
