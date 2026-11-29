@@ -80,8 +80,11 @@
     {{- partial "post_meta.html" . -}}
   </div>
 
+  {{- /* The page's own markdown shares the post layout: contents sidebar from
+         1100px (qualia.css .q-post-cols), text at article measure. */}}
+  <div class="q-post-cols q-proj-body">
   {{- if (.Param "ShowToc") }}
-  <div class="q-proj-body">{{- partial "toc.html" . }}</div>
+  {{- partial "toc.html" . }}
   {{- end }}
 
   {{- if .Content }}
@@ -93,6 +96,7 @@
   {{- end }}
 
   {{- partial "extend_post_content.html" . }}
+  </div>
 
   <footer class="post-footer">
     {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
