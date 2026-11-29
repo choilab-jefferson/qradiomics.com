@@ -529,7 +529,7 @@ h1, h2, h3, h4 {
     max-width: none;
 }
 .post-content > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, hr) {
-    max-width: 72ch;
+    max-width: 74ch;
 }
 .post-content > p:has(> img:only-child),
 .post-content > p:has(> a:only-child > img:only-child) {
@@ -938,16 +938,16 @@ h1, h2, h3, h4 {
 
 /* ---------- Post columns: text and a sticky contents sidebar ---------- */
 .post-header .post-description {
-    max-width: 72ch;
+    max-width: 74ch;
 }
 .q-post-cols {
     display: block;
 }
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1100px) {
     .q-post-cols:has(> details.toc) {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 15rem;
-        column-gap: 56px;
+        grid-template-columns: minmax(0, 1fr) 14rem;
+        column-gap: 40px;
         align-items: start;
     }
     .q-post-cols > details.toc {
@@ -1012,18 +1012,10 @@ h1, h2, h3, h4 {
     }
 }
 
-/* ---------- List pages: readable measure inside the shared container ---------- */
-.q-topics,
-.q-status,
-.pagination,
-.post-entry,
-.page-header .post-description,
-.list .post-content {
-    max-width: 60rem;
-}
-body:has(.q-hero) .post-entry,
-body:has(.q-hero) .pagination {
-    max-width: none;
+/* ---------- List pages: use the full container. Only the intro line keeps a
+   readable measure. ---------- */
+.page-header .post-description {
+    max-width: 74ch;
 }
 
 /* ---------- Projects index ---------- */
