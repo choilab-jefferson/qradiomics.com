@@ -529,7 +529,7 @@ h1, h2, h3, h4 {
     max-width: none;
 }
 .post-content > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, hr) {
-    max-width: 72ch;
+    max-width: 74ch;
 }
 .post-content > p:has(> img:only-child),
 .post-content > p:has(> a:only-child > img:only-child) {
@@ -824,25 +824,44 @@ h1, h2, h3, h4 {
     display: none !important;
 }
 
-/* ---------- Home header: the hero carries the only logo ---------- */
+/* ---------- Home header: the big hero logo takes the logo's place ----------
+   The small header logo is hidden and the header takes no height, so the hero
+   logo sits in the header row. The nav row is pinned to the same top line, at
+   the right of the container, and the focus column leaves room for it. */
+:root {
+    --home-top: 20px;
+    --home-nav-h: 64px;
+}
 .header--home {
     border-bottom: 0;
     background: transparent;
+    position: relative;
+    height: 0;
+    z-index: 3;
 }
 .header--home .logo a {
     display: none;
 }
 .header--home .header-nav {
+    position: absolute;
+    top: var(--home-top);
+    left: 0;
+    right: 0;
     justify-content: flex-end;
+    --header-height: var(--home-nav-h);
 }
 .header--home .menu {
     order: 1;
 }
 .header--home .logo {
     order: 2;
+    min-height: 0;
+}
+.header--home + .main {
+    padding-top: var(--home-top);
 }
 .header--home + .main .q-hero {
-    padding-top: 12px;
+    padding-top: 0;
 }
 /* Both columns share a top line and end together: the focus list stretches to
    the height of the copy column. */
@@ -855,6 +874,7 @@ h1, h2, h3, h4 {
 .q-focus {
     display: flex;
     flex-direction: column;
+    padding-top: var(--home-nav-h);
 }
 .q-focus .q-list {
     flex: 1;
@@ -870,27 +890,64 @@ h1, h2, h3, h4 {
     .q-focus .q-list li {
         flex: none;
     }
+    .q-focus {
+        padding-top: 0;
+    }
+    /* Narrow: the nav row stacks under the logo, and the hero copy leaves
+       room for it. */
+    :root {
+        --home-nav-h: 46px;
+        --home-logo-h: 90px;
+    }
     .header--home .header-nav {
-        justify-content: space-between;
+        top: calc(var(--home-top) + var(--home-logo-h) + 8px);
+        height: var(--home-nav-h);
+        line-height: var(--home-nav-h);
+        justify-content: flex-start;
     }
     .header--home .menu {
         flex: 1;
         justify-content: flex-start;
+        line-height: var(--home-nav-h);
+        padding-bottom: 0;
+    }
+    .header--home + .main .q-logo-hero {
+        margin-bottom: calc(var(--home-nav-h) + 8px + 16px);
+    }
+}
+@media screen and (max-width: 640px) {
+    :root {
+        --home-nav-h: 72px;
+        --home-logo-h: 72px;
+    }
+    .header--home .header-nav {
+        line-height: 36px;
+    }
+    .header--home .menu {
+        flex-wrap: wrap;
+        overflow: visible;
+        column-gap: 16px;
+        line-height: 36px;
+        align-content: flex-start;
+    }
+    .header--home .logo {
+        line-height: 36px;
+        align-self: flex-start;
     }
 }
 
 /* ---------- Post columns: text and a sticky contents sidebar ---------- */
 .post-header .post-description {
-    max-width: 72ch;
+    max-width: 74ch;
 }
 .q-post-cols {
     display: block;
 }
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1100px) {
     .q-post-cols:has(> details.toc) {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 15rem;
-        column-gap: 56px;
+        grid-template-columns: minmax(0, 1fr) 14rem;
+        column-gap: 40px;
         align-items: start;
     }
     .q-post-cols > details.toc {
@@ -955,18 +1012,10 @@ h1, h2, h3, h4 {
     }
 }
 
-/* ---------- List pages: readable measure inside the shared container ---------- */
-.q-topics,
-.q-status,
-.pagination,
-.post-entry,
-.page-header .post-description,
-.list .post-content {
-    max-width: 60rem;
-}
-body:has(.q-hero) .post-entry,
-body:has(.q-hero) .pagination {
-    max-width: none;
+/* ---------- List pages: use the full container. Only the intro line keeps a
+   readable measure. ---------- */
+.page-header .post-description {
+    max-width: 74ch;
 }
 
 /* ---------- Projects index ---------- */
@@ -1156,4 +1205,11 @@ body:has(.q-hero) .pagination {
         padding-right: 8px;
         white-space: normal;
     }
+}
+
+/* Research projects rows: the title carries the row, so it reads as the lead line. */
+.q-prow-body .q-rtitle {
+    color: var(--primary);
+    font-weight: 600;
+    max-width: 52em;
 }

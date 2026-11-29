@@ -1,0 +1,32 @@
+# Research projects where Wookjin Choi is PI (or Subaward PI where marked).
+# Source: the Grant / Funding Activities section of the CV. Co-I and Co-PI
+# entries are left out on purpose. Order is the display order.
+- title: "Longitudinal CBCT radiomics analysis for lung cancer radiotherapy response and prognosis prediction"
+  funder: "Varian Medical Systems Research Grant"
+  period: "12/2023 to 12/2026"
+  status: active
+- title: "Interpretable Predictive Models for Radiation Therapy"
+  funder: "Sidney Kimmel Comprehensive Cancer Center at Thomas Jefferson University Hospital"
+  period: "01/2022 to present"
+  status: active
+- title: "Constructing a facial analytic deep learning training set for detecting frustration in early readers"
+  funder: "Propel Health Impact Grant"
+  period: "05/2023 to 04/2024"
+  status: completed
+  role: "Subaward PI"
+- title: "Acquisition of a GPU-Accelerated Deep-Learning Research Cluster"
+  funder: "DoD Research and Education Program for HBCU/MI Equipment/Instrumentation"
+  period: "05/2021 to 05/2022"
+  status: completed
+- title: "A Robust Human Action Recognition System using Multi-View Depth Videos for Safe and Reliable Human-Robot Interactions in a Mixed Reality Environment"
+  funder: "Innovation Fund, VSU and Commonwealth Center for Advanced Manufacturing (CCAM)"
+  period: "07/2020 to 07/2021"
+  status: completed
+- title: "3D Image Analysis for Computer Aided Diagnosis in Lung CT Image"
+  funder: "Basic Science Research Program, National Research Foundation of Korea"
+  period: "11/2013 to 07/2014"
+  status: completed
+- title: "A System for Computer Aided Detection of Pulmonary Disease"
+  funder: "Start-up Seed Grant, Small and Medium Business Administration of Korea"
+  period: "12/2013 to 12/2014"
+  status: completed
