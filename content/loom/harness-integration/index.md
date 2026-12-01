@@ -16,9 +16,11 @@ tags:
   - "CLI"
   - "Reproducibility"
 description: "How to drive loom v0.5.0 from your own harness: task JSON in, TaskResult and exit codes out, trace events, capability probing, a file-bus host and a 20-line loop, with every example run on the mock provider."
+aliases:
+  - /posts/2026-11-28-loom-harness-integration/
 ---
 
-This post is a detail page of **[Introducing loom](/posts/2026-11-01-introducing-loom/)**. It collects the integration surface for people who want to drive loom from their own harness: the task and result JSON, exit codes, trace events, capability probing and the file-bus host. Nothing here requires nexus-lite.
+This post is a detail page of **[Introducing loom](/loom/)**. It collects the integration surface for people who want to drive loom from their own harness: the task and result JSON, exit codes, trace events, capability probing and the file-bus host. Nothing here requires nexus-lite.
 
 ## The contract
 
@@ -117,10 +119,10 @@ with LoomAdapter().serve(bus, "worker", provider="mock", workspace=work) as loop
     loop.stop("done")
 ```
 
-The second is a command agent, `nexus-lite agent run NAME --shell 'loom -p "$(cat)" ... --context-in {context_in} --context-out {context_out}'`, shown in full in the [nexus-lite team and imaging post](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/#one-loom-worker-on-the-bus). Both were run with the mock provider.
+The second is a command agent, `nexus-lite agent run NAME --shell 'loom -p "$(cat)" ... --context-in {context_in} --context-out {context_out}'`, shown in full in the [nexus-lite team and imaging post](/nexus-lite/multi-agent-team-and-imaging/#one-loom-worker-on-the-bus). Both were run with the mock provider.
 
 **Several workers on one bus.** The pattern is two or more named `loom serve` instances, for example `builder` and `reviewer`, each with its own workspace and tool limits, plus a verifier written as ordinary code. A tested multi-instance example is not published yet; the [nexus-lite repository](https://github.com/choilab-jefferson/nexus.lite) is where it will land, so this post describes the pattern and does not show code for it.
 
-For a medical imaging example (a planner, `qr` extraction runners and a reviewer on one bus), see the [nexus-lite team and imaging post](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/#medical-imaging-use-case-coordinating-qr-over-the-bus).
+For a medical imaging example (a planner, `qr` extraction runners and a reviewer on one bus), see the [nexus-lite team and imaging post](/nexus-lite/multi-agent-team-and-imaging/#medical-imaging-use-case-coordinating-qr-over-the-bus).
 
-For provider and flag tables, budgets and what changed in `v0.5.0`, see [loom reference](/posts/2026-11-28-loom-reference/).
+For provider and flag tables, budgets and what changed in `v0.5.0`, see [loom reference](/loom/reference/).

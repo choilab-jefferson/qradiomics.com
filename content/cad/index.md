@@ -26,4 +26,4 @@ keywords: ["lung CAD", "computer-aided detection", "pulmonary nodule detection",
 
 ---
 
-**Modern follow-up:** Our current open-source lung imaging and radiomics work is unified in **[qradiomics](/qradiomics/)** (including interpretable [spiculation quantification](/posts/2020-11-17-reproducible-and-interpretable-spiculation-quantification-for-lung-cancer-screening/)) and our free Colab course **[medimage](/posts/2026-08-04-introducing-medimage/)**.
+**Modern follow-up:** Our current open-source lung imaging and radiomics work is unified in **[qradiomics](/qradiomics/)** (including interpretable [spiculation quantification](/posts/2020-11-17-reproducible-and-interpretable-spiculation-quantification-for-lung-cancer-screening/)) and our free Colab course **[medimage](/medimage/)**.

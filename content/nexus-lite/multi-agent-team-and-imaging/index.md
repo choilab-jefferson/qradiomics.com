@@ -16,9 +16,11 @@ tags:
   - "Radiomics"
   - "Reproducibility"
 description: "How a lead, planner, builder and runner share one nexus-lite bus, how to attach a loom serve worker, and an illustrative (not run end to end) plan for coordinating qr extraction with detached jobs."
+aliases:
+  - /posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/
 ---
 
-This post is a detail page of **[Introducing nexus-lite](/posts/2026-10-28-introducing-nexus-lite/)**. It covers how a team of agents shares one bus directory, how to attach a loom worker, and a sketch of coordinating `qradiomics` extraction over the bus. The loom side of the story is in the [loom post](/loom/).
+This post is a detail page of **[Introducing nexus-lite](/nexus-lite/)**. It covers how a team of agents shares one bus directory, how to attach a loom worker, and a sketch of coordinating `qradiomics` extraction over the bus. The loom side of the story is in the [loom post](/loom/).
 
 ### Team roles
 
@@ -91,4 +93,4 @@ nexus-lite job start "extract-$case_id" --notify planner -- \
 
 The plumbing was executed of this arrangement with a stand-in command in place of `qr`: two `agent run` messages started two detached jobs, and the planner received both `job ... OK rc=0` messages and the files. `qr` itself was not run under it, and no real cohort or provider was involved. Keep patient data inside your institution's boundary. `NEXUS_SENSITIVITY=phi` restricts dispatch to local runners, and loom has `--phi` for local-only model endpoints.
 
-The four imaging workflows that do exist today (shape swarm, de-identification, multi-modality swarm, Lung1 audit), the loom IBSI benchmark caveats and the Colab notebooks are in [nexus-lite demos, benchmark and Colab notebooks](/posts/2026-11-28-nexus-lite-demos-and-colab/).
+The four imaging workflows that do exist today (shape swarm, de-identification, multi-modality swarm, Lung1 audit), the loom IBSI benchmark caveats and the Colab notebooks are in [nexus-lite demos, benchmark and Colab notebooks](/nexus-lite/demos-and-colab/).

@@ -21,6 +21,9 @@ cover:
   image: "images/medimage-overview.svg"
   alt: "medimage curriculum overview: Part I Foundations (Ch 1-5), Part II Applications (Ch 6-8), Part III Methods (Ch 9-13)"
   relative: true
+aliases:
+  - /posts/2026-08-04-introducing-medimage/
+  - /2026/08/04/introducing-medimage/
 ---
 
 **medimage** is a free, notebook-based course, not just a code library. Every chapter runs directly
@@ -29,7 +32,7 @@ in **Google Colab** with no local setup: open a notebook, run the cells, and you
 file to measuring body composition on CT and MR, and finally to reproducing a published radiomics
 result end to end. No prior background in medical imaging is assumed.
 
-**License:** MIT · **Repo:** [choilab-jefferson/medimage](https://github.com/choilab-jefferson/medimage)
+**License:** MIT · **Repo:** [choilab-jefferson/medimage](https://github.com/choilab-jefferson/medimage) · **DOI:** [10.5281/zenodo.24732586](https://doi.org/10.5281/zenodo.24732586)
 
 ## Curriculum
 

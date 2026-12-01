@@ -35,7 +35,7 @@ Wookjin Choi works on **quantitative medical image analysis** for cancer diagnos
 radiation therapy. He builds
 **interpretable radiomics and deep learning models**, and the open-source software that
 makes them reproducible, including the [**qradiomics**](/qradiomics/) research CLI and the
-free [**medimage**](/posts/2026-08-04-introducing-medimage/) course. His work spans lung
+free [**medimage**](/medimage/) course. His work spans lung
 cancer screening, cardiac toxicity prediction from PET radiomics, MR-guided adaptive
 radiotherapy, and large language models for clinical information extraction.
 
@@ -174,7 +174,7 @@ All code is released through the [CHOI Lab GitHub organization](https://github.c
 - **[qradiomics](/qradiomics/)**: radiomics research CLI and library (`qr`): DICOM and Enhanced PET conversion, contracted pair manifests (`qr select validate`), self-contained pure-Python `rtools` set as the default extraction engine everywhere (simultaneously extracting IBSI-1 and legacy `rtools` features with `pyradiomics` and `pysera` strictly opt-in) & IBSI-SUV v3.1 PET normalization, deformable registration (`sitk`, `plastimatch`, `elastix`), longitudinal contour QC (`qr longitudinal`), 3D shape biomarkers (`AHSN`, cMCF `spic6` defaults, solid-core remodeling), `inline` & packaged Nextflow workflow execution (`qr workflow run --executor nextflow`), and survival/ML benchmarking (`v0.9.9`). MIT · [PyPI](https://pypi.org/project/qradiomics/) · [GitHub](https://github.com/choilab-jefferson/qradiomics). Successor to `radiomics-tools`, `lung-image-analysis`, and `LungCancerScreeningRadiomics`.
 - **[nexus-lite](/nexus-lite/)**: Colab-ready, zero-server multi-agent orchestration kernel and scientific workflow suite (dependency-free stdlib PTYs `nexus_lite.pty` with Google Drive FUSE `/tmp` `AF_UNIX` fallback, file-native Bus `nexus_lite.filebus` + rebuildable `lite.db` index & `bus wait`, 3-tier memory `stm`/`mtm`/`ltm`, `agent run` & `LoomAdapter.serve()` loop mode, `ballot` voting, `xrun`-parity detached `job`/ledgers, parallel swarms, role pipelines, zero-preinstall Colab/sandbox remote compute, Colab Agent PCs, local Ollama GPU/CPU swarms, and 7 PyPI-direct Google Colab notebooks, `v0.5.0`). MIT · [PyPI](https://pypi.org/project/nexus-lite/) · [GitHub](https://github.com/choilab-jefferson/nexus.lite)
 - **[loom](/loom/)**: zero-dependency (Go stdlib only) sandboxed single-agent leaf CLI with workspace and `--tools`/glob confinement, shared-workspace per-file locks, multi-turn `loom.context.v1` piping, persistent `loom serve` file-bus loop mode (`pkg/filebus`), allowlisted commands with timeout clamping, background `job_*` tools, shell-less `run_readonly`, hard turn/token/time budgets + tool-result compaction, `--phi` local-only model confinement, and JSONL traces (`v0.5.0`). MIT · [GitHub](https://github.com/choilab-jefferson/nexus.loom)
-- **[medimage](/posts/2026-08-04-introducing-medimage/)**: free 13-chapter Google Colab course in quantitative medical image analysis, from DICOM basics to reproducing a published radiomics study. MIT · [GitHub](https://github.com/choilab-jefferson/medimage)
+- **[medimage](/medimage/)**: free 13-chapter Google Colab course in quantitative medical image analysis, from DICOM basics to reproducing a published radiomics study. MIT · [GitHub](https://github.com/choilab-jefferson/medimage)
 - **[CIR / CIRDataset](https://github.com/choilab-jefferson/CIR)**: clinically-interpretable lung nodule radiomics (spiculation and lobulation quantification) and the MICCAI 2022 dataset.
 - **[PathCNN](https://github.com/mskspi/PathCNN)**: interpretable CNN for survival prediction and pathway analysis (Bioinformatics / ISMB 2021).
 - **[Computational Medical Physicist Gem](/posts/2026-05-24-announcing-gemini-gem-for-computational-medical-physics/)**: free Gemini assistant for medical image computing, dosimetry, protocol QA, and Monte Carlo work.
@@ -183,6 +183,6 @@ All code is released through the [CHOI Lab GitHub organization](https://github.c
 
 ## Teaching
 
-- **[medimage](/posts/2026-08-04-introducing-medimage/)** (2026): open, self-paced course in quantitative medical image analysis; every chapter runs in Google Colab with no local setup.
+- **[medimage](/medimage/)** (2026): open, self-paced course in quantitative medical image analysis; every chapter runs in Google Colab with no local setup.
 - **[Notion workspace](https://choiw.notion.site/)**: course materials, deep learning guides, and student portfolios.
 - **Virginia State University, 2019–2021**: programming, discrete structures, data structures, algorithms, computer networks, senior projects, and graduate courses in machine learning, [parallel and distributed programming](https://choiw.notion.site/CSCI-471-Parallel-Distributed-Programming-3a86834330d64209b746ee5ea777a340), and [deep learning](https://choiw.notion.site/CSCI-640-Introduction-to-Deep-Learning-355fd451d01543e49b3a4b19e30ca36a).

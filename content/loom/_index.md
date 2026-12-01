@@ -23,14 +23,14 @@ tags:
   - "Radiomics"
   - "Reproducibility"
 cover:
-  image: "images/loom-overview.svg"
+  image: "loom-overview.svg"
   alt: "loom zero-dependency sandboxed leaf-agent CLI architecture for nexus-lite and qradiomics"
   relative: true
 aliases:
-  - /loom/
   - /nexus-loom/
   - /2026/11/01/introducing-loom/
   - /projects/loom/
+  - /posts/2026-11-01-introducing-loom/
 description: "loom v0.5.0 is a zero-dependency Go CLI that runs one budgeted, sandboxed, traced coding agent per task with PHI-safe local model enforcement."
 schema: "software"
 schemaCategory: "DeveloperApplication"
@@ -96,15 +96,14 @@ project:
       cmd: "./loom serve --bus-dir .nexus/bus --name loom-a1 --workspace ./work --provider ollama"
   deeper:
     - t: "Building a harness on loom"
-      url: "/posts/2026-11-28-loom-harness-integration/"
+      url: "/loom/harness-integration/"
       d: "Task JSON, TaskResult, exit codes, trace events and a complete Python loop."
     - t: "loom v0.5.0 reference"
-      url: "/posts/2026-11-28-loom-reference/"
+      url: "/loom/reference/"
       d: "Provider and flag tables, what changed in v0.5.0, and the IBSI verification suites."
     - t: "nexus-lite and loom in context"
-      url: "/posts/2026-11-28-nexus-lite-and-loom-in-context/"
+      url: "/nexus-lite/in-context/"
       d: "Similar projects and a three-runtime comparison."
-
 ---
 
 **[loom](https://github.com/choilab-jefferson/nexus.loom)** (`v0.5.0`, MIT) is a small single-agent CLI written in Go (standard library only, no third-party modules). One call runs one bounded task for an unattended worker: it talks to a model, runs the tools the model asks for inside a workspace, stops on hard budgets, and reports a JSON result, a trace and an exit code. It can run one-shot or stay alive as a worker on a shared file bus (`loom serve`).
@@ -113,7 +112,7 @@ loom is deliberately **not** an orchestrator. In our stack each layer has one jo
 
 | Layer | Project | Job |
 | :--- | :--- | :--- |
-| Domain tools | **[qradiomics](/qradiomics/)** (`qr`) and **[medimage](/posts/2026-08-04-introducing-medimage/)** | Radiomics, DICOM, shape biomarkers, and a 13-chapter Colab course |
+| Domain tools | **[qradiomics](/qradiomics/)** (`qr`) and **[medimage](/medimage/)** | Radiomics, DICOM, shape biomarkers, and a 13-chapter Colab course |
 | Multi-agent environment | **[nexus-lite](/nexus-lite/)** | File bus, wake-up, detached jobs, ledgers, orchestration, team roles |
 | Single agent worker | **loom** | One sandboxed agent run with a contract |
 
@@ -124,7 +123,7 @@ loom is deliberately **not** an orchestrator. In our stack each layer has one jo
 
 One loom call is one user turn. The caller owns the prompt loop and the history.
 
-![A frozen prefix and the prompt go to the model, loom runs tool calls in the workspace, compaction runs before each send, and the run ends in a result, trace and context file](images/loom-run-loop.svg)
+![A frozen prefix and the prompt go to the model, loom runs tool calls in the workspace, compaction runs before each send, and the run ends in a result, trace and context file](loom-run-loop.svg)
 
 1. **Frozen prefix.** The system prompt, the sorted tool schemas, `AGENTS.md` (if found) and an optional context pack are hashed once. The hash must not change during the run, so provider prompt caches stay valid.
 2. **Tool loop.** The model answers or asks for tools. loom runs each call and feeds the observation back. The 13 built-in tools are `read_file`, `list_dir`, `search`, `edit_file`, `write_file`, `run_command`, `run_readonly`, `job_start`, `job_status`, `job_log`, `job_wait`, `job_kill` and `escalate`. Which of them the model sees is decided by your flags, not by the prompt.
@@ -141,7 +140,7 @@ What loom reads on its own is also small but not zero. No configuration file is 
 
 ## Why loom
 
-In one line: loom is one agent, nexus-lite is the coordination mechanism, and the policy sits above both. loom is a single-agent worker, so the nearest alternatives are other minimal coding-agent harnesses such as [pi](https://github.com/badlogic/pi-mono); the multi-agent neighbours are covered in the nexus-lite post. loom's niche is the contract around one run: hard budgets, a JSON result, a trace and an exit code, with a standard-library Go binary. A small comparison of loom v0.5.0 against pi and mini-swe-agent (n=3 per cell, all three at ceiling) is in [nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/#runtime-comparison-loom-vs-pi-vs-mini-swe-agent). A note on the name: "loom" is a common name, and this one is [choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom), a Go single-agent worker, unrelated to other tools called Loom.
+In one line: loom is one agent, nexus-lite is the coordination mechanism, and the policy sits above both. loom is a single-agent worker, so the nearest alternatives are other minimal coding-agent harnesses such as [pi](https://github.com/badlogic/pi-mono); the multi-agent neighbours are covered in the nexus-lite post. loom's niche is the contract around one run: hard budgets, a JSON result, a trace and an exit code, with a standard-library Go binary. A small comparison of loom v0.5.0 against pi and mini-swe-agent (n=3 per cell, all three at ceiling) is in [nexus-lite and loom in context](/nexus-lite/in-context/#runtime-comparison-loom-vs-pi-vs-mini-swe-agent). A note on the name: "loom" is a common name, and this one is [choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom), a Go single-agent worker, unrelated to other tools called Loom.
 
 Interactive terminals such as `agy`, `claude` and `opencode` are good for open-ended sessions. Unattended pipelines in Colab, CI and HPC also need a worker with a contract:
 
@@ -186,7 +185,7 @@ loom serve --bus-dir .nexus/bus --name loom-a1 --workspace ./work --provider ant
 
 ## Build your own harness on loom
 
-loom was designed as a contract-first leaf. The supported integration surface is [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md): `schema_version` is `1`, changes are additive, and consumers must ignore unknown keys. Nothing requires nexus-lite; loom leaves verification, memory editing, routing and policy to the harness. A run takes a task JSON and returns a `TaskResult` whose `exit_code` is also the process exit code (`0` success, `1` task failure, `2` harness or policy error, `3` escalation, `4` budget, `130` interrupted). The full walk-through, including a 20-line Python loop, trace events, `loom capabilities --json` and the file-bus host, is in **[Building a harness on loom](/posts/2026-11-28-loom-harness-integration/)**.
+loom was designed as a contract-first leaf. The supported integration surface is [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md): `schema_version` is `1`, changes are additive, and consumers must ignore unknown keys. Nothing requires nexus-lite; loom leaves verification, memory editing, routing and policy to the harness. A run takes a task JSON and returns a `TaskResult` whose `exit_code` is also the process exit code (`0` success, `1` task failure, `2` harness or policy error, `3` escalation, `4` budget, `130` interrupted). The full walk-through, including a 20-line Python loop, trace events, `loom capabilities --json` and the file-bus host, is in **[Building a harness on loom](/loom/harness-integration/)**.
 
 ## loom + nexus-lite as a multi-agent environment
 
@@ -196,17 +195,17 @@ loom was designed as a contract-first leaf. The supported integration surface is
 | Provides | Bounded run, tool confinement, trace, resume, `loom serve` | File bus, wake-up, cursors, `agent run`, detached jobs with `--notify`, ledgers, ballots, team roles, compute shipping |
 | Leaves out | Sub-agents and orchestration | Running a model's tool calls safely |
 
-![One shared bus directory with a human lead, a planner harness, two loom workers and CLI runners around it](images/bus-topology.svg)
+![One shared bus directory with a human lead, a planner harness, two loom workers and CLI runners around it](bus-topology.svg)
 
-Every participant reads and writes the same bus directory, which can sit on a VM, a sandbox or a Colab Drive mount. A `loom serve` worker registers a session file, wakes on the same signals as other participants, reads its inbox between turns and answers with `loom.result` messages. Background jobs report through the shared `job` message kind, whether they were started by `nexus-lite job start --notify` or by loom's own `job_start`. nexus-lite also ships a team protocol (lead, planner, builder, runner) in its `nexus-agent-team` skill; the roles and the rule that approvals come from the human lead are described in [nexus-lite: team roles, loom workers and a `qr` sketch](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/#team-roles).
+Every participant reads and writes the same bus directory, which can sit on a VM, a sandbox or a Colab Drive mount. A `loom serve` worker registers a session file, wakes on the same signals as other participants, reads its inbox between turns and answers with `loom.result` messages. Background jobs report through the shared `job` message kind, whether they were started by `nexus-lite job start --notify` or by loom's own `job_start`. nexus-lite also ships a team protocol (lead, planner, builder, runner) in its `nexus-agent-team` skill; the roles and the rule that approvals come from the human lead are described in [nexus-lite: team roles, loom workers and a `qr` sketch](/nexus-lite/multi-agent-team-and-imaging/#team-roles).
 
-The code for making loom a bus member from nexus-lite (an adapter and a command agent) and the multi-worker pattern are in [Building a harness on loom](/posts/2026-11-28-loom-harness-integration/#making-loom-a-bus-member-from-nexus-lite). For a medical imaging example (a planner, `qr` extraction runners and a reviewer on one bus), see [nexus-lite: team roles, loom workers and a `qr` sketch](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/#medical-imaging-use-case-coordinating-qr-over-the-bus).
+The code for making loom a bus member from nexus-lite (an adapter and a command agent) and the multi-worker pattern are in [Building a harness on loom](/loom/harness-integration/#making-loom-a-bus-member-from-nexus-lite). For a medical imaging example (a planner, `qr` extraction runners and a reviewer on one bus), see [nexus-lite: team roles, loom workers and a `qr` sketch](/nexus-lite/multi-agent-team-and-imaging/#medical-imaging-use-case-coordinating-qr-over-the-bus).
 
 ## Details
 
-- **[Building a harness on loom](/posts/2026-11-28-loom-harness-integration/):** task JSON, `TaskResult`, exit codes, trace events, capabilities, the file-bus host and a complete Python loop.
-- **[loom v0.5.0 reference](/posts/2026-11-28-loom-reference/):** provider and flag tables, what changed in `v0.5.0`, and the three IBSI verification suites (93 hidden tests).
-- **[nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/):** similar projects and a three-runtime comparison (loom, pi, mini-swe-agent).
+- **[Building a harness on loom](/loom/harness-integration/):** task JSON, `TaskResult`, exit codes, trace events, capabilities, the file-bus host and a complete Python loop.
+- **[loom v0.5.0 reference](/loom/reference/):** provider and flag tables, what changed in `v0.5.0`, and the three IBSI verification suites (93 hidden tests).
+- **[nexus-lite and loom in context](/nexus-lite/in-context/):** similar projects and a three-runtime comparison (loom, pi, mini-swe-agent).
 
 For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.9` (`qradiomics.io.dicom.pet_suv`).
 
