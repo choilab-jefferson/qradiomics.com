@@ -30,14 +30,14 @@ With `qradiomics` (`v0.9.9` on PyPI), pure-Python `rtools` is the default engine
 | **Simultaneous Legacy `rtools` Features (`ibsi=False`)** | `qradiomics.feature.rtools` | Compiled ITK C++ `FeatureExtraction` binary (`2D`, intensity, geometry, shape, GLCM, GLRLM) | **97 / 97 (100%)** C++-exact (`367` combined with IBSI-1) |
 | **IBSI-SUV v3.1 PET Standardization** | `qradiomics.io.dicom.pet_suv` | IBSI-SUV v3.1 Digital Reference Objects + ACRIN 6668 clinical PET (`BW`, `LBM`, `LBMJAMES128`, `LBMJANMA`, `IBW`, `BSA`) | **58 / 58 (100%)** DROs (`±1e-4`) + **16 / 16 (100%)** clinical series |
 
-## End-to-end reproducibility across 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations)
+## End-to-end reproducibility across 8 protocols
 
 Rather than validating pipeline runtime alone, `qradiomics` ships deployable pipeline bundles (`pipelines/lung1/`, `pipelines/nsclc_cetuximab/`, `pipelines/lidc_idri/`, `pipelines/acrin_heart/`) that quantitatively reproduce 8 benchmarks (6 paper reproductions, 2 Aerts 2014 method re-implementations) out of the box:
 
 | Benchmark Study | Cohort | Protocol | `qradiomics` Result | Published Reference |
 | :--- | :--- | :--- | :--- | :--- |
-| **Aerts 2014 method re-implementation** (4 features, *Nat Commun* 2014) | TCIA Lung1 (n = 419 with GTV-1) | Univariate & 5-fold CV Cox PH (`Busyness` p < 1e-4) | **c-index `0.579`** (95% CI 0.546 to 0.612; internal 5-fold CV, GTV-1, n = 419) | n/a |
-| **Aerts 2014 method re-implementation (transfer)** | Lung1 → NSCLC-Cetuximab, GTV-based (n = 459) | 4-feature signature external transfer | **c-index `0.551`** (95% CI 0.514 to 0.589); tumour volume alone 0.562 | n/a (not evaluated in Aerts 2014) |
+| **Aerts 2014** (*Nat Commun*, method re-impl.) | TCIA Lung1 (n = 419) | 4-feature Cox PH, 5-fold CV | **c-index `0.579`** | n/a (internal CV) |
+| **Aerts 2014** (transfer, method re-impl.) | Lung1 → NSCLC-Cetuximab (n = 459) | 4-feature signature transfer | **c-index `0.551`** (volume alone `0.562`) | n/a |
 | **Choi & Choi 2014** (*CMPB*) | LIDC-IDRI (1,018 scans, 33,108 candidates) | 180-D `AHSN` + patient-grouped 5-fold CV | **AUC `0.727 ± 0.005`** | `0.85–0.93` |
 | **Choi et al. 2018** (*Med Phys*) | LIDC-IDRI (4,248 nodules) | `radiomics50` (1,409 → top 50) | **AUC `0.872 ± 0.010`** | `0.83–0.95` |
 | **Choi et al. 2021** (*CMPB*, `spic6`) | LIDC-IDRI (4,248 nodules) | 6 interpretable spiculation features (`spic6`) | **AUC `0.816 ± 0.006`** | `0.80–0.85` (Exact) |
