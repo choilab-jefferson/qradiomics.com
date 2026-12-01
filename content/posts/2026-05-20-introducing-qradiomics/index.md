@@ -100,7 +100,7 @@ The same pipeline has been validated end-to-end on TCIA data:
 
 - **NSCLC-Radiomics (Lung1)**: Aerts 2014 discovery cohort (n=420), open access
 - **LIDC-IDRI**: full 1,018-scan reference benchmark, open access
-- **NSCLC-Cetuximab**: external validation (n=460), available via NCI data access agreement
+- **NSCLC-Cetuximab**: external transfer cohort (GTV-based, n=489 usable), available via NCI data access agreement
 - **ACRIN-NSCLC-FDG-PET**: PET/CT with cardiac and pulmonary ROIs, open access
 
 ## Get started
