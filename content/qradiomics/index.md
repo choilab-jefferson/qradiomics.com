@@ -25,8 +25,9 @@ tags:
 aliases:
   - /portfolio/qradiomics/
   - /projects/2026-05-17-qradiomics/
-description: "QRadiomics (v0.9.9) is an open-source CLI and library for reproducible radiomics: pure-Python rtools extraction with IBSI-1 and IBSI-SUV v3.1 parity, pair manifests, packaged Nextflow orchestration, cMCF spiculation biomarkers, TCIA automation and survival/ML benchmarking."
+description: "QRadiomics (v0.9.9): open-source pure-Python CLI for reproducible IBSI-1 and IBSI-SUV v3.1 radiomics, DICOM conversion, Nextflow pipelines, and survival ML."
 schema: "software"
+schemaFeatures: "DICOM and Enhanced PET conversion, pair manifests (qr select validate), self-contained pure-Python IBSI-1 (rtools) and IBSI-SUV v3.1 PET standardization with zero mandatory PyRadiomics/C++ dependencies, simultaneous IBSI-1 and legacy feature extraction with optional PyRadiomics/PySERA cross-comparison, deformable registration (SimpleITK, Plastimatch, Elastix), longitudinal contour QC, conformal cMCF 3D shape descriptors (AHSN, spic6, solid-core remodeling), packaged Nextflow and inline workflow orchestration, survival analysis and multi-model ML benchmarking"
 layout: "project"
 project:
   name: "qradiomics"

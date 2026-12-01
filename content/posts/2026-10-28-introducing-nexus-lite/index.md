@@ -27,7 +27,11 @@ cover:
 aliases:
   - /2026/10/28/introducing-nexus-lite/
   - /nexus-lite/
-description: "nexus-lite v0.5.1 is a dependency-free Python kernel that lets CLI agents, a human lead and sandboxed loom workers share one file-based message bus, detached jobs and a ledger, with 7 Google Colab notebooks and radiomics workflows built on qradiomics and medimage."
+description: "nexus-lite v0.5.1 is a zero-dependency Python kernel for multi-agent CLI workflows on a file bus, with Colab notebooks for qradiomics and medimage."
+schema: "software"
+schemaOS: "Linux, macOS"
+schemaCategory: "DeveloperApplication"
+schemaFeatures: "Standard-library Python kernel with zero dependencies, file-based message bus, detached job ledger, code-based voting, shared wiki, Google Colab helpers, loom worker integration"
 layout: "project"
 project:
   name: "nexus-lite"

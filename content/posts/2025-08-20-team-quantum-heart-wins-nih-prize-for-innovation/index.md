@@ -22,7 +22,7 @@ cover:
   relative: true
 aliases:
   - /2025/08/20/team-quantum-heart-wins-nih-prize-for-innovation/
-description: "https://datascience.nih.gov/tools and analytics/quantum computing new frontiers biomedical research innovation lab Last December, I had the incredible..."
+description: "Team Quantum Heart wins an NIH Biomedical Quantum Computation Challenge prize for innovation in quantum computing for cardiac and biomedical research."
 ---
 
 [https://datascience.nih.gov/tools-and-analytics/quantum-computing-new-frontiers-biomedical-research-innovation-lab](https://datascience.nih.gov/tools-and-analytics/quantum-computing-new-frontiers-biomedical-research-innovation-lab)

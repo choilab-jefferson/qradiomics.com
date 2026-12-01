@@ -16,7 +16,7 @@ tags:
   - "robustness"
 aliases:
   - /2016/08/05/identification-of-robust-normal-lung-ct-texture-features-for-the-prediction-of-radiation-induced-lung-disease/
-description: "2016 AAPM annual meeting http://onlinelibrary.wiley.com/doi/10.1118/1.4955803/abstract"
+description: "AAPM 2016 poster on identifying robust normal lung CT texture features for predicting radiation-induced lung disease."
 ---
 
 2016 AAPM annual meeting
