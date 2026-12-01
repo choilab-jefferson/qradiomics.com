@@ -146,14 +146,14 @@ All three flow cleanly through `convert → extract → results merge → analyz
 
 ## Verified End-to-End Pipelines
 
-Each row is a published study whose protocol has been reproduced end-to-end in this repo. Pick the row matching your study, run the listed command, and the result will be within reported tolerance of the paper.
+Pick the row matching your study and run its entry point. The paper's value is in parentheses.
 
-| Pipeline | Paper anchor | Entry point | Verified outcome |
+| Pipeline | Paper | Entry point | Result (paper) |
 |---|---|---|---|
-| **LIDC AHSN nodule detection** | Choi & Choi, *Comput Methods Programs Biomed* 2014;113(1):37–54 ([doi](https://doi.org/10.1016/j.cmpb.2013.08.015)) | `pipelines/lidc_idri/ahsn_proxy.py` · `pipelines/lidc_idri/ahsn_hardneg.py` | 180-D AHSN descriptor on LIDC nodule vs non-nodule |
-| **LIDC + LUNGx malignancy radiomics (RM)** | Choi et al., *Med Phys* 2018;45(4):1537–1549 ([doi](https://doi.org/10.1002/mp.12820)) | `pipelines/lidc_idri/reproduce_papers.py` · `pipelines/lidc_idri/methods_compare.py` | LIDC RM AUC ≈ 0.816 ± 0.006 · LUNGx ext+cal ≈ 0.756 (paper: 0.80–0.85 / 0.76) |
-| **LUNGx interpretable spiculation (PM, RM+spic)** | Choi et al., *Comput Methods Programs Biomed* 2021;200:105839 ([doi](https://doi.org/10.1016/j.cmpb.2020.105839)) | `pipelines/lidc_idri/methods_compare.py` (PM) · `qradiomics.shape.spiculation_from_voxel` | radiomics+spic PM ≈ 0.868 ± 0.039 (paper: 0.85) |
-| **HeartToxicity FDG uptake 3-class (TJU prePT → ACRIN/HeartCB postPT)** | Choi et al., *JCO Clin Cancer Inform* 2024 Appendix C ([doi](https://doi.org/10.1200/CCI.23.00241)) | `qradiomics.feature.rtools` postPT-auto extractor + pyradiomics two-source concat (protocol reproduced on the public engine) | TJU prePT → ACRIN/HeartCB postPT external acc ≈ 0.80 / 0.78 (Step 1), matches paper anchor |
+| LIDC AHSN nodule detection | [Choi 2014 CMPB](https://doi.org/10.1016/j.cmpb.2013.08.015) | `lidc_idri/ahsn_proxy.py` | AUC 0.727 (0.85–0.93, proxy) |
+| LIDC malignancy radiomics | [Choi 2018 Med Phys](https://doi.org/10.1002/mp.12820) | `lidc_idri/methods_compare.py` | AUC 0.872 (0.83–0.95) |
+| Interpretable spiculation, LIDC-PM + LUNGx | [Choi 2021 CMPB](https://doi.org/10.1016/j.cmpb.2020.105839) | `lidc_idri/methods_compare.py` | PM 0.868 (0.85); LUNGx 0.756 (0.76) |
+| Cardiac FDG uptake, 3-class | [Choi 2024 JCO CCI](https://doi.org/10.1200/CCI.23.00241) | `qradiomics.feature.rtools` | Acc 0.80 / 0.78 (0.80 / 0.78) |
 
 Each entry point writes a JSON/CSV report next to the script; no manual gluing required. The detailed reproducibility breakdown above tracks the same numbers with full cohort tables and methods harness.
 
