@@ -14,7 +14,7 @@ hideMeta: true
 **Director**, Computational Healthcare & Oncology Informatics ([CHOI Lab](/about/))<br>
 Sidney Kimmel Medical College at Thomas Jefferson University · Philadelphia, PA
 
-[**Curriculum Vitae (PDF)**](images/wookjin-choi-cv.pdf) · [Wookjin.Choi@jefferson.edu](mailto:Wookjin.Choi@jefferson.edu) · [Wookjin.Choi@jefferson.edu](mailto:Wookjin.Choi@jefferson.edu)
+[**Curriculum Vitae (PDF)**](images/wookjin-choi-cv.pdf) · [Wookjin.Choi@jefferson.edu](mailto:Wookjin.Choi@jefferson.edu)
 
 <p class="profile-icons">
 <a href="images/wookjin-choi-cv.pdf" title="Curriculum Vitae (PDF)" aria-label="Curriculum Vitae (PDF)"><svg viewBox="0 0 16 16" role="img" aria-hidden="true" focusable="false"><path d="M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/> <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2v9.255S12 12 8 12s-5 1.755-5 1.755V2a1 1 0 0 1 1-1h5.5z"/></svg></a>
@@ -127,29 +127,29 @@ Full list: [Google Scholar](http://scholar.google.com/citations?user=iHgsGLUAAAA
 
 ## Research Grants and Contracts
 
-Dates and amounts follow the [CV](images/wookjin-choi-cv.pdf); figures are **total cost** unless noted otherwise.
+Dates and roles follow the [CV](images/wookjin-choi-cv.pdf).
 
 ### Active
 
-| Period | Project | Sponsor | Role · Award |
+| Period | Project | Sponsor | Role |
 | --- | --- | --- | --- |
-| 12/2023 – 12/2026 | Longitudinal CBCT radiomics analysis for lung cancer radiotherapy response and prognosis prediction | Varian Medical Systems | **PI** ·  |
-| 8/2024 – 7/2029 | Systems Engineering for Ransomware Attack Response Resiliency in Radiation Oncology | NIH / AHRQ | Co-I ·  |
+| 12/2023 – 12/2026 | Longitudinal CBCT radiomics analysis for lung cancer radiotherapy response and prognosis prediction | Varian Medical Systems | **PI** |
+| 8/2024 – 7/2029 | Systems Engineering for Ransomware Attack Response Resiliency in Radiation Oncology | NIH / AHRQ | Co-I |
 | 1/2022 – present | Interpretable Predictive Models for Radiation Therapy | Sidney Kimmel Comprehensive Cancer Center | **PI** |
 
 ### Completed
 
-| Period | Project | Sponsor | Role · Award |
+| Period | Project | Sponsor | Role |
 | --- | --- | --- | --- |
-| 1/2022 – 12/2025 | Computational development for MRI-Linac | ViewRay Technologies | **PI** ·  direct |
+| 1/2022 – 12/2025 | Computational development for MRI-Linac | ViewRay Technologies | **PI** |
 | 2/2024 – 2/2025 | Microdosimetry for Prostate Cancer Radiotheranostics | Philadelphia Prostate Cancer Biome Project | Co-I |
 | 5/2023 – 4/2024 | Facial analytic deep learning training set for detecting frustration in early readers | Propel Health Impact Grant | Subaward **PI** |
-| 5/2021 – 5/2024 | Deep Learning-based Target Tracking and Assignment for Cooperative Swamp Defense | DoD Naval Engineering Education Consortium | Co-PI ·  ( direct) |
-| 5/2021 – 8/2022 | Cybersecurity Monitoring and Assurance Training for Safe and Secure Port Operations | Commonwealth Cyber Initiative | Co-PI ·  ( to VSU) |
-| 5/2021 – 5/2022 | Acquisition of a GPU-Accelerated Deep-Learning Research Cluster | DoD HBCU/MI Equipment Program | **PI** ·  |
-| 7/2020 – 7/2021 | Robust Human Action Recognition Using Multi-View Depth Videos for Human-Robot Interaction | VSU & Commonwealth Center for Advanced Manufacturing | **PI** ·  |
-| 11/2013 – 7/2014 | 3D Image Analysis for Computer-Aided Diagnosis in Lung CT | National Research Foundation of Korea | **PI** ·  ( direct) |
-| 12/2013 – 12/2014 | A System for Computer-Aided Detection of Pulmonary Disease | Small and Medium Business Administration of Korea | **PI**, founder of QuaLIA, Inc. ·  |
+| 5/2021 – 5/2024 | Deep Learning-based Target Tracking and Assignment for Cooperative Swamp Defense | DoD Naval Engineering Education Consortium | Co-PI |
+| 5/2021 – 8/2022 | Cybersecurity Monitoring and Assurance Training for Safe and Secure Port Operations | Commonwealth Cyber Initiative | Co-PI |
+| 5/2021 – 5/2022 | Acquisition of a GPU-Accelerated Deep-Learning Research Cluster | DoD HBCU/MI Equipment Program | **PI** |
+| 7/2020 – 7/2021 | Robust Human Action Recognition Using Multi-View Depth Videos for Human-Robot Interaction | VSU & Commonwealth Center for Advanced Manufacturing | **PI** |
+| 11/2013 – 7/2014 | 3D Image Analysis for Computer-Aided Diagnosis in Lung CT | National Research Foundation of Korea | **PI** |
+| 12/2013 – 12/2014 | A System for Computer-Aided Detection of Pulmonary Disease | Small and Medium Business Administration of Korea | **PI**, founder of QuaLIA, Inc. |
 
 ---
 
