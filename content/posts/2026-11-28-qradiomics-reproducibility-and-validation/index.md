@@ -43,8 +43,8 @@ All results produced with qradiomics-public alone (no MATLAB, no Docker). Cohort
 
 | Paper | Cohort | Method | Our result | Paper | Verdict |
 |---|---|---|---|---|---|
-| Aerts 2014 | Lung1 (n=420) | Cox PH 5-fold CV | c-index **0.580 ± 0.029** | 0.65 | ✓ within 0.07 |
-| Aerts 2014, external | Lung1 → NSCLC-Cetuximab (n=460) | Aerts signature transfer | c-index **0.562** | 0.69 | ✓ signal transfers |
+| Aerts 4-feature signature | Lung1 GTV-1 (n=419, 372 events) | Cox PH, internal 5-fold CV within Lung1 | c-index **0.579 ± 0.028** (95% CI 0.544 to 0.611) | n/a | internal CV only |
+| Aerts 4-feature signature, transfer | Lung1 → NSCLC-Cetuximab, GTV-based (n=459, 278 events) | Signature fit on Lung1, applied to Cetuximab | c-index **0.554** (95% CI 0.519 to 0.590); GTV-only subset (n=342) **0.564** (0.524 to 0.605) | n/a (not evaluated in Aerts 2014) | transfer, modest signal |
 | Choi 2014 CMPB, AHSN | LIDC-IDRI 1,018 (33,108 candidates) | AHSN + RF patient-grouped 5-fold | AUC **0.727 ± 0.005** | 0.85–0.93 | ✓ AHSN signal validated |
 | Choi 2018 Med Phys | LIDC-IDRI 4,248 nodules | radiomics50 | AUC **0.872 ± 0.010** | 0.83–0.95 | ✓ in range |
 | Choi 2021 CMPB, spic6 | LIDC-IDRI 4,248 nodules | spic6 (Np/Na/Nl/Na_att/s1/s2) | AUC **0.816 ± 0.006** | 0.80–0.85 | ✓✓ exact |
@@ -54,12 +54,16 @@ All results produced with qradiomics-public alone (no MATLAB, no Docker). Cohort
 
 **Three of four targeted Choi reproductions land at or above the paper's published numbers** using qradiomics-public's atomic core and the CIRDataset masks.
 
+The two Aerts rows are not paper reproductions. The Lung1 result is internal 5-fold cross-validation within Lung1, and NSCLC-Cetuximab was never evaluated by Aerts et al. For context, Aerts et al. 2014 validated the signature on separate cohorts (Lung2 c-index 0.65; two head-and-neck cohorts 0.69; <https://doi.org/10.1038/ncomms5006>). Those numbers are not comparable to our cohorts.
+
+NSCLC-Cetuximab uses the GTV where one exists (364 of 490 patients, plus 7 naming variants, 6 numbered duplicates taking the lowest number, and 11 4DCT cases using the 50% phase or exhale GTV). Otherwise it uses the ITV or MIP GTV, whichever is smaller (94), then the CTV (7). One PTV-only patient is excluded. Outcomes come from RTOG-0617 clinical outcomes (NCTN Data Archive).
+
 ### Cohorts used
 
 | Cohort | Source | Patients | Nodules | Note |
 |---|---|--:|--:|---|
 | Lung1 / NSCLC-Radiomics | TCIA | 420 | 420 GTV-1 | Aerts 2014 discovery cohort |
-| NSCLC-Cetuximab / RTOG-0617 | local DICOM | 489 | PTV-based | external for Aerts |
+| NSCLC-Cetuximab / RTOG-0617 | local DICOM | 489 (459 with outcomes) | GTV-based (GTV, else ITV or MIP GTV, else CTV; PTV never used) | external transfer cohort |
 | **LIDC-IDRI** (full reference) | TCIA + LIDC-XML | **1,018** | 4,248 (≥8 voxel) | 7 institutions, 8 vendors |
 | **LIDC-PM** | LIDC-IDRI subset | **72** | 474 | pathology-confirmed (CIR IDs) |
 | **LUNGx / SPIE-AAPM-NCI** | TCIA + xlsx | 74 | 91 | 1:1 size-matched benign/malignant |
@@ -119,7 +123,7 @@ The pipeline has been validated end-to-end on three TCIA public cohorts:
 | Cohort | Format on TCIA | Conversion path |
 |---|---|---|
 | [NSCLC-Radiomics (LUNG1)](https://www.cancerimagingarchive.net/collection/nsclc-radiomics/) | DICOM CT + RTSTRUCT (or pre-converted NRRD via the published companion pack) | `qr convert dicom-series` + `qr convert rtstruct --roi GTV-1`, or feed NRRD directly |
-| [NSCLC-Cetuximab](https://www.cancerimagingarchive.net/collection/nsclc-cetuximab/) | DICOM CT + RTSTRUCT | `qr convert dicom-series` + `qr convert rtstruct --roi PTV` |
+| [NSCLC-Cetuximab](https://www.cancerimagingarchive.net/collection/nsclc-cetuximab/) | DICOM CT + RTSTRUCT | `qr convert dicom-series` + `qr convert rtstruct --roi-candidates 'GTV\|ITV\|CTV'` (GTV first; PTV is refused) |
 | [ACRIN-NSCLC-FDG-PET](https://www.cancerimagingarchive.net/collection/acrin-nsclc-fdg-pet/) | DICOM CT/PET + RTSTRUCT | `qr convert dicom-series` + `qr convert rtstruct --roi Heart` (case-insensitive) |
 
 All three flow cleanly through `convert → extract → results merge → analyze`. Ready-to-run shell scripts for each cohort (plus LIDC-IDRI and the IBSI phantom) live in [`examples/`](https://github.com/choilab-jefferson/qradiomics/blob/main/examples/README.md).
