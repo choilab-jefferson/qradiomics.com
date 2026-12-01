@@ -83,19 +83,19 @@ project:
       cmd: "qr analyze survival -i analysis_ready.csv"
   deeper:
     - t: "Lung1 end to end"
-      url: "/posts/2026-11-28-qradiomics-lung1-end-to-end/"
+      url: "/qradiomics/lung1-end-to-end/"
       d: "From TCIA DICOM to a ranked Cox model, one command at a time."
     - t: "Workflows and agents"
-      url: "/posts/2026-11-28-qradiomics-workflows-and-agents/"
+      url: "/qradiomics/workflows-and-agents/"
       d: "Pipeline assembly, agentic radiomics and the AI-agent skill."
     - t: "Reproducibility and validation"
-      url: "/posts/2026-11-28-qradiomics-reproducibility-and-validation/"
+      url: "/qradiomics/reproducibility-and-validation/"
       d: "Published-paper reproduction, validated cohorts and per-family IBSI parity."
     - t: "IBSI parity summary tables"
-      url: "/posts/2026-11-28-qradiomics-ibsi-and-reproducibility-details/"
+      url: "/qradiomics/ibsi-and-reproducibility-details/"
       d: "Parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations)."
     - t: "CLI and API reference"
-      url: "/posts/2026-11-28-qradiomics-cli-and-api-reference/"
+      url: "/qradiomics/cli-and-api-reference/"
       d: "Commands, Python API, shape analysis and repository layout."
 
 ---
@@ -150,15 +150,15 @@ Key capabilities:
 
 ## IBSI compliance in short
 
-Both standards are met natively in pure Python. The IBSI-1 digital phantom is reproduced at `270/270` (`18` intensity statistics, `6` morphology, `150` GLCM and `96` GLRLM features across all six aggregation modes, within `±1e-3`), and the legacy `rtools` profile at `97/97` against the compiled ITK C++ `FeatureExtraction` binary, `367` features combined. IBSI-SUV v3.1 PET normalization (`BW`, `LBM`, `LBMJAMES128`, `LBMJANMA`, `IBW`, `BSA`) matches `58/58` digital reference objects (`±1e-4`) and `16/16` ACRIN 6668 clinical series. The per-family table is in the [reproducibility post](/posts/2026-11-28-qradiomics-reproducibility-and-validation/), and `pyradiomics` and `pysera` remain strictly opt-in comparison engines that fail fast with install instructions when requested without those packages.
+Both standards are met natively in pure Python. The IBSI-1 digital phantom is reproduced at `270/270` (`18` intensity statistics, `6` morphology, `150` GLCM and `96` GLRLM features across all six aggregation modes, within `±1e-3`), and the legacy `rtools` profile at `97/97` against the compiled ITK C++ `FeatureExtraction` binary, `367` features combined. IBSI-SUV v3.1 PET normalization (`BW`, `LBM`, `LBMJAMES128`, `LBMJANMA`, `IBW`, `BSA`) matches `58/58` digital reference objects (`±1e-4`) and `16/16` ACRIN 6668 clinical series. The per-family table is in the [reproducibility post](/qradiomics/reproducibility-and-validation/), and `pyradiomics` and `pysera` remain strictly opt-in comparison engines that fail fast with install instructions when requested without those packages.
 
 ## Background
 
-`qradiomics` distills the MATLAB pipelines, the ITK / Ruffus C++ tools and the Docker-based screening workflow of the three earlier codebases into one self-contained Click CLI built on `numpy`, `scipy`, `SimpleITK`, `scikit-learn` and `lifelines`. The `FeatureExtraction` binary of `radiomics-tools` is ported to native Python as the `rtools` engine, and the AHSN shape descriptor (CMPB 2014) and spiculation quantification (CMPB 2021, companion to [choilab-jefferson/CIR](https://github.com/choilab-jefferson/CIR)) live in `qradiomics.shape`. The lineage table is in the [reference post](/posts/2026-11-28-qradiomics-cli-and-api-reference/).
+`qradiomics` distills the MATLAB pipelines, the ITK / Ruffus C++ tools and the Docker-based screening workflow of the three earlier codebases into one self-contained Click CLI built on `numpy`, `scipy`, `SimpleITK`, `scikit-learn` and `lifelines`. The `FeatureExtraction` binary of `radiomics-tools` is ported to native Python as the `rtools` engine, and the AHSN shape descriptor (CMPB 2014) and spiculation quantification (CMPB 2021, companion to [choilab-jefferson/CIR](https://github.com/choilab-jefferson/CIR)) live in `qradiomics.shape`. The lineage table is in the [reference post](/qradiomics/cli-and-api-reference/).
 
 ## Reproduced results and cohorts
 
-The shipped pipeline bundles (`pipelines/lung1/`, `pipelines/nsclc_cetuximab/`, `pipelines/lidc_idri/`, `pipelines/acrin_heart/`) reproduce 8 benchmarks (6 paper reproductions, 2 Aerts 2014 method re-implementations), for example the Choi 2021 `spic6` spiculation features on LIDC-IDRI (AUC `0.816 ± 0.006` against `0.80–0.85`) and the LUNGx external test (AUC `0.756` against `0.76`). The pipeline is validated end to end on three TCIA public cohorts: NSCLC-Radiomics (LUNG1), NSCLC-Cetuximab and ACRIN-NSCLC-FDG-PET. Ready-to-run scripts for each cohort live in [`examples/`](https://github.com/choilab-jefferson/qradiomics/blob/main/examples/README.md). The full tables, methods harness and verified pipelines are in the [reproducibility post](/posts/2026-11-28-qradiomics-reproducibility-and-validation/).
+The shipped pipeline bundles (`pipelines/lung1/`, `pipelines/nsclc_cetuximab/`, `pipelines/lidc_idri/`, `pipelines/acrin_heart/`) reproduce 8 benchmarks (6 paper reproductions, 2 Aerts 2014 method re-implementations), for example the Choi 2021 `spic6` spiculation features on LIDC-IDRI (AUC `0.816 ± 0.006` against `0.80–0.85`) and the LUNGx external test (AUC `0.756` against `0.76`). The pipeline is validated end to end on three TCIA public cohorts: NSCLC-Radiomics (LUNG1), NSCLC-Cetuximab and ACRIN-NSCLC-FDG-PET. Ready-to-run scripts for each cohort live in [`examples/`](https://github.com/choilab-jefferson/qradiomics/blob/main/examples/README.md). The full tables, methods harness and verified pipelines are in the [reproducibility post](/qradiomics/reproducibility-and-validation/).
 
 ## Install
 
@@ -185,20 +185,20 @@ qr results merge -f features.csv -c clinical.csv -o analysis_ready.csv
 qr analyze survival -i analysis_ready.csv
 ```
 
-The [Lung1 end-to-end post](/posts/2026-11-28-qradiomics-lung1-end-to-end/) starts from nothing: it pulls DICOM from TCIA, converts it, extracts features, joins the clinical table and reports the Cox PH ranking.
+The [Lung1 end-to-end post](/qradiomics/lung1-end-to-end/) starts from nothing: it pulls DICOM from TCIA, converts it, extracts features, joins the clinical table and reports the Cox PH ranking.
 
 ## Learn and extend
 
-- **[medimage](/posts/2026-08-04-introducing-medimage/)** is Choi Lab's free, 13-chapter Colab course in quantitative medical image analysis. Chapters 5, 9, 11, 12 and 13 run `qradiomics` directly, and Chapter 13 reproduces the Aerts 2014 NSCLC-Radiomics result end to end. No install is required.
-- **Agents:** `qr` has JSON output and structured errors, so it works as the engine of a radiomics agent. The repo ships an agent skill (`.claude/skills/qradiomics/`, mirrored in `.agents/skills/qradiomics/`), and the multi-agent Colab demo uses **[nexus-lite](/nexus-lite/)** (`v0.5.1`) and **[loom](/loom/)**. The agent flow in Colab is: install `qradiomics>=0.9.9` and `nexus-lite>=0.5.0` from PyPI, run `nexus_lite.colab.ensure_env()`, then `qr select validate` → `qr extract` → `qr results merge` → `qr analyze survival` with no external daemons or C++ builds. Details are in the [workflows and agents post](/posts/2026-11-28-qradiomics-workflows-and-agents/).
+- **[medimage](/medimage/)** is Choi Lab's free, 13-chapter Colab course in quantitative medical image analysis. Chapters 5, 9, 11, 12 and 13 run `qradiomics` directly, and Chapter 13 reproduces the Aerts 2014 NSCLC-Radiomics result end to end. No install is required.
+- **Agents:** `qr` has JSON output and structured errors, so it works as the engine of a radiomics agent. The repo ships an agent skill (`.claude/skills/qradiomics/`, mirrored in `.agents/skills/qradiomics/`), and the multi-agent Colab demo uses **[nexus-lite](/nexus-lite/)** (`v0.5.1`) and **[loom](/loom/)**. The agent flow in Colab is: install `qradiomics>=0.9.9` and `nexus-lite>=0.5.0` from PyPI, run `nexus_lite.colab.ensure_env()`, then `qr select validate` → `qr extract` → `qr results merge` → `qr analyze survival` with no external daemons or C++ builds. Details are in the [workflows and agents post](/qradiomics/workflows-and-agents/).
 
 ## Details
 
-- [DICOM conversion, IBSI-SUV PET standardization and the Lung1 end-to-end example](/posts/2026-11-28-qradiomics-lung1-end-to-end/)
-- [Workflow orchestration, workflow assembly, agentic radiomics and the AI-agent skill](/posts/2026-11-28-qradiomics-workflows-and-agents/)
-- [Published-paper reproduction, validated cohorts, verified pipelines and per-family IBSI parity](/posts/2026-11-28-qradiomics-reproducibility-and-validation/)
-- [IBSI parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations) (summary tables)](/posts/2026-11-28-qradiomics-ibsi-and-reproducibility-details/)
-- [CLI command reference, Python API, shape analysis, the rtools engine, repository layout, pattern templates and the three earlier projects](/posts/2026-11-28-qradiomics-cli-and-api-reference/)
+- [DICOM conversion, IBSI-SUV PET standardization and the Lung1 end-to-end example](/qradiomics/lung1-end-to-end/)
+- [Workflow orchestration, workflow assembly, agentic radiomics and the AI-agent skill](/qradiomics/workflows-and-agents/)
+- [Published-paper reproduction, validated cohorts, verified pipelines and per-family IBSI parity](/qradiomics/reproducibility-and-validation/)
+- [IBSI parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations) (summary tables)](/qradiomics/ibsi-and-reproducibility-details/)
+- [CLI command reference, Python API, shape analysis, the rtools engine, repository layout, pattern templates and the three earlier projects](/qradiomics/cli-and-api-reference/)
 
 ## Citing
 

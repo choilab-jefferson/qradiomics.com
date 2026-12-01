@@ -16,6 +16,8 @@ tags:
   - "Spiculation"
   - "Workflow"
 description: "The qr command reference, the Python API, qradiomics.shape, the native rtools engine, repository layout and bundled pattern templates for qradiomics v0.9.9."
+aliases:
+  - /posts/2026-11-28-qradiomics-cli-and-api-reference/
 ---
 
 This post is a detail page of the **[qradiomics project page](/qradiomics/)**. It is the reference part: commands, the Python API, shape analysis, the `rtools` engine, repository layout and pattern templates, plus the lineage of the three earlier codebases.

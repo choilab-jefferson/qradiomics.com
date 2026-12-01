@@ -17,9 +17,11 @@ tags:
   - "Radiomics"
   - "Reproducibility"
 description: "The four recorded qradiomics and medimage demo workflows, the loom IBSI benchmark and its live-path caveat, and the seven nexus-lite Colab notebooks with local LLM swarms and remote compute."
+aliases:
+  - /posts/2026-11-28-nexus-lite-demos-and-colab/
 ---
 
-This post is a detail page of **[Introducing nexus-lite](/posts/2026-10-28-introducing-nexus-lite/)**. It collects the imaging demos that ship with the project, the loom IBSI benchmark with its caveats, and the seven Google Colab notebooks with the local-swarm and remote-compute examples.
+This post is a detail page of **[Introducing nexus-lite](/nexus-lite/)**. It collects the imaging demos that ship with the project, the loom IBSI benchmark with its caveats, and the seven Google Colab notebooks with the local-swarm and remote-compute examples.
 
 ## What exists today
 
@@ -64,7 +66,7 @@ The Lung1 audit contrasts a leaked survival column (AUC 1.000) with leak-free cr
 
 ## The loom IBSI benchmark, stated accurately
 
-`nexus_lite.demos.loom_multi_agent` compares an orchestrator, workers and a reviewer against a single-agent baseline on three IBSI-style tasks with 93 hidden tests. The task tables are in the [loom post](/posts/2026-11-28-loom-reference/#three-ibsi-radiomics-verification-suites). Two honest notes:
+`nexus_lite.demos.loom_multi_agent` compares an orchestrator, workers and a reviewer against a single-agent baseline on three IBSI-style tasks with 93 hidden tests. The task tables are in the [loom post](/loom/reference/#three-ibsi-radiomics-verification-suites). Two honest notes:
 
 - `python examples/loom_radiomics.py --providers mock` is an **offline scripted run**. loom's mock provider cannot call tools, so scripted in-process agents write the files and loom is never called. It checks the harness, not a model.
 - The **live-provider path is currently broken** with loom v0.5.0: `loom_multi_agent.py` line 230 passes `--no-stm`, a flag loom removed in v0.2.3 (loom answers `flag provided but not defined: -no-stm`; present in the 0.5.0 wheel too). The documented real runs used loom v0.2.0. Do not rely on it until upstream fixes it.

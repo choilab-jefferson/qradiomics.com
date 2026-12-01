@@ -16,9 +16,11 @@ tags:
   - "Radiomics"
   - "Reproducibility"
 description: "Provider and flag tables, the v0.5.0 changes and the three IBSI radiomics verification tasks (93 hidden tests) used with loom and nexus-lite."
+aliases:
+  - /posts/2026-11-28-loom-reference/
 ---
 
-This post is a detail page of **[Introducing loom](/posts/2026-11-01-introducing-loom/)**. It lists the providers and flags, what changed in `v0.5.0`, and the IBSI radiomics verification suites that the nexus-lite demos use.
+This post is a detail page of **[Introducing loom](/loom/)**. It lists the providers and flags, what changed in `v0.5.0`, and the IBSI radiomics verification suites that the nexus-lite demos use.
 
 ## Providers and flags
 

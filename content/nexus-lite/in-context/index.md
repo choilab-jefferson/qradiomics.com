@@ -16,9 +16,11 @@ tags:
   - "PHI"
   - "Google Colab"
 description: "Where nexus-lite sits among agent-mail, agent-team, task-graph and tmux-based tools, what is distinctive about it, and a small, caveated comparison of loom v0.5.0 against the pi and mini-swe-agent coding agents."
+aliases:
+  - /posts/2026-11-28-nexus-lite-and-loom-in-context/
 ---
 
-This is a companion to the [nexus-lite](/posts/2026-10-28-introducing-nexus-lite/) and [loom](/posts/2026-11-01-introducing-loom/) posts. It keeps the positioning and benchmark material out of those two pages. Everything about other projects below was checked against their own repositories or documentation on 2026-11-28, and those projects change quickly, so treat it as a snapshot. Where we could not verify a claim, we left it out.
+This is a companion to the [nexus-lite](/nexus-lite/) and [loom](/loom/) posts. It keeps the positioning and benchmark material out of those two pages. Everything about other projects below was checked against their own repositories or documentation on 2026-11-28, and those projects change quickly, so treat it as a snapshot. Where we could not verify a claim, we left it out.
 
 ## Where nexus-lite fits
 

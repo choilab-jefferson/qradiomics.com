@@ -21,12 +21,12 @@ tags:
   - "DICOM"
   - "Reproducibility"
 cover:
-  image: "images/nexus-lite-overview.svg"
+  image: "nexus-lite-overview.svg"
   alt: "nexus-lite multi-agent architecture orchestrating qradiomics, medimage, local LLM swarms, and loom workflows in Google Colab and local workstations"
   relative: true
 aliases:
   - /2026/10/28/introducing-nexus-lite/
-  - /nexus-lite/
+  - /posts/2026-10-28-introducing-nexus-lite/
 description: "nexus-lite v0.5.1 is a zero-dependency Python kernel for multi-agent CLI workflows on a file bus, with Colab notebooks for qradiomics and medimage."
 schema: "software"
 schemaOS: "Linux, macOS"
@@ -89,25 +89,24 @@ project:
       cmd: "nexus-lite bus read --target lead --unacked"
   deeper:
     - t: "Team roles, loom workers and a qr sketch"
-      url: "/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/"
+      url: "/nexus-lite/multi-agent-team-and-imaging/"
       d: "The lead, planner, builder and runner protocol, and a plan for fanning out extraction."
     - t: "Demos, the loom IBSI benchmark and the Colab notebooks"
-      url: "/posts/2026-11-28-nexus-lite-demos-and-colab/"
+      url: "/nexus-lite/demos-and-colab/"
       d: "Recorded imaging demos, benchmark caveats and zero-preinstall remote compute."
     - t: "nexus-lite and loom in context"
-      url: "/posts/2026-11-28-nexus-lite-and-loom-in-context/"
+      url: "/nexus-lite/in-context/"
       d: "A sourced comparison with similar projects, and what nexus-lite does not do."
-
 ---
 
-**[nexus-lite](https://github.com/choilab-jefferson/nexus.lite)** (`v0.5.1`, MIT, [PyPI](https://pypi.org/project/nexus-lite/)) is a Python standard-library kernel (`dependencies = []`) that coordinates CLI agents as processes. It gives them a shared message bus made of plain files, wake-up signals, detached jobs with a step ledger, voting done by code, and a wiki. The agents it drives are the ones you already use: Antigravity (`agy`), OpenCode, Claude Code, local Ollama models, and our sandboxed single-agent CLI **[loom](/loom/)**. It is built for labs that run imaging workflows with **[qradiomics](/qradiomics/)** (`qr`) and **[medimage](/posts/2026-08-04-introducing-medimage/)** in notebooks, on workstations and on HPC nodes. It is Alpha software (PyPI classifier `Development Status :: 3 - Alpha`, Linux).
+**[nexus-lite](https://github.com/choilab-jefferson/nexus.lite)** (`v0.5.1`, MIT, [PyPI](https://pypi.org/project/nexus-lite/)) is a Python standard-library kernel (`dependencies = []`) that coordinates CLI agents as processes. It gives them a shared message bus made of plain files, wake-up signals, detached jobs with a step ledger, voting done by code, and a wiki. The agents it drives are the ones you already use: Antigravity (`agy`), OpenCode, Claude Code, local Ollama models, and our sandboxed single-agent CLI **[loom](/loom/)**. It is built for labs that run imaging workflows with **[qradiomics](/qradiomics/)** (`qr`) and **[medimage](/medimage/)** in notebooks, on workstations and on HPC nodes. It is Alpha software (PyPI classifier `Development Status :: 3 - Alpha`, Linux).
 
 - **Repository:** [github.com/choilab-jefferson/nexus.lite](https://github.com/choilab-jefferson/nexus.lite) · **Install:** `pip install -U nexus-lite` (or `"nexus-lite[demos]"`) · **Short alias:** `nxl`
 - **File-bus spec:** [`docs/specs/file-bus.md`](https://github.com/choilab-jefferson/nexus.lite/blob/main/docs/specs/file-bus.md) · **Skills:** [`skills/`](https://github.com/choilab-jefferson/nexus.lite/tree/main/skills)
 
 ## Why nexus-lite
 
-nexus-lite is mechanism, not policy: independent primitives (bus, sessions, memory, ballots, a CAS with a step ledger, jobs, a PHI gate) with no scheduler, fixed roles or team composition in the core. Policy lives in the layer above, and the demos are example policies. Near neighbours differ in shape: MCP Agent Mail needs an HTTP server, Beads is a task graph, Claude Code agent teams are Claude only, and tmux launchers such as tutti need tmux. nexus-lite needs no server or tmux, drives vendor-neutral CLI agents, and adds research primitives for teams that must replay what happened. A sourced comparison, and what nexus-lite does not do, is in [nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/).
+nexus-lite is mechanism, not policy: independent primitives (bus, sessions, memory, ballots, a CAS with a step ledger, jobs, a PHI gate) with no scheduler, fixed roles or team composition in the core. Policy lives in the layer above, and the demos are example policies. Near neighbours differ in shape: MCP Agent Mail needs an HTTP server, Beads is a task graph, Claude Code agent teams are Claude only, and tmux launchers such as tutti need tmux. nexus-lite needs no server or tmux, drives vendor-neutral CLI agents, and adds research primitives for teams that must replay what happened. A sourced comparison, and what nexus-lite does not do, is in [nexus-lite and loom in context](/nexus-lite/in-context/).
 
 Many agent frameworks wrap model APIs. nexus-lite goes the other way and coordinates existing CLI agents as processes, so a team can mix tools and vendors.
 
@@ -155,7 +154,7 @@ nexus-lite ballot open b1 --question "Adopt harmonized model?" --voters lead,ana
 nexus-lite ballot cast b1 yes --as lead
 ```
 
-The full flag reference is in the [README](https://github.com/choilab-jefferson/nexus.lite#readme). To add loom, follow the [loom install steps](/posts/2026-11-01-introducing-loom/#install-and-60-second-quickstart) and the [persistent-worker example](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/#one-loom-worker-on-the-bus).
+The full flag reference is in the [README](https://github.com/choilab-jefferson/nexus.lite#readme). To add loom, follow the [loom install steps](/loom/#install-and-60-second-quickstart) and the [persistent-worker example](/nexus-lite/multi-agent-team-and-imaging/#one-loom-worker-on-the-bus).
 
 ## loom + nexus-lite as a multi-agent environment
 
@@ -170,19 +169,19 @@ The two tools split the work cleanly.
 
 loom has no orchestration features of its own. nexus-lite has no model loop of its own. They meet at the file bus: `loom serve` registers a session in the bus directory, wakes on the same Unix datagram signals, reads its inbox between turns and answers with `loom.result` messages. The `job` message kind is shared, so a detached `nexus-lite job` and a loom background job report the same way.
 
-![One shared bus directory with a human lead, a planner harness, two loom workers and CLI runners around it](images/bus-topology.svg)
+![One shared bus directory with a human lead, a planner harness, two loom workers and CLI runners around it](bus-topology.svg)
 
-Team roles, how to attach a `loom serve` worker, and the multi-worker pattern are in **[team roles, loom workers and a `qr` sketch](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/)**.
+Team roles, how to attach a `loom serve` worker, and the multi-worker pattern are in **[team roles, loom workers and a `qr` sketch](/nexus-lite/multi-agent-team-and-imaging/)**.
 
 ### Safety boundary
 
-loom's `--workspace`, `--read-glob` and `--write-glob` confine its file tools. They do **not** confine children started by `run_command` or `job_start`, which run with your user's file permissions. Treat a container, VM or OS sandbox around loom as the hard boundary, and read the [loom post](/posts/2026-11-01-introducing-loom/#what-the-sandbox-does-and-does-not-do) before pointing it at patient data.
+loom's `--workspace`, `--read-glob` and `--write-glob` confine its file tools. They do **not** confine children started by `run_command` or `job_start`, which run with your user's file permissions. Treat a container, VM or OS sandbox around loom as the hard boundary, and read the [loom post](/loom/#what-the-sandbox-does-and-does-not-do) before pointing it at patient data.
 
 ## Details
 
-- **[Team roles, loom workers on the bus and a `qr` extraction sketch](/posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/):** the lead, planner, builder and runner protocol, a persistent `loom serve` worker, and an illustrative plan for fanning out `qr extract` with detached jobs.
-- **[Demos, the loom IBSI benchmark and the seven Colab notebooks](/posts/2026-11-28-nexus-lite-demos-and-colab/):** recorded imaging demos, the benchmark caveats, local LLM swarms and zero-preinstall remote compute.
-- **[nexus-lite and loom in context](/posts/2026-11-28-nexus-lite-and-loom-in-context/):** a sourced comparison with similar projects, and what nexus-lite does not do.
+- **[Team roles, loom workers on the bus and a `qr` extraction sketch](/nexus-lite/multi-agent-team-and-imaging/):** the lead, planner, builder and runner protocol, a persistent `loom serve` worker, and an illustrative plan for fanning out `qr extract` with detached jobs.
+- **[Demos, the loom IBSI benchmark and the seven Colab notebooks](/nexus-lite/demos-and-colab/):** recorded imaging demos, the benchmark caveats, local LLM swarms and zero-preinstall remote compute.
+- **[nexus-lite and loom in context](/nexus-lite/in-context/):** a sourced comparison with similar projects, and what nexus-lite does not do.
 
 ## What's new in v0.5.1
 
