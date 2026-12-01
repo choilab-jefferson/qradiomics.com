@@ -36,8 +36,8 @@ Rather than validating pipeline runtime alone, `qradiomics` ships deployable pip
 
 | Benchmark Study | Cohort | Protocol | `qradiomics` Result | Published Reference |
 | :--- | :--- | :--- | :--- | :--- |
-| **Aerts et al. 2014** (*Nat Commun*) | TCIA Lung1 (n = 420) | Univariate & 5-fold CV Cox PH (`Busyness` p < 1e-4) | **c-index `0.580 ± 0.029`** | `0.65` |
-| **Aerts et al. 2014 (External)** | Lung1 → NSCLC-Cetuximab (n = 460) | 4-feature signature external transfer | **c-index `0.562`** | `0.69` |
+| **Aerts 4-feature signature** (*Nat Commun* 2014 features) | TCIA Lung1 (n = 419 with GTV-1) | Univariate & 5-fold CV Cox PH (`Busyness` p < 1e-4) | **c-index `0.579 ± 0.028`** (internal 5-fold CV, GTV-1, n = 419) | n/a |
+| **Aerts 4-feature signature (transfer)** | Lung1 → NSCLC-Cetuximab, GTV-based (n = 459) | 4-feature signature external transfer | **c-index `0.554`** (95% CI 0.519 to 0.590) | n/a (not evaluated in Aerts 2014) |
 | **Choi & Choi 2014** (*CMPB*) | LIDC-IDRI (1,018 scans, 33,108 candidates) | 180-D `AHSN` + patient-grouped 5-fold CV | **AUC `0.727 ± 0.005`** | `0.85–0.93` |
 | **Choi et al. 2018** (*Med Phys*) | LIDC-IDRI (4,248 nodules) | `radiomics50` (1,409 → top 50) | **AUC `0.872 ± 0.010`** | `0.83–0.95` |
 | **Choi et al. 2021** (*CMPB*, `spic6`) | LIDC-IDRI (4,248 nodules) | 6 interpretable spiculation features (`spic6`) | **AUC `0.816 ± 0.006`** | `0.80–0.85` (Exact) |

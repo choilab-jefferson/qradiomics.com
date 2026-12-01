@@ -157,7 +157,7 @@ Both standards are met natively in pure Python. The IBSI-1 digital phantom is re
 
 ## Reproduced results and cohorts
 
-The shipped pipeline bundles (`pipelines/lung1/`, `pipelines/nsclc_cetuximab/`, `pipelines/lidc_idri/`, `pipelines/acrin_heart/`) reproduce eight peer-reviewed benchmarks, for example Aerts 2014 on Lung1 (c-index `0.580 ± 0.029` against `0.65` published), the Choi 2021 `spic6` spiculation features on LIDC-IDRI (AUC `0.816 ± 0.006` against `0.80–0.85`) and the LUNGx external test (AUC `0.756` against `0.76`). The pipeline is validated end to end on three TCIA public cohorts: NSCLC-Radiomics (LUNG1), NSCLC-Cetuximab and ACRIN-NSCLC-FDG-PET. Ready-to-run scripts for each cohort live in [`examples/`](https://github.com/choilab-jefferson/qradiomics/blob/main/examples/README.md). The full tables, methods harness and verified pipelines are in the [reproducibility post](/posts/2026-11-28-qradiomics-reproducibility-and-validation/).
+The shipped pipeline bundles (`pipelines/lung1/`, `pipelines/nsclc_cetuximab/`, `pipelines/lidc_idri/`, `pipelines/acrin_heart/`) reproduce eight peer-reviewed benchmarks, for example the Choi 2021 `spic6` spiculation features on LIDC-IDRI (AUC `0.816 ± 0.006` against `0.80–0.85`) and the LUNGx external test (AUC `0.756` against `0.76`). The pipeline is validated end to end on three TCIA public cohorts: NSCLC-Radiomics (LUNG1), NSCLC-Cetuximab and ACRIN-NSCLC-FDG-PET. Ready-to-run scripts for each cohort live in [`examples/`](https://github.com/choilab-jefferson/qradiomics/blob/main/examples/README.md). The full tables, methods harness and verified pipelines are in the [reproducibility post](/posts/2026-11-28-qradiomics-reproducibility-and-validation/).
 
 ## Install
 
