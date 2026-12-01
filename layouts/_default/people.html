@@ -1,0 +1,92 @@
+{{- /* People page: reads data/people.yaml and renders concise ruled rows
+       using the same .q-plist / .q-prows system as the projects index. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+
+{{- $d := site.Data.people }}
+
+{{- with $d.director }}
+<section class="q-section q-plist" aria-labelledby="q-pi-h">
+  <h2 id="q-pi-h">Principal Investigator</h2>
+  <ul class="q-prows">
+    <li class="q-prow">
+      <div class="q-prow-head">
+        {{- with .url }}<a href="{{ . | relURL }}">{{ $d.director.name }}</a>{{- else }}{{ .name }}{{- end }}
+      </div>
+      <div class="q-prow-body">
+        <p class="q-rtitle">{{ .role }}</p>
+        {{- with .affiliation }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </li>
+  </ul>
+</section>
+{{- end }}
+
+{{- with $d.members }}
+<section class="q-section q-plist" aria-labelledby="q-members-h">
+  <h2 id="q-members-h">Current members</h2>
+  <ul class="q-prows">
+    {{- range . }}
+    {{- $m := . }}
+    <li class="q-prow">
+      <div class="q-prow-head">
+        {{- with $m.url }}<a href="{{ . | relURL }}">{{ $m.name }}</a>{{- else }}{{ $m.name }}{{- end }}
+        {{- with $m.period }}<span class="q-ver q-year">{{ . }}</span>{{ end }}
+      </div>
+      <div class="q-prow-body">
+        <p>{{ $m.role }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- with $d.alumni }}
+<section class="q-section q-plist" aria-labelledby="q-alumni-h">
+  <h2 id="q-alumni-h">Lab alumni</h2>
+  <ul class="q-prows">
+    {{- range . }}
+    <li class="q-prow">
+      <div class="q-prow-head">
+        {{ .name }}
+        {{- with .period }}<span class="q-ver q-year">{{ . }}</span>{{ end }}
+      </div>
+      <div class="q-prow-body">
+        <p>{{ .role }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- with $d.mentored }}
+<section class="q-section q-plist" aria-labelledby="q-mentored-h">
+  <h2 id="q-mentored-h">Mentored trainees</h2>
+  <ul class="q-prows">
+    {{- range . }}
+    <li class="q-prow">
+      <div class="q-prow-head">
+        {{ .name }}
+        {{- with .period }}<span class="q-ver q-year">{{ . }}</span>{{ end }}
+      </div>
+      <div class="q-prow-body">
+        <p>{{ .role }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- if .Content }}
+<section class="q-section q-plist">
+  <div class="post-content md-content">{{ .Content }}</div>
+</section>
+{{- end }}
+{{- end }}

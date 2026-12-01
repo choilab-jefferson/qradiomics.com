@@ -70,6 +70,8 @@ params:
         url: "/ecosystem/"
       - name: "About the lab"
         url: "/about/"
+      - name: "People"
+        url: "/people/"
       - name: "Blog and news"
         url: "/posts/"
       - name: "Director profile"
@@ -156,6 +158,10 @@ menu:
       name: Director
       url: /profile/
       weight: 30
+    - identifier: people
+      name: People
+      url: /people/
+      weight: 32
     - identifier: projects
       name: Projects
       url: /projects/
