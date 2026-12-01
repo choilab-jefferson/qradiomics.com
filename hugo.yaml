@@ -33,8 +33,8 @@ pagination:
 params:
   env: production
   title: "Qualia Radiomics"
-  description: "Medical Imaging, Quantitative Image Analysis, Computer-Aided Diagnosis, Machine Learning"
-  keywords: [Radiomics, Medical Imaging, Lung Cancer, Deep Learning, AI, Radiation Therapy]
+  description: "CHOI Lab at Thomas Jefferson University: open-source IBSI-1 radiomics (qradiomics), interpretable AI, clinical LLMs, and free medical imaging courses."
+  keywords: [Radiomics, QRadiomics, IBSI-1, Medical Imaging, Lung Cancer, Interpretable AI, Clinical LLMs, Radiation Oncology, CHOI Lab]
   author: "Wookjin Choi"
   # Fallback social-share image for pages without a cover.
   images: ["/brand/qualia-og.png"]

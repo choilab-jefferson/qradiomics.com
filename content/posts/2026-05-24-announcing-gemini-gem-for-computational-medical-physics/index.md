@@ -21,7 +21,7 @@ cover:
   relative: true
 aliases:
   - /2026/05/24/announcing-gemini-gem-for-computational-medical-physics/
-description: "We are excited to share the release of a specialized Gemini Gem designed specifically for Computational Medical Physicists . This AI agent acts as a..."
+description: "Free Gemini Gem AI assistant for computational medical physicists: DICOM/radiomics workflows, Monte Carlo simulations, dosimetry, and AAPM protocol QA."
 ---
 
 We are excited to share the release of a specialized **Gemini Gem** designed specifically for **Computational Medical Physicists**. This AI agent acts as a knowledgeable co-pilot for research, computational modeling, dosimetry, and medical image computing.

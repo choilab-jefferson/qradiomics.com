@@ -19,7 +19,7 @@ cover:
   relative: true
 aliases:
   - /2026/07/06/8-abstracts-accepted-aapm-2026/
-description: "Our research group has 8 abstracts accepted for AAPM 2026 in Vancouver, spanning AI auto-segmentation, LLM-driven pipelines, radiomics-based toxicity/outcome prediction, and automated clinical QA platforms."
+description: "Eight CHOI Lab abstracts accepted at AAPM 2026 in Vancouver covering AI auto-segmentation, TG-263 LLMs, CBCT/PET radiomics, and automated clinical QA."
 ---
 
 Proud to share that our research group has **8 abstracts accepted** for presentation at the **AAPM 2026 Annual Meeting** in Vancouver! It's been a privilege to work with such an outstanding team and collaborators across a broad range of projects: AI-based auto-segmentation, LLM-driven pipelines, radiomics-based toxicity and outcome prediction, and automated clinical QA platforms.

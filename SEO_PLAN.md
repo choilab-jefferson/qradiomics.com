@@ -54,17 +54,18 @@ Shift positioning away from legacy "PyRadiomics wrapper" framing to the current 
 
 ### A. Google Analytics 4 (`G-733B4FBTFG`)
 - [x] **Custom Event Tracking (`assets/js/qualia.js`):** Instrumented progressive `gtag` events for install-command copy clicks (`copy_install`) and outbound clicks (`outbound_click`) to PyPI, GitHub, Google Colab, and journal DOIs.
-- [ ] **Automated Reporting:** Query GA4 Data API / `analytics-mcp` (paired with `google-analytics-data-api-basics` and `google-analytics-admin-api-basics` skills) for monthly reviews of top landing pages, referral sources, and install/Colab conversion events.
+- [x] **Automated Reporting Baseline (2026-12-01):** Connected GA4 Data API (`properties/539490293`) + Search Console API (`sc-domain:qradiomics.com`) for 90-day baseline audit (key finding: `chatgpt.com` is already the #3 non-direct referral; `/qradiomics/` had highest impressions [326] with 0.6% CTR).
 
 ### B. Google Search Console
-- [ ] Confirm domain/URL-prefix verification for `https://qradiomics.com/` and verify `https://qradiomics.com/sitemap.xml` processing without errors.
-- [ ] Track quarterly query impressions, average position, and CTR for core queries (`qradiomics`, `IBSI radiomics`, `radiomics CLI`, `nexus-lite`, `medimage`, `TRACER radiation oncology`).
+- [x] Verified `sc-domain:qradiomics.com` and updated `https://qradiomics.com/sitemap.xml` (2026-12-01).
+- [x] Optimized high-impression, low-CTR snippets (`/`, `/cad/`, `/qradiomics/`, `spiculation`, `2023-02-10` CBCT, `2017-08-01` lung ADC, `ASTRO 2026 BoP`, `TRACER`, `AAPM 2026`, `Gemini Gem`).
+- [ ] Track quarterly query impressions, average position, and CTR for core queries (`qradiomics`, `IBSI radiomics`, `radiomics CLI`, `loom cli`, `spiculation`, `medimage`, `TRACER radiation oncology`).
 - [ ] Inspect crawl/index status whenever major tool releases or conference abstract posts (AAPM, ASTRO) are published.
 
 ---
 
 ## 5. Off-Page Authority & Distribution
 
-- **Package & Repo Metadata:** Ensure `qradiomics` and `nexus-lite` PyPI pages and all `choilab-jefferson/*` GitHub repo descriptions/homepages link back to canonical `https://qradiomics.com/` landing pages with matching keywords.
-- **Academic Identity Graph:** Maintain bidirectional links between `/profile/`, `/about/`, Google Scholar, ORCID, ResearchGate, Web of Science, and Jefferson institutional pages (`sameAs` in JSON-LD).
+- [ ] **Package & Repo Metadata:** Set GitHub About Website URL + descriptions on `choilab-jefferson/qradiomics` (`https://qradiomics.com/qradiomics/`), `nexus.lite` (`https://qradiomics.com/nexus-lite/`), `nexus.loom` (`https://qradiomics.com/loom/`), and `medimage` (`https://qradiomics.com/posts/2026-08-04-introducing-medimage/`) to lift GitHub referrals (13 sessions / 90d baseline).
+- **Academic Identity Graph:** Maintain bidirectional links between `/profile/`, `/about/`, `/people/`, Google Scholar, ORCID, ResearchGate, Web of Science, and Jefferson institutional pages (`sameAs` in JSON-LD).
 - **Reproducible Benchmarks & Community:** Cross-link Colab notebooks (`Lung1`, `medimage`, `nexus-lite` demos), IBSI/TCIA community resources, and *IJROBP*/AAPM/ASTRO publication pages back to the corresponding validation posts on `qradiomics.com`.

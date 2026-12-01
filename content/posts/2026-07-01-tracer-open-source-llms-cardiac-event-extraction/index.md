@@ -19,7 +19,7 @@ tags:
 aliases:
   - /2026/07/01/tracer-open-source-llms-cardiac-event-extraction/
   - /2026/07/27/tracer-open-source-llms-cardiac-event-extraction/
-description: "TRACER shows that prompt-engineering rigor, not proprietary model weights, is what lets open-source LLMs extract cardiac events from unstructured EHRs. Now published in IJROBP (the Red Journal)."
+description: "TRACER (IJROBP 2026): open-source LLM prompting extracts cardiac events from 411 unstructured EHRs in 20–42 seconds, matching specialized medical AI."
 cover:
   image: "images/tracer-ijrobp-pre-proof.jpg"
   alt: "IJROBP journal pre-proof page for the TRACER cardiac event extraction paper"

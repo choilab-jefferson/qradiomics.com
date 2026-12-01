@@ -1,8 +1,8 @@
 ---
 title: "Introduction to Lung CAD"
 date: "2014-10-01T22:13:27.000-04:00"
-description: "An introduction to computer-aided detection (CAD) of pulmonary nodules in lung CT — why early lung cancer detection matters and how CAD systems assist radiologists."
-keywords: ["lung CAD", "computer-aided detection", "pulmonary nodule detection", "lung CT", "lung cancer screening"]
+description: "How computer-aided detection (CAD) finds pulmonary nodules on lung CT for early lung cancer screening, with links to CHOI Lab open-source radiomics tools."
+keywords: ["lung CAD", "computer-aided detection", "pulmonary nodule detection", "lung CT", "lung cancer screening", "radiomics"]
 ---
 
 - Lung cancer is the primary cause of cancer-related death in the world.
@@ -23,3 +23,7 @@ keywords: ["lung CAD", "computer-aided detection", "pulmonary nodule detection",
 [QuaLIA CAD System](https://qradiomics.com/projects/2016-01-11-qualia-cad/) - [https://github.com/taznux/qualia](https://github.com/taznux/qualia) [Lung image analysis framework](https://qradiomics.com/projects/2016-08-27-lung-image-analysis-framwork/) - [https://github.com/taznux/lung-image-analysis](https://github.com/taznux/lung-image-analysis)
 
 {{< youtube uEPYpfTG5uw >}}
+
+---
+
+**Modern follow-up:** Our current open-source lung imaging and radiomics work is unified in **[qradiomics](/qradiomics/)** (including interpretable [spiculation quantification](/posts/2020-11-17-reproducible-and-interpretable-spiculation-quantification-for-lung-cancer-screening/)) and our free Colab course **[medimage](/posts/2026-08-04-introducing-medimage/)**.

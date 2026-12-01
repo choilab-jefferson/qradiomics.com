@@ -20,7 +20,7 @@ cover:
   relative: true
 aliases:
   - /2026/05/18/astro-2026-best-of-physics-oral-acceptance/
-description: "Thrilled to share that our work has been selected for an Oral Scientific Presentation in the BEST of Physics session at the American Society for Radiation..."
+description: "CHOI Lab longitudinal CBCT radiomics study for early adaptive lung cancer radiotherapy selected for ASTRO 2026 BEST of Physics oral presentation in Boston."
 ---
 
 Thrilled to share that our work has been selected for an **Oral Scientific Presentation in the *BEST of Physics* session** at the **American Society for Radiation Oncology (ASTRO) 2026 Annual Meeting**, September 26–30 in Boston, MA. Out of **~2,700 abstracts submitted** to ASTRO this year, only **300 were chosen** for oral presentation, and *BEST of Physics* gathers the highest-rated physics work of the meeting.

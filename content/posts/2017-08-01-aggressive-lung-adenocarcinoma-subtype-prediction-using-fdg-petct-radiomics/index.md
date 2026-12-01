@@ -31,7 +31,7 @@ cover:
   hiddenInSingle: true
 aliases:
   - /2017/08/01/aggressive-lung-adenocarcinoma-subtype-prediction-using-fdg-petct-radiomics/
-description: "This paper has been published in the Computational and Structural Biotechnology Journal. Preoperative 18F FDG PET/CT and CT radiomics for identifying..."
+description: "Preoperative FDG-PET/CT and CT radiomics predict aggressive stage I lung adenocarcinoma subtypes with 83.5% accuracy and 95.6% NPV vs SUVmax (CSBJ 2023)."
 ---
 
 This paper has been published in the Computational and Structural Biotechnology Journal.
