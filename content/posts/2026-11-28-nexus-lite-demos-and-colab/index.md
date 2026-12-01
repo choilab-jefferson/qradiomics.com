@@ -58,7 +58,7 @@ Recorded Demo 1 features (`spic_Np` counts spiculation peaks):
 
 ![Demo 3: CT body composition, CHAOS MRI steatosis and ACRIN 6668 PET SUV from Google Colab](images/demo3-multimodal-ct-mri-pet.png)
 
-The Lung1 audit contrasts a leaked survival column (AUC 1.000) with leak-free cross-validation, and places a 60-patient subset (c-index 0.482) beside the full cohort (*n* = 420, c-index 0.580) and the published reference (Aerts *et al.* 2014, 0.650).
+The Lung1 audit contrasts a leaked survival column (AUC 1.000) with leak-free cross-validation, and places a 60-patient subset (c-index 0.482) beside the full cohort (*n* = 419, c-index 0.579, internal 5-fold cross-validation).
 
 ![Demo 4: Lung1 target leakage versus leak-free cross-validation and cohort-scale reproducibility](images/demo4-lung1-leakage-reproducibility.png)
 
