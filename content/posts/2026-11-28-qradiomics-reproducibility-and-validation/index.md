@@ -56,7 +56,7 @@ All results produced with qradiomics-public alone (no MATLAB, no Docker). Cohort
 
 The two Aerts rows are not paper reproductions. The Lung1 result is internal 5-fold cross-validation within Lung1, and NSCLC-Cetuximab was never evaluated by Aerts et al. For context, Aerts et al. 2014 validated the signature on separate cohorts (Lung2 c-index 0.65; two head-and-neck cohorts 0.69; <https://doi.org/10.1038/ncomms5006>). Those numbers are not comparable to our cohorts.
 
-NSCLC-Cetuximab uses the GTV where one exists (364 of 490 patients, plus 7 naming variants, 6 numbered duplicates taking the lowest number, and 11 4DCT cases using the 50% phase or exhale GTV). Otherwise it uses the ITV or MIP GTV, whichever is smaller (94), then the CTV (7). One PTV-only patient is excluded. Outcomes come from RTOG-0617 clinical outcomes (NCTN Data Archive).
+NSCLC-Cetuximab uses the GTV where one exists (364 of 490 patients, plus 7 naming variants, 6 numbered duplicates taking the lowest number, and 11 4DCT cases using the 50% phase or exhale GTV). Otherwise it uses the ITV or MIP GTV, whichever is smaller (94), then the CTV (7). One PTV-only patient is excluded. Outcomes come from RTOG-0617 clinical outcomes (NCTN Data Archive). An earlier version of this page reported c-index 0.562 for the same transfer using PTV contours; that run used a different ROI and is not a like-for-like comparison with the GTV-based 0.554.
 
 ### Cohorts used
 
