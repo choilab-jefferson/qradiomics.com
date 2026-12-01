@@ -75,6 +75,7 @@ For our open-source software and multi-agent AI research workflows, we also grat
 * **Department:** Department of Radiation Oncology, Sidney Kimmel Medical College, Thomas Jefferson University
 * **Address:** Philadelphia, PA 19107, USA
 * **Email:** [Wookjin.Choi@jefferson.edu](mailto:Wookjin.Choi@jefferson.edu)
+* **People:** [Lab alumni & mentored trainees](/people/)
 * **GitHub Organization:** [choilab-jefferson](https://github.com/choilab-jefferson)
 * **Notion Workspace:** [Wookjin's Notion Workspace](https://choiw.notion.site/)
 * **Slack Workspace:** [radiomics.slack.com](https://radiomics.slack.com/)
