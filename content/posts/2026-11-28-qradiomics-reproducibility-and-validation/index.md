@@ -43,8 +43,8 @@ All results produced with qradiomics-public alone (no MATLAB, no Docker). Cohort
 
 | Paper | Cohort | Method | Our result | Paper | Verdict |
 |---|---|---|---|---|---|
-| Aerts 2014 method re-implementation | Lung1 GTV-1 (n=419, 372 events) | Cox PH, internal 5-fold CV within Lung1 | pooled c-index **0.579** (95% CI 0.546 to 0.612) | n/a | internal CV only |
-| Aerts 2014 method re-implementation, transfer | Lung1 → NSCLC-Cetuximab, GTV-based (n=459, 278 events) | Signature fit on Lung1, applied to Cetuximab | c-index **0.551** (95% CI 0.514 to 0.589); exact-GTV subset (n=342) **0.564** (0.522 to 0.606) | n/a (not evaluated in Aerts 2014) | modest signal, not above tumour volume alone |
+| Aerts 2014 (re-impl.) | Lung1, n=419 | Cox PH, 5-fold CV | c **0.579** | n/a | internal CV |
+| Aerts 2014 (re-impl.), transfer | Lung1 → Cetuximab, n=459 | 4-feature signature | c **0.551** | n/a | ≈ volume alone |
 | Choi 2014 CMPB, AHSN | LIDC-IDRI 1,018 (33,108 candidates) | AHSN + RF patient-grouped 5-fold | AUC **0.727 ± 0.005** | 0.85–0.93 | ✓ AHSN signal validated |
 | Choi 2018 Med Phys | LIDC-IDRI 4,248 nodules | radiomics50 | AUC **0.872 ± 0.010** | 0.83–0.95 | ✓ in range |
 | Choi 2021 CMPB, spic6 | LIDC-IDRI 4,248 nodules | spic6 (Np/Na/Nl/Na_att/s1/s2) | AUC **0.816 ± 0.006** | 0.80–0.85 | ✓✓ exact |
@@ -54,9 +54,9 @@ All results produced with qradiomics-public alone (no MATLAB, no Docker). Cohort
 
 **Three of four targeted Choi reproductions land at or above the paper's published numbers** using qradiomics-public's atomic core and the CIRDataset masks.
 
-The two Aerts rows are method re-implementations, not paper reproductions. The Lung1 result is internal 5-fold cross-validation within Lung1, and NSCLC-Cetuximab was never evaluated by Aerts et al. For context, Aerts et al. 2014 validated the signature on separate cohorts (Lung2 c-index 0.65; two head-and-neck cohorts 0.69; <https://doi.org/10.1038/ncomms5006>). Those numbers are not comparable to our cohorts.
+The two Aerts rows are method re-implementations, not paper reproductions; confidence intervals and the exact-GTV subset are in the section below. The Lung1 result is internal 5-fold cross-validation within Lung1, and NSCLC-Cetuximab was never evaluated by Aerts et al. For context, Aerts et al. 2014 validated the signature on separate cohorts (Lung2 c-index 0.65; two head-and-neck cohorts 0.69; <https://doi.org/10.1038/ncomms5006>). Those numbers are not comparable to our cohorts.
 
-NSCLC-Cetuximab uses the GTV where one exists (364 of 490 patients, plus 7 naming variants, 6 numbered duplicates taking the lowest number, and 11 4DCT cases using the 50% phase or exhale GTV). Otherwise it uses the ITV or MIP GTV, whichever is smaller (94), then the CTV (7). One PTV-only patient is excluded. Outcomes come from RTOG-0617 clinical outcomes (NCTN Data Archive). An earlier version of this page reported c-index 0.562 for the same transfer using PTV contours; that run used a different ROI and is not a like-for-like comparison with the GTV-based 0.551.
+NSCLC-Cetuximab uses the GTV where one exists (364 of 490 patients, plus 7 naming variants, 6 numbered duplicates taking the lowest number, and 11 4DCT cases using the 50% phase or exhale GTV). Otherwise it uses the ITV or MIP GTV, whichever is smaller (94), then the CTV (7). One PTV-only patient is excluded. In Lung1, one case has no GTV-1 and one has a CT/segmentation geometry mismatch, leaving 419. Outcomes come from RTOG-0617 clinical outcomes (NCTN Data Archive). An earlier version of this page reported c-index 0.562 for the same transfer using PTV contours; that run used a different ROI and is not a like-for-like comparison with the GTV-based 0.551.
 
 ### Aerts 2014 re-implementation
 
@@ -80,8 +80,8 @@ Settings: native voxel grid, bin width 25, no intensity normalization, `coif1` w
 
 | Cohort | Source | Patients | Nodules | Note |
 |---|---|--:|--:|---|
-| Lung1 / NSCLC-Radiomics | TCIA | 420 (419 used) | 420 GTV-1 | Aerts 2014 discovery cohort; one case has no GTV-1 and one has a CT/segmentation geometry mismatch |
-| NSCLC-Cetuximab / RTOG-0617 | local DICOM | 489 usable ROI (459 with outcomes) | GTV-based (GTV, else ITV or MIP GTV, else CTV; PTV never used) | external transfer cohort; one outcome patient with PTV-only contours is excluded |
+| Lung1 / NSCLC-Radiomics | TCIA | 420 (419 used) | 419 GTV-1 | Aerts 2014 discovery cohort |
+| NSCLC-Cetuximab / RTOG-0617 | TCIA + NCTN outcomes | 490 (459 with outcomes) | 489 GTV-based | external transfer cohort |
 | **LIDC-IDRI** (full reference) | TCIA + LIDC-XML | **1,018** | 4,248 (≥8 voxel) | 7 institutions, 8 vendors |
 | **LIDC-PM** | LIDC-IDRI subset | **72** | 474 | pathology-confirmed (CIR IDs) |
 | **LUNGx / SPIE-AAPM-NCI** | TCIA + xlsx | 74 | 91 | 1:1 size-matched benign/malignant |
