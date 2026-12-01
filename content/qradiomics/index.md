@@ -92,7 +92,7 @@ project:
       d: "Published-paper reproduction, validated cohorts and per-family IBSI parity."
     - t: "IBSI parity summary tables"
       url: "/posts/2026-11-28-qradiomics-ibsi-and-reproducibility-details/"
-      d: "Parity and reproduction of eight published protocols."
+      d: "Parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations)."
     - t: "CLI and API reference"
       url: "/posts/2026-11-28-qradiomics-cli-and-api-reference/"
       d: "Commands, Python API, shape analysis and repository layout."
@@ -142,7 +142,7 @@ qr workflow run  plan.json --executor nextflow --profile slurm  # packaged nf/ma
 Key capabilities:
 
 - **Reproducible extraction:** IBSI-1 `270/270` phantom parity plus `97/97` C++-exact legacy features, and IBSI-SUV v3.1 PET normalization (`58/58` DROs, `16/16` ACRIN 6668 series).
-- **Reproduced papers:** eight published radiomics benchmarks run out of the box from shipped pipeline bundles.
+- **Reproduced papers:** 8 benchmarks (6 paper reproductions, 2 Aerts 2014 method re-implementations) run out of the box from shipped pipeline bundles.
 - **Shape biomarkers:** `qradiomics.shape` with `AHSN` descriptors and cMCF `spic6` spiculation features.
 - **Data handling:** TCIA download, DICOM and RTSTRUCT conversion, pair manifests, deformable registration and longitudinal contour QC.
 - **Modeling:** Cox PH and survival analysis, classification, and an ML benchmark suite.
@@ -157,7 +157,7 @@ Both standards are met natively in pure Python. The IBSI-1 digital phantom is re
 
 ## Reproduced results and cohorts
 
-The shipped pipeline bundles (`pipelines/lung1/`, `pipelines/nsclc_cetuximab/`, `pipelines/lidc_idri/`, `pipelines/acrin_heart/`) reproduce eight peer-reviewed benchmarks, for example the Choi 2021 `spic6` spiculation features on LIDC-IDRI (AUC `0.816 ± 0.006` against `0.80–0.85`) and the LUNGx external test (AUC `0.756` against `0.76`). The pipeline is validated end to end on three TCIA public cohorts: NSCLC-Radiomics (LUNG1), NSCLC-Cetuximab and ACRIN-NSCLC-FDG-PET. Ready-to-run scripts for each cohort live in [`examples/`](https://github.com/choilab-jefferson/qradiomics/blob/main/examples/README.md). The full tables, methods harness and verified pipelines are in the [reproducibility post](/posts/2026-11-28-qradiomics-reproducibility-and-validation/).
+The shipped pipeline bundles (`pipelines/lung1/`, `pipelines/nsclc_cetuximab/`, `pipelines/lidc_idri/`, `pipelines/acrin_heart/`) reproduce 8 benchmarks (6 paper reproductions, 2 Aerts 2014 method re-implementations), for example the Choi 2021 `spic6` spiculation features on LIDC-IDRI (AUC `0.816 ± 0.006` against `0.80–0.85`) and the LUNGx external test (AUC `0.756` against `0.76`). The pipeline is validated end to end on three TCIA public cohorts: NSCLC-Radiomics (LUNG1), NSCLC-Cetuximab and ACRIN-NSCLC-FDG-PET. Ready-to-run scripts for each cohort live in [`examples/`](https://github.com/choilab-jefferson/qradiomics/blob/main/examples/README.md). The full tables, methods harness and verified pipelines are in the [reproducibility post](/posts/2026-11-28-qradiomics-reproducibility-and-validation/).
 
 ## Install
 
@@ -196,7 +196,7 @@ The [Lung1 end-to-end post](/posts/2026-11-28-qradiomics-lung1-end-to-end/) star
 - [DICOM conversion, IBSI-SUV PET standardization and the Lung1 end-to-end example](/posts/2026-11-28-qradiomics-lung1-end-to-end/)
 - [Workflow orchestration, workflow assembly, agentic radiomics and the AI-agent skill](/posts/2026-11-28-qradiomics-workflows-and-agents/)
 - [Published-paper reproduction, validated cohorts, verified pipelines and per-family IBSI parity](/posts/2026-11-28-qradiomics-reproducibility-and-validation/)
-- [IBSI parity and reproduction of eight published protocols (summary tables)](/posts/2026-11-28-qradiomics-ibsi-and-reproducibility-details/)
+- [IBSI parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations) (summary tables)](/posts/2026-11-28-qradiomics-ibsi-and-reproducibility-details/)
 - [CLI command reference, Python API, shape analysis, the rtools engine, repository layout, pattern templates and the three earlier projects](/posts/2026-11-28-qradiomics-cli-and-api-reference/)
 
 ## Citing
