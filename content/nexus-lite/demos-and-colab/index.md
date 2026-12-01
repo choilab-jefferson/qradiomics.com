@@ -16,12 +16,12 @@ tags:
   - "medimage"
   - "Radiomics"
   - "Reproducibility"
-description: "The four recorded qradiomics and medimage demo workflows, the loom IBSI benchmark and its live-path caveat, and the seven nexus-lite Colab notebooks with local LLM swarms and remote compute."
+description: "Four recorded qradiomics and medimage demos, the loom IBSI benchmark, and seven nexus-lite Google Colab notebooks with local Ollama swarms."
 aliases:
   - /posts/2026-11-28-nexus-lite-demos-and-colab/
 ---
 
-This post is a detail page of **[Introducing nexus-lite](/nexus-lite/)**. It collects the imaging demos that ship with the project, the loom IBSI benchmark with its caveats, and the seven Google Colab notebooks with the local-swarm and remote-compute examples.
+Part of the **[nexus-lite](/nexus-lite/)** documentation. It collects the imaging demos that ship with the project, the loom IBSI benchmark with its caveats, and the seven Google Colab notebooks with the local-swarm and remote-compute examples.
 
 ## What exists today
 

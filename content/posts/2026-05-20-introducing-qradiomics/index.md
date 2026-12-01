@@ -30,7 +30,7 @@ cover:
   relative: true
 aliases:
   - /2026/05/20/introducing-qradiomics/
-description: "Introducing qradiomics (v0.9.9), a unified pure-Python CLI and library with rtools as the default extraction engine everywhere (IBSI-1 + legacy rtools), pair manifests, and packaged Nextflow pipelines—with PyRadiomics strictly optional."
+description: "qradiomics v0.9.9: pure-Python IBSI-1 and IBSI-SUV v3.1 radiomics CLI with rtools default engine, pair manifests, and Nextflow pipelines."
 ---
 
 Today, we are thrilled to announce the latest release of **[qradiomics](https://github.com/choilab-jefferson/qradiomics)** (`v0.9.9`), an open-source Command Line Interface (CLI) and **agent-friendly orchestrator** designed to bring reproducibility, scalability, and AI-driven automation to the world of radiomics research (`rtools` is now the default extraction engine everywhere, with `pyradiomics` and `pysera` strictly opt-in). It is available on PyPI at [pypi.org/project/qradiomics](https://pypi.org/project/qradiomics/).
@@ -39,7 +39,7 @@ Today, we are thrilled to announce the latest release of **[qradiomics](https://
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/lung1_survival_colab.ipynb)
 - **IBSI-1 Digital Phantom Parity (`270/270`) Colab Notebook:**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/ibsi1_phantom_colab.ipynb)
-- **QRadiomics + MedImage Multi-Agent Colab Notebook (`nexus-lite v0.5.1`):**  
+- **QRadiomics + MedImage Multi-Agent Colab Notebook (`nexus-lite v0.5.2`):**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb)
 
 ## What is qradiomics?
@@ -92,7 +92,7 @@ The LUNGx external validation result (AUC 0.756) matches the published number ex
 - **`qr workflow plan / show / run`**: declarative JSON/YAML workflow plans executed via **`inline`** (default), packaged **Nextflow** (`qr workflow run plan.json --executor nextflow`, `QR_PRE -> QR_CASE -> QR_PAIR -> QR_POST` with `-resume` and `--profile local|slurm`), or Prefect
 - **`qr anonymize`**: strip PHI from DICOM trees (PS3.15 Annex E)
 - **`qradiomics.shape` & `qradiomics.deep`**: Python re-implementations of the Choi 2014 AHSN nodule detector, Choi 2021 conformal cMCF spiculation quantifier (`spic_a`, `spic_b`, `roundness`, `Na`/`Nl`/`s1`/`s2`), 3D solid-core remodeling (`solid_remodeling`), longitudinal contour-set geometry (`contour_set`), and CT-FM small-ROI compartment pooling & subspace denoising (`qradiomics.deep`, `qradiomics.atomic.denoise_subspace`)
-- **Agent-Ready Ecosystem**: Ships with a first-class Antigravity / Claude Code skill (`.claude/skills/qradiomics/`) and integrates directly with **[nexus-lite](/nexus-lite/)** (`v0.5.1` on [PyPI](https://pypi.org/project/nexus-lite/), with 7 Google Colab notebooks) and **[loom](/loom/)** (`v0.5.0` sandboxed single-agent & `loom serve` loop-mode leaf CLI)
+- **Agent-Ready Ecosystem**: Ships with a first-class Antigravity / Claude Code skill (`.claude/skills/qradiomics/`) and integrates directly with **[nexus-lite](/nexus-lite/)** (`v0.5.2` on [PyPI](https://pypi.org/project/nexus-lite/), with 7 Google Colab notebooks) and **[loom](/loom/)** (`v0.5.0` sandboxed single-agent & `loom serve` loop-mode leaf CLI)
 
 ## Validated on four public cohorts
 

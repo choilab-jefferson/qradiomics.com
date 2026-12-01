@@ -139,33 +139,33 @@ params:
 
 menu:
   main:
-    - identifier: home
-      name: Home
-      url: /
-      weight: 10
-    - identifier: about
-      name: About
-      url: /about/
-      weight: 12
     - identifier: qradiomics
       name: QRadiomics
       url: /qradiomics/
+      weight: 10
+    - identifier: course
+      name: Course
+      url: /medimage/
       weight: 15
+    - identifier: projects
+      name: Projects
+      url: /projects/
+      weight: 20
     - identifier: posts
       name: Blog & News
       url: /posts/
-      weight: 20
-    - identifier: profile
-      name: Director
-      url: /profile/
+      weight: 25
+    - identifier: about
+      name: About
+      url: /about/
       weight: 30
     - identifier: people
       name: People
       url: /people/
-      weight: 32
-    - identifier: projects
-      name: Projects
-      url: /projects/
+      weight: 35
+    - identifier: profile
+      name: Director
+      url: /profile/
       weight: 40
     - identifier: search
       name: Search

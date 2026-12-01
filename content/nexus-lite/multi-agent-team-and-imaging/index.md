@@ -15,12 +15,12 @@ tags:
   - "QRadiomics"
   - "Radiomics"
   - "Reproducibility"
-description: "How a lead, planner, builder and runner share one nexus-lite bus, how to attach a loom serve worker, and an illustrative (not run end to end) plan for coordinating qr extraction with detached jobs."
+description: "How a lead, planner, builder, and runner share a nexus-lite bus, attach a loom serve worker, and coordinate qr extraction with detached jobs."
 aliases:
   - /posts/2026-11-28-nexus-lite-multi-agent-team-and-imaging/
 ---
 
-This post is a detail page of **[Introducing nexus-lite](/nexus-lite/)**. It covers how a team of agents shares one bus directory, how to attach a loom worker, and a sketch of coordinating `qradiomics` extraction over the bus. The loom side of the story is in the [loom post](/loom/).
+Part of the **[nexus-lite](/nexus-lite/)** documentation. It covers how a team of agents shares one bus directory, how to attach a loom worker, and a sketch of coordinating `qradiomics` extraction over the bus. The loom side of the story is in the [loom documentation](/loom/).
 
 ### Team roles
 

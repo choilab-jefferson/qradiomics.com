@@ -19,7 +19,7 @@ cover:
   relative: true
 aliases:
   - /2026/08/31/jefferson-investigates-features-tracer/
-description: "Jefferson Investigates (August 2026) covers TRACER, our open-source LLM framework that extracts cardiac event data from cancer patients' electronic health records in seconds instead of hours."
+description: "Jefferson Investigates (August 2026) highlights TRACER, our open-source LLM framework extracting cardiac events from cancer EHRs in seconds."
 ---
 
 [Large Language Model-Based System Identifies Cardiac Event Data in Cancer Patients' Electronic Health Records (Jefferson Investigates, August 2026)](https://www.jefferson.edu/news/2026/08/aug-2026-roundup.html)

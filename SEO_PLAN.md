@@ -22,7 +22,7 @@ Last updated: 2026-12-01
 - [x] **Eliminate Hardcoded Software Version in JSON-LD:** `SoftwareApplication` JSON-LD now reads `.Params.project.version`, `.Params.project.name`, repository URL, and download URL dynamically from front matter.
 - [x] **Expand Structured Data Across the 4-Layer Ecosystem:** Enabled `SoftwareApplication` JSON-LD for `qradiomics`, `nexus-lite`, and `loom`, plus `Course` JSON-LD for `medimage`.
 - [x] **Clean Flagship & Raw-URL Meta Descriptions:** Trimmed primary landing pages (`/about/`, `/profile/`, `/qradiomics/`, `/ecosystem/`, `/nexus-lite/`, `/loom/`, `medimage`) to 140–160 chars and replaced all 7 raw-URL legacy descriptions and cryptic short snippets.
-- [ ] **Remaining Long Post Descriptions:** Optionally trim remaining 2026 secondary/detail posts (>165 chars) as they are edited.
+- [x] **Remaining Long Post Descriptions:** Trimmed all 12 remaining >165-char 2026 detail pages, 2026 posts, and `open-source-projects` to 130–155 chars.
 
 ---
 
@@ -34,7 +34,7 @@ Shift positioning away from legacy "PyRadiomics wrapper" framing to the current 
 | --- | --- | --- |
 | **QRadiomics (`v0.9.9`)** | `/qradiomics/` | `pure-Python IBSI-1 radiomics`, `IBSI-SUV v3.1 PET radiomics`, `reproducible radiomics CLI`, `zero-C++ radiomics`, `cMCF spiculation`, `Nextflow radiomics pipeline`, `TCIA DICOM radiomics` |
 | **Multi-Agent Stack** | `/nexus-lite/`, `/loom/` | `file-bus multi-agent Python`, `sandboxed CLI agent Go`, `PHI-safe local LLM agent`, `reproducible agentic medical imaging` |
-| **Education** | `/posts/2026-08-04-introducing-medimage/` | `medical image analysis Colab course`, `quantitative imaging tutorial`, `hands-on radiomics course` |
+| **Education** | `/medimage/` | `medical image analysis Colab course`, `quantitative imaging tutorial`, `hands-on radiomics course` |
 | **Clinical AI & E-E-A-T** | `/ecosystem/`, `/about/`, `/profile/` | `TRACER LLM cardiac event extraction`, `longitudinal CBCT delta-radiomics`, `cardiac PET cardiotoxicity`, `interpretable lung cancer radiomics`, `CHOI Lab Thomas Jefferson University` |
 
 - **Internal Linking Hub-and-Spoke:** Keep `/ecosystem/` and `/qradiomics/` as the primary hubs linking out to the 2026 detail/validation posts (and ensure every detail post links back to its hub with descriptive anchor text).
@@ -66,6 +66,6 @@ Shift positioning away from legacy "PyRadiomics wrapper" framing to the current 
 
 ## 5. Off-Page Authority & Distribution
 
-- [ ] **Package & Repo Metadata:** Set GitHub About Website URL + descriptions on `choilab-jefferson/qradiomics` (`https://qradiomics.com/qradiomics/`), `nexus.lite` (`https://qradiomics.com/nexus-lite/`), `nexus.loom` (`https://qradiomics.com/loom/`), and `medimage` (`https://qradiomics.com/posts/2026-08-04-introducing-medimage/`) to lift GitHub referrals (13 sessions / 90d baseline).
+- [x] **Package & Repo Metadata:** Set GitHub About Website URL, topics, `CITATION.cff`, and descriptions on `choilab-jefferson/qradiomics` (`https://qradiomics.com/qradiomics/`), `nexus.lite` (`https://qradiomics.com/nexus-lite/`), `nexus.loom` (`https://qradiomics.com/loom/`), `medimage` (`https://qradiomics.com/medimage/`, Zenodo DOI `10.5281/zenodo.24732586`), and `CIR` to lift GitHub referrals (13 sessions / 90d baseline).
 - **Academic Identity Graph:** Maintain bidirectional links between `/profile/`, `/about/`, `/people/`, Google Scholar, ORCID, ResearchGate, Web of Science, and Jefferson institutional pages (`sameAs` in JSON-LD).
 - **Reproducible Benchmarks & Community:** Cross-link Colab notebooks (`Lung1`, `medimage`, `nexus-lite` demos), IBSI/TCIA community resources, and *IJROBP*/AAPM/ASTRO publication pages back to the corresponding validation posts on `qradiomics.com`.

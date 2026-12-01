@@ -1,7 +1,7 @@
 ---
-title: "Introducing medimage: A Free Colab Course in Quantitative Medical Image Analysis"
+title: "medimage: Free Colab Course in Quantitative Medical Image Analysis"
 date: "2026-08-04T09:00:00.000-04:00"
-lastmod: "2026-11-15T00:25:00.000-05:00"
+lastmod: "2026-12-01T18:30:00.000-05:00"
 categories:
   - "news"
   - "research"
@@ -17,6 +17,7 @@ tags:
   - "PET"
 description: "medimage is a free, hands-on Google Colab course from CHOI Lab with 13 chapters covering DICOM, CT/MR body composition, PET SUV, and reproducible radiomics."
 schema: "course"
+doi: "https://doi.org/10.5281/zenodo.24732586"
 cover:
   image: "images/medimage-overview.svg"
   alt: "medimage curriculum overview: Part I Foundations (Ch 1-5), Part II Applications (Ch 6-8), Part III Methods (Ch 9-13)"
@@ -33,6 +34,12 @@ file to measuring body composition on CT and MR, and finally to reproducing a pu
 result end to end. No prior background in medical imaging is assumed.
 
 **License:** MIT · **Repo:** [choilab-jefferson/medimage](https://github.com/choilab-jefferson/medimage) · **DOI:** [10.5281/zenodo.24732586](https://doi.org/10.5281/zenodo.24732586)
+
+<div class="q-actions">
+  <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/medimage/blob/main/Chapter01_Exploration.ipynb" target="_blank" rel="noopener">Open Chapter 1 in Colab</a>
+  <a class="q-btn" href="https://github.com/choilab-jefferson/medimage" target="_blank" rel="noopener">GitHub Repo</a>
+  <a class="q-btn" href="https://doi.org/10.5281/zenodo.24732586" target="_blank" rel="noopener">Zenodo DOI</a>
+</div>
 
 ## Curriculum
 

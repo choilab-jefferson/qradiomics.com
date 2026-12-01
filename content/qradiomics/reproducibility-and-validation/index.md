@@ -21,7 +21,7 @@ aliases:
   - /posts/2026-11-28-qradiomics-reproducibility-and-validation/
 ---
 
-This post is a detail page of the **[qradiomics project page](/qradiomics/)**. It holds the per-family parity table, the detailed paper-by-paper breakdown, the validated cohorts and the verified pipelines. A compact version of the parity and benchmark tables is in [IBSI parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations)](/qradiomics/ibsi-and-reproducibility-details/).
+Part of the **[qradiomics](/qradiomics/)** documentation. It holds the per-family parity table, the detailed paper-by-paper breakdown, the validated cohorts and the verified pipelines. A compact version of the parity and benchmark tables is in [IBSI parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations)](/qradiomics/ibsi-and-reproducibility-details/).
 
 ## IBSI-1 and IBSI-SUV v3.1 parity by feature family
 

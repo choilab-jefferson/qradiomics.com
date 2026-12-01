@@ -19,7 +19,7 @@ cover:
   relative: true
 aliases:
   - /2026/07/27/selected-nci-ai-embeddings-innovation-lab/
-description: "I've been selected to join the NCI AI Embeddings Innovation Lab, a highly competitive, invitation-based working session on fusing imaging, genomic, and clinical data into unified embeddings for earlier, more accurate cancer diagnosis."
+description: "Selected for the invitation-based NCI AI Embeddings Innovation Lab on fusing imaging, genomic, and clinical data for earlier cancer diagnosis."
 ---
 
 I'm honored to share that I've been selected to participate in the **National Cancer Institute (NCI) AI Embeddings Innovation Lab**, *"AI Embeddings for Next-Gen Cancer Diagnostics"*, part of NCI's [Workshop Series: AI Embeddings for Cancer Research](https://www.cancer.gov/research/resources/ai-cancer-research/events). It is a highly competitive, invitation-based working session focused on next-generation AI approaches for cancer diagnostics.

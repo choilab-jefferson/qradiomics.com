@@ -15,12 +15,12 @@ tags:
   - "IBSI-SUV"
   - "Lung Cancer"
   - "PET"
-description: "The qradiomics v0.9.9 IBSI-1 and IBSI-SUV v3.1 parity tables and the end-to-end reproduction of 8 benchmarks (6 paper reproductions, 2 Aerts 2014 method re-implementations), with published reference values."
+description: "qradiomics v0.9.9 IBSI-1 and IBSI-SUV v3.1 parity tables plus end-to-end reproduction of 8 radiomics protocols against published benchmarks."
 aliases:
   - /posts/2026-11-28-qradiomics-ibsi-and-reproducibility-details/
 ---
 
-This post is a detail page of the **[CHOI Lab open-source ecosystem overview](/ecosystem/)**. It holds the `qradiomics` validation tables: IBSI parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations). The tool itself is described on the [qradiomics page](/qradiomics/).
+Part of the **[qradiomics](/qradiomics/)** documentation. It holds the `qradiomics` validation tables: IBSI parity and reproduction of 8 protocols (6 paper reproductions, 2 Aerts 2014 method re-implementations). For the full four-layer stack see the [CHOI Lab ecosystem overview](/ecosystem/).
 
 ## Self-contained pure-Python IBSI compliance (`qradiomics v0.9.9`)
 

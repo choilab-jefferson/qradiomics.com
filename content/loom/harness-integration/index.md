@@ -15,12 +15,12 @@ tags:
   - "Go"
   - "CLI"
   - "Reproducibility"
-description: "How to drive loom v0.5.0 from your own harness: task JSON in, TaskResult and exit codes out, trace events, capability probing, a file-bus host and a 20-line loop, with every example run on the mock provider."
+description: "Drive loom v0.5.0 from your own harness: task JSON, TaskResult, exit codes, JSONL traces, capability probing, file-bus host, and a Python loop."
 aliases:
   - /posts/2026-11-28-loom-harness-integration/
 ---
 
-This post is a detail page of **[Introducing loom](/loom/)**. It collects the integration surface for people who want to drive loom from their own harness: the task and result JSON, exit codes, trace events, capability probing and the file-bus host. Nothing here requires nexus-lite.
+Part of the **[loom](/loom/)** documentation. It collects the integration surface for people who want to drive loom from their own harness: the task and result JSON, exit codes, trace events, capability probing and the file-bus host. Nothing here requires nexus-lite.
 
 ## The contract
 

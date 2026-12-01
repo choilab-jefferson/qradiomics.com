@@ -20,7 +20,7 @@ aliases:
   - /posts/2026-11-28-loom-reference/
 ---
 
-This post is a detail page of **[Introducing loom](/loom/)**. It lists the providers and flags, what changed in `v0.5.0`, and the IBSI radiomics verification suites that the nexus-lite demos use.
+Part of the **[loom](/loom/)** documentation. It lists the providers and flags, what changed in `v0.5.0`, and the IBSI radiomics verification suites that the nexus-lite demos use.
 
 ## Providers and flags
 
@@ -63,7 +63,7 @@ The [v0.5.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/ta
 - **Recoverable `path_escape`** (fatal only under `--phi`), unlimited consecutive tool errors by default, and extra `TaskResult` fields (`partial_output`, `last_error`, `turns_used`, `max_turns`).
 - **Read-tool footers** with the total line count and a `continue with start_line=K` hint.
 
-**Companion version.** loom `v0.5.0` pairs with [nexus-lite](/nexus-lite/) `v0.5.1`. Loop mode needs loom `v0.4.0` or newer, and since nexus-lite `v0.5.1` the installer defaults to loom `0.5.0`.
+**Companion version.** loom `v0.5.0` pairs with [nexus-lite](/nexus-lite/) `v0.5.2`. Loop mode needs loom `v0.4.0` or newer, and since nexus-lite `v0.5.1` the installer defaults to loom `0.5.0`.
 
 ## Three IBSI radiomics verification suites
 

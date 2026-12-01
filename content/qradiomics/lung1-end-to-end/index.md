@@ -17,12 +17,12 @@ tags:
   - "NSCLC"
   - "Lung"
   - "Survival"
-description: "DICOM and RTSTRUCT conversion with IBSI-SUV v3.1 PET standardization, and the full TCIA NSCLC-Radiomics (Lung1) walkthrough from download to Cox PH with qradiomics v0.9.9."
+description: "DICOM/RTSTRUCT conversion, IBSI-SUV v3.1 PET normalization, and the full TCIA NSCLC-Radiomics (Lung1) Cox PH walkthrough in qradiomics v0.9.9."
 aliases:
   - /posts/2026-11-28-qradiomics-lung1-end-to-end/
 ---
 
-This post is a detail page of the **[qradiomics project page](/qradiomics/)**. It covers DICOM conversion with IBSI-SUV v3.1 PET standardization and the Lung1 (NSCLC-Radiomics) example that starts from nothing and ends at a Cox PH ranking. For the reference tables see [CLI and API reference](/qradiomics/cli-and-api-reference/); for orchestration see [workflows and agents](/qradiomics/workflows-and-agents/).
+Part of the **[qradiomics](/qradiomics/)** documentation. It covers DICOM conversion with IBSI-SUV v3.1 PET standardization and the Lung1 (NSCLC-Radiomics) example that starts from nothing and ends at a Cox PH ranking. For the reference tables see [CLI and API reference](/qradiomics/cli-and-api-reference/); for orchestration see [workflows and agents](/qradiomics/workflows-and-agents/).
 
 ## DICOM conversion and IBSI-SUV v3.1 PET standardization
 

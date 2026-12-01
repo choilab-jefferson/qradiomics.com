@@ -1,5 +1,5 @@
 ---
-title: "Introducing loom: A Zero-Dependency Sandboxed Leaf-Agent CLI for Reproducible Multi-Agent Workflows"
+title: "loom: Sandboxed Go Leaf-Agent CLI"
 date: "2026-11-01T12:00:00.000-05:00"
 lastmod: "2026-11-28T18:00:00.000-05:00"
 math: true

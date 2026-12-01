@@ -1,7 +1,7 @@
 ---
 title: "Wookjin Choi, Ph.D."
 date: "2016-06-22T23:51:23.000-04:00"
-lastmod: "2026-11-16T11:30:00.000-05:00"
+lastmod: "2026-12-01T18:30:00.000-05:00"
 description: "Wookjin Choi, Ph.D., Associate Professor of Radiation Oncology at Thomas Jefferson University and CHOI Lab Director: radiomics and interpretable clinical AI."
 summary: "Associate Professor of Radiation Oncology at Thomas Jefferson University; Director of the CHOI Lab. Radiomics, interpretable AI, and open-source medical image analysis."
 keywords: ["Wookjin Choi", "radiomics", "medical image analysis", "interpretable AI", "radiation oncology", "Thomas Jefferson University", "CHOI Lab", "qradiomics"]
@@ -71,54 +71,84 @@ radiotherapy, and large language models for clinical information extraction.
 
 ## Selected Publications
 
-Full list: [Google Scholar](http://scholar.google.com/citations?user=iHgsGLUAAAAJ&hl=en) · [Scopus](http://www.scopus.com/authid/detail.url?authorId=7402516217) · [ORCID](https://orcid.org/0000-0001-8038-5876) · [CV (PDF)](images/wookjin-choi-cv.pdf)
+Full list ([all 29 journal papers](https://taznux.github.io/#publications)): [Google Scholar](http://scholar.google.com/citations?user=iHgsGLUAAAAJ&hl=en) · [Scopus](http://www.scopus.com/authid/detail.url?authorId=7402516217) · [ORCID](https://orcid.org/0000-0001-8038-5876) · [CV (PDF)](images/wookjin-choi-cv.pdf)
 
 1. **Cross-Institutional Validation of a Novel LLM-Based Cardiac Event Extraction Framework from Electronic Health Records (TRACER)**<br>
    *International Journal of Radiation Oncology, Biology, Physics*, in press, 2026.<br>
-   Cao W, Lloyd I, Dichmann M, Haldar N, Thomas D, Chen Z, Blomain E, **Choi W**, et al.<br>
-   [Summary](/posts/2026-07-01-tracer-open-source-llms-cardiac-event-extraction/)
+   Cao W, Lloyd I, Dichmann M, Halder N, Thomas D, Chen Z, Blomain E, Adejolu F, Beck K, Faherty P, Khan M, Simone N, Jain V, Storozynsky E, Dicker AP, **Choi W**, Vinogradskiy Y.<br>
+   [doi:10.1016/j.ijrobp.2026.06.3060](https://doi.org/10.1016/j.ijrobp.2026.06.3060) · [Summary](/posts/2026-07-01-tracer-open-source-llms-cardiac-event-extraction/)
 
-2. **Predicting radiation pneumonitis in lung cancer patients using robust 4DCT-ventilation and perfusion imaging**<br>
+2. **Evaluating the Usability of an AI-Based Nutrition App Among Female Breast Cancer Survivors in Philadelphia, PA, USA: The CANEAT Pilot Focus Group Study**<br>
+   *Nutrients* 18(22):3872, 2026.<br>
+   Katzenberg AM, Allimulla AM, Logan JA, Mallon J, Thapar M, Francois N, Jacoby J, Joshi J, Gupta M, Simon R, Thomas D, **Choi W**, Simone NL.<br>
+   [doi:10.3390/nu18223872](https://doi.org/10.3390/nu18223872)
+
+3. **Contour and dosimetric evaluation of an in-room mobile CBCT scanner for cylinder based brachytherapy**<br>
+   *Brachytherapy* 25(6):1038–1048, 2026.<br>
+   Haldar N, Okazaki K, McLean L, Mourtada F, Taleei R, Li J, Caster J, Anne PR, Vinogradskiy Y, **Choi W**, Chen Y.<br>
+   [doi:10.1016/j.brachy.2026.05.007](https://doi.org/10.1016/j.brachy.2026.05.007)
+
+4. **Development and validation of an AI-based lung lobe auto-contouring tool using radiation therapy planning free-breathing images**<br>
+   *Reports of Practical Oncology and Radiotherapy* 30(6):767–772, 2025.<br>
+   Ciaccio P, Lombardo J, Fuquay A, Pahlavian S, Grimm R, Kang J, **Choi W**, Sullivan P, Vinogradskiy Y.<br>
+   [doi:10.5603/rpor.110094](https://doi.org/10.5603/rpor.110094)
+
+5. **Predicting radiation pneumonitis in lung cancer patients using robust 4DCT-ventilation and perfusion imaging**<br>
    *Radiotherapy and Oncology* 212:111110, 2025.<br>
    Neupane T, Castillo E, Chen Y, Heidari Pahlavian S, Castillo R, Vinogradskiy Y, **Choi W**.<br>
    [doi:10.1016/j.radonc.2025.111110](https://doi.org/10.1016/j.radonc.2025.111110)
 
-3. **Novel Functional Radiomics for Prediction of Cardiac PET Avidity in Lung Cancer Radiotherapy**<br>
+6. **Bridging Gaps in Cancer Care: Utilizing Large Language Models for Accessible Dietary Recommendations**<br>
+   *Nutrients* 17(7):1176, 2025.<br>
+   Logan JA, Sadhu S, Hazlewood C, Denton M, Burke SE, Simone-Soule CA, Black C, Ciaverelli C, Stulb J, Nourzadeh H, Vinogradskiy Y, Leader A, Dicker AP, **Choi W**, Simone NL.<br>
+   [doi:10.3390/nu17071176](https://doi.org/10.3390/nu17071176) · [Summary](/posts/2025-04-08-empowering-cancer-care-with-ai-a-jefferson-medical-student-led-innovation/)
+
+7. **Deep Learning-Based Auto-Segmentation for Liver Yttrium-90 Selective Internal Radiation Therapy**<br>
+   *Technology in Cancer Research & Treatment* 24:15330338251327081, 2025.<br>
+   Li J, **Choi W**, Anne R.<br>
+   [doi:10.1177/15330338251327081](https://doi.org/10.1177/15330338251327081)
+
+8. **AI-assisted Segmentation Tool for Brain Tumor MR Image Analysis**<br>
+   *Journal of Imaging Informatics in Medicine* 38(1):74–83, 2025.<br>
+   Lee M, Kim JH, **Choi W**, Lee KH.<br>
+   [doi:10.1007/s10278-024-01187-7](https://doi.org/10.1007/s10278-024-01187-7)
+
+9. **Novel Functional Radiomics for Prediction of Cardiac PET Avidity in Lung Cancer Radiotherapy**<br>
    *JCO Clinical Cancer Informatics* 8:e2300241, 2024.<br>
    **Choi W**, Jia Y, Kwak J, Werner-Wasik M, Dicker AP, Simone NL, Storozynsky E, Jain V, Vinogradskiy Y.<br>
    [doi:10.1200/CCI.23.00241](https://doi.org/10.1200/CCI.23.00241) · featured in a [JCO CCI editorial](https://ascopubs.org/doi/10.1200/CCI.24.00045)
 
-4. **Preoperative 18F-FDG PET/CT and CT Radiomics for Identifying Aggressive Histopathological Subtypes in Early Stage Lung Adenocarcinoma**<br>
-   *Computational and Structural Biotechnology Journal* 21:5601–5608, 2023.<br>
-   **Choi W**, Liu C-J, Riyahi Alam S, Oh JH, Vaghjiani R, Humm J, Weber W, Adusumilli PS, Deasy JO, Lu W.<br>
-   [doi:10.1016/j.csbj.2023.11.008](https://doi.org/10.1016/j.csbj.2023.11.008)
+10. **Preoperative 18F-FDG PET/CT and CT Radiomics for Identifying Aggressive Histopathological Subtypes in Early Stage Lung Adenocarcinoma**<br>
+    *Computational and Structural Biotechnology Journal* 21:5601–5608, 2023.<br>
+    **Choi W**, Liu C-J, Riyahi Alam S, Oh JH, Vaghjiani R, Humm J, Weber W, Adusumilli PS, Deasy JO, Lu W.<br>
+    [doi:10.1016/j.csbj.2023.11.008](https://doi.org/10.1016/j.csbj.2023.11.008)
 
-5. **CIRDataset: A Large-Scale Dataset for Clinically-Interpretable Lung Nodule Radiomics and Malignancy Prediction**<br>
-   *MICCAI 2022*.<br>
-   **Choi W**, Dahiya N, Nadeem S.<br>
-   [arXiv:2206.14903](https://arxiv.org/abs/2206.14903) · [Springer](https://link.springer.com/chapter/10.1007/978-3-031-16443-9_2)
+11. **CIRDataset: A Large-Scale Dataset for Clinically-Interpretable Lung Nodule Radiomics and Malignancy Prediction**<br>
+    *MICCAI 2022*.<br>
+    **Choi W**, Dahiya N, Nadeem S.<br>
+    [arXiv:2206.14903](https://arxiv.org/abs/2206.14903) · [Springer](https://link.springer.com/chapter/10.1007/978-3-031-16443-9_2)
 
-6. **PathCNN: Interpretable Convolutional Neural Networks for Survival Prediction and Pathway Analysis Applied to Glioblastoma**<br>
-   *Bioinformatics* 37(Suppl_1):i443–i450, 2021 (joint first authors).<br>
-   Oh JH, **Choi W**, Ko E, Kang M, Tannenbaum A, Deasy JO.<br>
-   [doi:10.1093/bioinformatics/btab285](https://doi.org/10.1093/bioinformatics/btab285) · [Code](https://github.com/mskspi/PathCNN)
+12. **PathCNN: Interpretable Convolutional Neural Networks for Survival Prediction and Pathway Analysis Applied to Glioblastoma**<br>
+    *Bioinformatics* 37(Suppl_1):i443–i450, 2021 (joint first authors).<br>
+    Oh JH, **Choi W**, Ko E, Kang M, Tannenbaum A, Deasy JO.<br>
+    [doi:10.1093/bioinformatics/btab285](https://doi.org/10.1093/bioinformatics/btab285) · [Code](https://github.com/mskspi/PathCNN)
 
-7. **Reproducible and Interpretable Spiculation Quantification for Lung Cancer Screening**<br>
+13. **Reproducible and Interpretable Spiculation Quantification for Lung Cancer Screening**<br>
    *Computer Methods and Programs in Biomedicine* 200:105839, 2021.<br>
    **Choi W**, Nadeem S, Riyahi S, Deasy JO, Tannenbaum A, Lu W.<br>
    [doi:10.1016/j.cmpb.2020.105839](https://doi.org/10.1016/j.cmpb.2020.105839) · [Slides](/posts/2018-09-11-interpretable-spiculation-quantification-for-lung-cancer-screening/)
 
-8. **Radiomics Analysis of Pulmonary Nodules in Low-Dose CT for Early Detection of Lung Cancer**, *Editor's Pick*<br>
+14. **Radiomics Analysis of Pulmonary Nodules in Low-Dose CT for Early Detection of Lung Cancer**, *Editor's Pick*<br>
    *Medical Physics* 45(4):1537–1549, 2018.<br>
    **Choi W**, Oh JH, Riyahi S, Liu C-J, Jiang F, Chen W, White C, Rimner A, Mechalakos JG, Deasy JO, Lu W.<br>
    [doi:10.1002/mp.12820](https://doi.org/10.1002/mp.12820) · [Slides](/posts/2017-08-03-radiomics-analysis-of-pulmonary-nodules-in-low-dose-ct-for-early-detection-of-lung-cancer/)
 
-9. **Individually Optimized Contrast-Enhanced 4D-CT for Radiotherapy Simulation in Pancreatic Ductal Adenocarcinoma**<br>
+15. **Individually Optimized Contrast-Enhanced 4D-CT for Radiotherapy Simulation in Pancreatic Ductal Adenocarcinoma**<br>
    *Medical Physics* 43(10):5659–5666, 2016.<br>
    **Choi W**, Xue M, Lane B, Kang M, Patel K, Regine W, Klahr P, Wang J, Chen S, D'Souza W, Lu W.<br>
    [doi:10.1118/1.4963213](https://doi.org/10.1118/1.4963213) · [Slides](/posts/2016-08-05-individually-optimized-contrast-enhanced-4d-ct-for-radiotherapy-simulation-in-pancreatic-ductal-adenocarcinoma/) · [Poster](/posts/2016-09-21-individually-optimized-contrast-enhanced-4d-ct-for-radiotherapy-simulation-in-pancreatic-adenocarcinoma/)
 
-10. **Automated Pulmonary Nodule Detection Based on Three-Dimensional Shape-Based Feature Descriptor**<br>
+16. **Automated Pulmonary Nodule Detection Based on Three-Dimensional Shape-Based Feature Descriptor**<br>
     *Computer Methods and Programs in Biomedicine* 113(1):37–54, 2014.<br>
     **Choi W**, Choi T-S.<br>
     [doi:10.1016/j.cmpb.2013.08.015](https://doi.org/10.1016/j.cmpb.2013.08.015)
@@ -172,9 +202,9 @@ Dates and roles follow the [CV](images/wookjin-choi-cv.pdf).
 All code is released through the [CHOI Lab GitHub organization](https://github.com/choilab-jefferson).
 
 - **[qradiomics](/qradiomics/)**: radiomics research CLI and library (`qr`): DICOM and Enhanced PET conversion, contracted pair manifests (`qr select validate`), self-contained pure-Python `rtools` set as the default extraction engine everywhere (simultaneously extracting IBSI-1 and legacy `rtools` features with `pyradiomics` and `pysera` strictly opt-in) & IBSI-SUV v3.1 PET normalization, deformable registration (`sitk`, `plastimatch`, `elastix`), longitudinal contour QC (`qr longitudinal`), 3D shape biomarkers (`AHSN`, cMCF `spic6` defaults, solid-core remodeling), `inline` & packaged Nextflow workflow execution (`qr workflow run --executor nextflow`), and survival/ML benchmarking (`v0.9.9`). MIT · [PyPI](https://pypi.org/project/qradiomics/) · [GitHub](https://github.com/choilab-jefferson/qradiomics). Successor to `radiomics-tools`, `lung-image-analysis`, and `LungCancerScreeningRadiomics`.
-- **[nexus-lite](/nexus-lite/)**: Colab-ready, zero-server multi-agent orchestration kernel and scientific workflow suite (dependency-free stdlib PTYs `nexus_lite.pty` with Google Drive FUSE `/tmp` `AF_UNIX` fallback, file-native Bus `nexus_lite.filebus` + rebuildable `lite.db` index & `bus wait`, 3-tier memory `stm`/`mtm`/`ltm`, `agent run` & `LoomAdapter.serve()` loop mode, `ballot` voting, `xrun`-parity detached `job`/ledgers, parallel swarms, role pipelines, zero-preinstall Colab/sandbox remote compute, Colab Agent PCs, local Ollama GPU/CPU swarms, and 7 PyPI-direct Google Colab notebooks, `v0.5.0`). MIT · [PyPI](https://pypi.org/project/nexus-lite/) · [GitHub](https://github.com/choilab-jefferson/nexus.lite)
+- **[nexus-lite](/nexus-lite/)**: Colab-ready, zero-server multi-agent orchestration kernel and scientific workflow suite (dependency-free stdlib PTYs `nexus_lite.pty` with Google Drive FUSE `/tmp` `AF_UNIX` fallback, file-native Bus `nexus_lite.filebus` + rebuildable `lite.db` index & `bus wait`, 3-tier memory `stm`/`mtm`/`ltm`, `agent run` & `LoomAdapter.serve()` loop mode, `ballot` voting, `xrun`-parity detached `job`/ledgers, parallel swarms, role pipelines, zero-preinstall Colab/sandbox remote compute, Colab Agent PCs, local Ollama GPU/CPU swarms, and 7 PyPI-direct Google Colab notebooks, `v0.5.2`). MIT · [PyPI](https://pypi.org/project/nexus-lite/) · [GitHub](https://github.com/choilab-jefferson/nexus.lite)
 - **[loom](/loom/)**: zero-dependency (Go stdlib only) sandboxed single-agent leaf CLI with workspace and `--tools`/glob confinement, shared-workspace per-file locks, multi-turn `loom.context.v1` piping, persistent `loom serve` file-bus loop mode (`pkg/filebus`), allowlisted commands with timeout clamping, background `job_*` tools, shell-less `run_readonly`, hard turn/token/time budgets + tool-result compaction, `--phi` local-only model confinement, and JSONL traces (`v0.5.0`). MIT · [GitHub](https://github.com/choilab-jefferson/nexus.loom)
-- **[medimage](/medimage/)**: free 13-chapter Google Colab course in quantitative medical image analysis, from DICOM basics to reproducing a published radiomics study. MIT · [GitHub](https://github.com/choilab-jefferson/medimage)
+- **[medimage](/medimage/)**: free 13-chapter Google Colab course in quantitative medical image analysis, from DICOM basics to reproducing a published radiomics study. MIT · [GitHub](https://github.com/choilab-jefferson/medimage) · [DOI: 10.5281/zenodo.24732586](https://doi.org/10.5281/zenodo.24732586)
 - **[CIR / CIRDataset](https://github.com/choilab-jefferson/CIR)**: clinically-interpretable lung nodule radiomics (spiculation and lobulation quantification) and the MICCAI 2022 dataset.
 - **[PathCNN](https://github.com/mskspi/PathCNN)**: interpretable CNN for survival prediction and pathway analysis (Bioinformatics / ISMB 2021).
 - **[Computational Medical Physicist Gem](/posts/2026-05-24-announcing-gemini-gem-for-computational-medical-physics/)**: free Gemini assistant for medical image computing, dosimetry, protocol QA, and Monte Carlo work.

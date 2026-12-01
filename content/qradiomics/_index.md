@@ -1,7 +1,7 @@
 ---
 title: "QRadiomics: Radiomics Research CLI"
 date: "2026-05-17T20:31:21.000-04:00"
-lastmod: "2026-11-28T11:30:00.000-05:00"
+lastmod: "2026-12-01T18:30:00.000-05:00"
 categories:
   - "research"
 tags:
@@ -106,7 +106,7 @@ project:
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/lung1_survival_colab.ipynb)
 - **IBSI-1 Digital Phantom Parity (`270/270`) Colab Notebook (`examples/ibsi1_phantom_colab.ipynb`):**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/ibsi1_phantom_colab.ipynb)
-- **QRadiomics + MedImage Multi-Agent Colab Notebook (`nexus-lite v0.5.1`):**  
+- **QRadiomics + MedImage Multi-Agent Colab Notebook (`nexus-lite v0.5.2`):**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb)
 
 > **Self-contained pure-Python IBSI-1 and IBSI-SUV v3.1 radiomics, with `rtools` as the default engine everywhere (`v0.9.9`).**
@@ -190,7 +190,7 @@ The [Lung1 end-to-end post](/qradiomics/lung1-end-to-end/) starts from nothing: 
 ## Learn and extend
 
 - **[medimage](/medimage/)** is Choi Lab's free, 13-chapter Colab course in quantitative medical image analysis. Chapters 5, 9, 11, 12 and 13 run `qradiomics` directly, and Chapter 13 reproduces the Aerts 2014 NSCLC-Radiomics result end to end. No install is required.
-- **Agents:** `qr` has JSON output and structured errors, so it works as the engine of a radiomics agent. The repo ships an agent skill (`.claude/skills/qradiomics/`, mirrored in `.agents/skills/qradiomics/`), and the multi-agent Colab demo uses **[nexus-lite](/nexus-lite/)** (`v0.5.1`) and **[loom](/loom/)**. The agent flow in Colab is: install `qradiomics>=0.9.9` and `nexus-lite>=0.5.0` from PyPI, run `nexus_lite.colab.ensure_env()`, then `qr select validate` → `qr extract` → `qr results merge` → `qr analyze survival` with no external daemons or C++ builds. Details are in the [workflows and agents post](/qradiomics/workflows-and-agents/).
+- **Agents:** `qr` has JSON output and structured errors, so it works as the engine of a radiomics agent. The repo ships an agent skill (`.claude/skills/qradiomics/`, mirrored in `.agents/skills/qradiomics/`), and the multi-agent Colab demo uses **[nexus-lite](/nexus-lite/)** (`v0.5.2`) and **[loom](/loom/)**. The agent flow in Colab is: install `qradiomics>=0.9.9` and `nexus-lite>=0.5.0` from PyPI, run `nexus_lite.colab.ensure_env()`, then `qr select validate` → `qr extract` → `qr results merge` → `qr analyze survival` with no external daemons or C++ builds. Details are in the [workflows and agents post](/qradiomics/workflows-and-agents/).
 
 ## Details
 
@@ -202,18 +202,15 @@ The [Lung1 end-to-end post](/qradiomics/lung1-end-to-end/) starts from nothing: 
 
 ## Citing
 
-If you use this CLI in published work, please cite the Choi Lab radiomics papers below together with the relevant upstream cohort or reference standard (such as IBSI-1, the NSCLC-Radiomics cohort, or PyRadiomics when using `--engine pyradiomics`):
+If you use `qradiomics` in published work, please cite the software ([`CITATION.cff`](https://github.com/choilab-jefferson/qradiomics/blob/main/CITATION.cff)) and the relevant CHOI Lab methodological papers below:
 
-- **IBSI-1 Reference Standard**: Zwanenburg A, Vallières M, Abdalah MA, et al. *The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping.* Radiology 2020; 295(2):328-338. [doi:10.1148/radiol.2020191145](https://doi.org/10.1148/radiol.2020191145)
-- **PyRadiomics (when using `--engine pyradiomics`)**: van Griethuysen JJM, Fedorov A, Parmar C, et al. *Computational Radiomics System to Decode the Radiographic Phenotype.* Cancer Research 2017; 77(21):e104-e107. [doi:10.1158/0008-5472.CAN-17-0339](https://doi.org/10.1158/0008-5472.CAN-17-0339)
-- **NSCLC-Radiomics (TCIA LUNG1)**: Aerts HJWL, Velazquez ER, Leijenaar RTH, et al. *Decoding tumour phenotype by noninvasive imaging using a quantitative radiomics approach.* Nature Communications 2014; 5:4006. [doi:10.1038/ncomms5006](https://doi.org/10.1038/ncomms5006)
-
-If you build on the lung-screening lineage that this CLI grew out of, please additionally cite:
-
-- Choi W, Oh JH, Riyahi S, Liu C-J, Jiang F, Chen W, White C, Rimner A, Mechalakos JG, Deasy JO, Lu W. *Radiomics analysis of pulmonary nodules in low-dose CT for early detection of lung cancer.* Medical Physics 2018; 45(4):1537-1549. [doi:10.1002/mp.12820](https://doi.org/10.1002/mp.12820)
+- **qradiomics software**: Choi W. *qradiomics: Reproducible Pure-Python CLI and Library for Quantitative Medical Image Analysis and IBSI Radiomics* (v0.9.9, 2026). [github.com/choilab-jefferson/qradiomics](https://github.com/choilab-jefferson/qradiomics) · [`CITATION.cff`](https://github.com/choilab-jefferson/qradiomics/blob/main/CITATION.cff)
+- Choi W, Jia Y, Kwak J, Werner-Wasik M, Dicker AP, Simone NL, Storozynsky E, Jain V, Vinogradskiy Y. *Novel Functional Radiomics for Prediction of Cardiac Positron Emission Tomography Avidity in Lung Cancer Radiotherapy.* JCO Clinical Cancer Informatics 2024; 8:e2300241. [doi:10.1200/CCI.23.00241](https://doi.org/10.1200/CCI.23.00241)
 - Choi W, Nadeem S, Riyahi S, Deasy JO, Tannenbaum A, Lu W. *Reproducible and Interpretable Spiculation Quantification for Lung Cancer Screening.* Computer Methods and Programs in Biomedicine 2021; 200:105839. [doi:10.1016/j.cmpb.2020.105839](https://doi.org/10.1016/j.cmpb.2020.105839)
+- Choi W, Oh JH, Riyahi S, Liu C-J, Jiang F, Chen W, White C, Rimner A, Mechalakos JG, Deasy JO, Lu W. *Radiomics analysis of pulmonary nodules in low-dose CT for early detection of lung cancer.* Medical Physics 2018; 45(4):1537-1549. [doi:10.1002/mp.12820](https://doi.org/10.1002/mp.12820)
 - Choi WJ, Choi TS. *Automated pulmonary nodule detection based on three-dimensional shape-based feature descriptor.* Computer Methods and Programs in Biomedicine 2014; 113(1):37-54. [doi:10.1016/j.cmpb.2013.08.015](https://doi.org/10.1016/j.cmpb.2013.08.015)
-- Choi W, Werner-Wasik M, Siglin J, et al. *Heart Radiomics for the Early Detection of Cardiac Toxicity in Non–Small-Cell Lung Cancer.* JCO Clinical Cancer Informatics 2024; 8:e2300241. [doi:10.1200/CCI.23.00241](https://doi.org/10.1200/CCI.23.00241). The Appendix C 3-class FDG uptake-pattern protocol (TJU prePT → ACRIN/HeartCB postPT external validation) is reproduced on top of the public `qradiomics.feature.rtools` postPT-auto extractor.
+
+*When applicable, also cite the [IBSI-1 reference standard](https://doi.org/10.1148/radiol.2020191145), optional extraction backends (`--engine pyradiomics`: [van Griethuysen et al., 2017](https://doi.org/10.1158/0008-5472.CAN-17-0339); `--engine pysera`), or the corresponding TCIA public cohort (e.g., [NSCLC-Radiomics / LUNG1](https://doi.org/10.1038/ncomms5006)).*
 
 ## Authors and Acknowledgements
 

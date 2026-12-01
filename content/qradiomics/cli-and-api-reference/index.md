@@ -20,7 +20,7 @@ aliases:
   - /posts/2026-11-28-qradiomics-cli-and-api-reference/
 ---
 
-This post is a detail page of the **[qradiomics project page](/qradiomics/)**. It is the reference part: commands, the Python API, shape analysis, the `rtools` engine, repository layout and pattern templates, plus the lineage of the three earlier codebases.
+Part of the **[qradiomics](/qradiomics/)** documentation. It is the reference part: commands, the Python API, shape analysis, the `rtools` engine, repository layout and pattern templates, plus the lineage of the three earlier codebases.
 
 ## Background: three earlier projects, unified
 

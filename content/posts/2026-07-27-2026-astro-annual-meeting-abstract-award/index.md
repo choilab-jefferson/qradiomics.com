@@ -17,7 +17,7 @@ cover:
   relative: true
 aliases:
   - /2026/07/27/2026-astro-annual-meeting-abstract-award/
-description: "Our abstract, already selected for an Oral Scientific Presentation at ASTRO 2026, has now also received the Annual Meeting Basic Transitional Award in Physics, one of only 30 award-winning abstracts out of more than 2,000 submissions."
+description: "Our ASTRO 2026 oral presentation abstract received the Basic Transitional Award in Physics—one of 30 winners from over 2,000 submissions."
 ---
 
 Happy to share more good news: our work has now also been selected to receive a **2026 ASTRO Annual Meeting Abstract Award**, the **Basic Transitional Award in Physics**, one of only **30 award-winning abstracts** chosen from more than **2,000 submissions**.

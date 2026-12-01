@@ -22,7 +22,7 @@ cover:
   relative: true
 aliases:
   - /2026/10/01/astro-2026-abstracts-boston/
-description: "Six abstracts from our collaborations appear in the ASTRO 2026 supplement of the Red Journal: longitudinal CBCT survival prediction, PET radiomics for cardiac risk, plan quality scoring, LLM-based EHR extraction, MR-guided tumor tracking, and bone metastasis case-finding."
+description: "Six CHOI Lab abstracts in the ASTRO 2026 Red Journal supplement: longitudinal CBCT, cardiac PET radiomics, plan quality, LLM extraction, and MRI tracking."
 ---
 
 Six abstracts from our collaborations appear in the ASTRO 2026 Annual Meeting supplement of *IJROBP* 126(1), published September 1, 2026. Three are oral-type presentations (one *BEST of Physics* oral, one oral, one Quick Pitch oral) and one is a poster. The format of the other two is not stated here. The lead abstract also received an ASTRO abstract award ([details]({{< relref "/posts/2026-07-27-2026-astro-annual-meeting-abstract-award" >}})).
