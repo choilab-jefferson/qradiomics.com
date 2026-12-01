@@ -31,7 +31,10 @@ aliases:
   - /nexus-loom/
   - /2026/11/01/introducing-loom/
   - /projects/loom/
-description: "loom v0.5.0 is a Go standard-library CLI that runs one budgeted, traced coding agent per task with a machine-readable contract, and nexus-lite turns several of them into a multi-agent team."
+description: "loom v0.5.0 is a zero-dependency Go CLI that runs one budgeted, sandboxed, traced coding agent per task with PHI-safe local model enforcement."
+schema: "software"
+schemaCategory: "DeveloperApplication"
+schemaFeatures: "Zero-dependency Go single-agent CLI, workspace and glob confinement, per-file locking, hard turn/token/time budgets, persistent file-bus loop mode, PHI local-only model confinement, JSONL execution traces"
 layout: "project"
 project:
   name: "loom"

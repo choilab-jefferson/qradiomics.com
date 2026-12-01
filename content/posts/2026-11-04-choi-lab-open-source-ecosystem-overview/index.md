@@ -41,7 +41,7 @@ aliases:
   - /ecosystem/
   - /open-source/
   - /2026/11/04/choi-lab-open-source-ecosystem-overview/
-description: "A comprehensive overview of the CHOI Lab's journey: what we have built over a decade of interpretable 3D medical image analysis (Past: 2012–2023), our unified open-source software and clinical translation stack (Present: qradiomics, nexus-lite, loom, medimage), and how we are solving contour dependency and multi-center collaboration through portable pipelines and secured compute environments (Future)."
+description: "Overview of the CHOI Lab four-layer open-source stack (qradiomics, nexus-lite, loom, medimage) for reproducible radiomics and portable clinical AI."
 ---
 
 Why do so many promising radiomics and medical AI studies struggle to cross the finish line into routine clinical care? Across more than a decade of quantitative imaging research, our experience at the **Computational Healthcare & Oncology Informatics ([CHOI Lab](/about/))** at Thomas Jefferson University points to three recurring barriers:

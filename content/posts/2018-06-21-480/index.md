@@ -20,7 +20,7 @@ tags:
   - "svm"
 aliases:
   - /2018/06/21/480/
-description: "Sep 17, 2018 May 21, 2018"
+description: "Presentation slides on quantitative image analysis, radiomics, and deep learning for cancer diagnosis and radiation therapy."
 ---
 
 {{< slideshare id="117684751" >}}

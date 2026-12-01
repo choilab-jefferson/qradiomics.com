@@ -18,7 +18,7 @@ cover:
   relative: true
 aliases:
   - /2021/02/01/fourth-place-winner-on-ai-tracks-at-sea-challenge/
-description: "We won 4th place in the Artificial Intelligence (AI) Tracks at Sea Challenge. https://www.challenge.gov/?challenge=ai tracks at sea This national..."
+description: "VSU TrojanOne team wins 4th place in the U.S. Navy Artificial Intelligence (AI) Tracks at Sea Challenge for computer-vision object tracking."
 ---
 
 We won 4th place in the Artificial Intelligence (AI) Tracks at Sea Challenge. [https://www.challenge.gov/?challenge=ai-tracks-at-sea](https://www.challenge.gov/?challenge=ai-tracks-at-sea)  

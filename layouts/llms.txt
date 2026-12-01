@@ -1,0 +1,43 @@
+{{- /* Curated llms.txt override for Qualia Radiomics / CHOI Lab.
+       Follows the llms.txt convention: H1 title, blockquote summary,
+       canonical open-source tools (from hugo.yaml), key pages, and sections. */ -}}
+{{- define "llms_print_section" -}}
+{{- $section := .section -}}
+{{- $depth := .depth -}}
+{{- if or (gt (len $section.RegularPages) 0) (gt (len $section.Sections) 0) -}}
+{{- $hashes := strings.Repeat (add $depth 1) "#" }}
+
+{{ printf "%s %s" $hashes $section.Title }}
+
+{{- range $p := $section.RegularPages }}
+  {{- if and (not $p.Params.searchHidden) (ne $p.Layout `archives`) (ne $p.Layout `search`) }}
+- [{{ $p.Title }}]({{ $p.Permalink }}){{- with $p.Params.description }}: {{ . | plainify | truncate 160 }}{{- end }}
+  {{- end -}}
+{{- end -}}
+
+{{- range $s := $section.Sections -}}
+{{- template "llms_print_section" (dict "section" $s "depth" (add $depth 1)) -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+# {{ site.Title }}
+
+> {{ site.Params.homeInfoParams.Content }} Affiliated with the Computational Healthcare & Oncology Informatics (CHOI) Lab at Sidney Kimmel Medical College, Thomas Jefferson University, led by Wookjin Choi, Ph.D.
+
+## Core Open-Source Ecosystem
+{{- range site.Params.homeInfoParams.Tools }}
+- [{{ .name }}]({{ .url | absURL }}): {{ .desc }}{{- with .install }} (`{{ . }}`){{- end }}
+{{- end }}
+- [Ecosystem Overview]({{ "ecosystem/" | absURL }}): Past foundations, unified 4-layer stack (qradiomics, nexus-lite, loom, medimage), and portable clinical AI vision.
+
+## Key Pages
+{{- $orphans := where site.RegularPages "Section" "" -}}
+{{- range $p := $orphans -}}
+  {{- if and (not $p.Params.searchHidden) (ne $p.Layout `archives`) (ne $p.Layout `search`) (not $p.IsHome) }}
+- [{{ $p.Title }}]({{ $p.Permalink }}){{- with $p.Params.description }}: {{ . | plainify | truncate 160 }}{{- end }}
+  {{- end -}}
+{{- end -}}
+
+{{- range site.Sections -}}
+{{- template "llms_print_section" (dict "section" . "depth" 1) -}}
+{{- end }}

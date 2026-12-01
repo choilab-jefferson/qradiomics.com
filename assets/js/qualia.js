@@ -9,6 +9,12 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
+  function track(eventName, params) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params || {});
+    }
+  }
+
   /* ---- 1. Copy buttons ---- */
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -31,13 +37,34 @@
     btn.addEventListener("click", function () {
       var pre = btn.parentNode.querySelector("pre");
       if (!pre) return;
-      copyText(pre.textContent.trim()).then(function () {
+      var cmd = pre.textContent.trim();
+      copyText(cmd).then(function () {
         btn.textContent = "Copied";
+        track("copy_install", { command: cmd.slice(0, 100), page_path: location.pathname });
       }, function () {
         btn.textContent = "Press Ctrl+C";
       });
       setTimeout(function () { btn.textContent = "Copy"; }, 1800);
     });
+  });
+
+  /* ---- 1b. Outbound clicks to PyPI, GitHub, Colab, and journal DOIs ---- */
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a || !a.href || a.origin === location.origin) return;
+    var host = (a.hostname || "").toLowerCase();
+    var cat = "";
+    if (host === "pypi.org") cat = "pypi";
+    else if (host === "github.com") cat = "github";
+    else if (host === "colab.research.google.com") cat = "colab";
+    else if (host === "doi.org" || host.indexOf("sciencedirect.com") !== -1) cat = "publication";
+    if (cat) {
+      track("outbound_click", {
+        link_category: cat,
+        link_url: a.href,
+        page_path: location.pathname
+      });
+    }
   });
 
   /* ---- 2. Live release versions ---- */

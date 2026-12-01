@@ -17,7 +17,7 @@ tags:
   - "texture"
 aliases:
   - /2017/10/02/robust-normal-lung-ct-texture-features-for-the-prediction-of-radiation-induced-lung-disease/
-description: "2017 ASTRO annual meeting http://www.redjournal.org/article/S0360 3016(17)31540 7/fulltext"
+description: "ASTRO 2017 presentation on robust normal lung CT texture features for predicting radiation-induced lung disease."
 ---
 
 2017 ASTRO annual meeting

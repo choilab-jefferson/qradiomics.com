@@ -1,49 +1,70 @@
-# SEO Strategy for qradiomics.com & qradiomics CLI
+# SEO & GEO Strategy for qradiomics.com
 
-To improve the search ranking for "radiomics" and "qradiomics cli," we should focus on **E-E-A-T (Experience, Expertise, Authoritativeness, and Trustworthiness)** within the medical imaging and AI niche.
+Last updated: 2026-12-01
 
-## 1. Content & Keyword Optimization (On-Page SEO)
+## 0. Current Baseline (Verified 2026-12-01)
 
-### A. Targeted Keyword Integration
-*   **Primary Keywords:** `Radiomics CLI`, `Open Source Radiomics`, `Reproducible Radiomics`, `Medical Image Analysis CLI`.
-*   **Secondary Keywords:** `PyRadiomics wrapper`, `TCIA dataset processing`, `Lung cancer radiomics tools`, `Radiomics workflow automation`.
-*   **Action:** Ensure these keywords appear in `<h1>`, `<h2>` tags, and the first paragraph of key pages (Home, Project, Intro post).
-
-### B. Add Meta Descriptions to All Content
-*   Currently, many posts lack explicit `description` fields in their front matter. Hugo PaperMod uses this for the `<meta name="description">` tag.
-*   **Action:** Add a 150-160 character summary to each post's front matter.
-    ```yaml
-    description: "qradiomics is an open-source CLI tool for reproducible radiomics research, supporting PyRadiomics integration and TCIA dataset automation."
-    ```
-
-### C. Technical Documentation & Tutorials
-*   Create a dedicated "Documentation" or "Get Started" page specifically for the CLI. Search engines love long-form technical content with code blocks (`pip install qradiomics`, etc.).
-*   **Action:** Expand the `/projects/qradiomics/` page or create a `/docs/` section.
-
-## 2. Technical SEO (Site Health)
-
-### A. Structured Data (Schema.org)
-*   Implement `SoftwareApplication` schema for the qradiomics CLI. This helps Google display "rich snippets" (stars, version, etc.) in search results.
-*   **Action:** Add a JSON-LD script to the head of the CLI project page.
-
-### B. Image Alt Text
-*   Medical imaging sites have many plots/scans. Ensure every image in `images/` folders has descriptive `alt` text containing keywords (e.g., "Radiomics feature heat map for lung cancer").
-
-## 3. Off-Page SEO & Authority Building
-
-### A. GitHub & PyPI Optimization
-*   The CLI's README on GitHub is a powerful SEO asset. Ensure the GitHub repo description contains "Radiomics CLI" and "Medical Imaging."
-*   **Action:** Ensure `qradiomics` is published on PyPI with a rich description and link back to `qradiomics.com`.
-
-### B. Backlink Strategy
-*   **Academic Citations:** Link to the site from your Google Scholar, ResearchGate, and ORCID profiles.
-*   **Community Engagement:** Mention the tool in radiomics-related forums (e.g., PyRadiomics GitHub Discussions, Discourse).
-*   **TCIA/Datasets:** If the tool simplifies TCIA usage, try to get it listed on the TCIA "Tools" or "Resources" pages.
-
-## 4. Local & Community SEO (Radiomics Specific)
-
-*   **Radiomics Ontology:** Use standardized terms from the IBSI (Image Biomarker Standardisation Initiative).
-*   **Interoperability:** Highlight integration with tools like 3D Slicer, ITK-SNAP, or OHIF.
+- **Platform:** Hugo (`0.150.0`) + PaperMod, deployed via GitHub Pages behind Cloudflare (`https://qradiomics.com/`).
+- **Analytics:** GA4 (`G-733B4FBTFG`) configured in `hugo.yaml`.
+- **Crawl & Discovery:**
+  - `https://qradiomics.com/sitemap.xml` (200 OK)
+  - `https://qradiomics.com/robots.txt` (200 OK; Cloudflare Managed `Content-Signal: search=yes,ai-train=no,use=reference` + `Sitemap:` directive)
+  - `https://qradiomics.com/llms.txt` (200 OK; Hugo `LLMS` output format)
+  - `robotsNoIndex: true` on `/tags/` and `/search/`.
+- **Content Hygiene:** 97 non-draft pages; **0** missing `description` fields; **0** images missing `alt` attributes.
+- **Structured Data (`layouts/partials/extend_head.html`):** `WebSite` (home), `ResearchOrganization` (`/about/`), `Person` (`/profile/`), `SoftwareApplication` (`/qradiomics/`, `v0.9.9`), plus PaperMod's built-in `BlogPosting`.
 
 ---
-*Drafted by Gemini CLI for qradiomics.com*
+
+## 1. Immediate Technical SEO Fixes (P0)
+
+- [x] **Fix 404 Logo URL in `ResearchOrganization` JSON-LD:** Replaced broken `https://qradiomics.com/images/logo.png` (HTTP 404) with `https://qradiomics.com/qualia-logo-square.png` in `layouts/partials/extend_head.html`.
+- [x] **Eliminate Hardcoded Software Version in JSON-LD:** `SoftwareApplication` JSON-LD now reads `.Params.project.version`, `.Params.project.name`, repository URL, and download URL dynamically from front matter.
+- [x] **Expand Structured Data Across the 4-Layer Ecosystem:** Enabled `SoftwareApplication` JSON-LD for `qradiomics`, `nexus-lite`, and `loom`, plus `Course` JSON-LD for `medimage`.
+- [x] **Clean Flagship & Raw-URL Meta Descriptions:** Trimmed primary landing pages (`/about/`, `/profile/`, `/qradiomics/`, `/ecosystem/`, `/nexus-lite/`, `/loom/`, `medimage`) to 140–160 chars and replaced all 7 raw-URL legacy descriptions and cryptic short snippets.
+- [ ] **Remaining Long Post Descriptions:** Optionally trim remaining 2026 secondary/detail posts (>165 chars) as they are edited.
+
+---
+
+## 2. Keyword & Topic Architecture (On-Page SEO)
+
+Shift positioning away from legacy "PyRadiomics wrapper" framing to the current CHOI Lab four-layer stack and clinical AI differentiators:
+
+| Pillar | Canonical Entry | Target Keywords |
+| --- | --- | --- |
+| **QRadiomics (`v0.9.9`)** | `/qradiomics/` | `pure-Python IBSI-1 radiomics`, `IBSI-SUV v3.1 PET radiomics`, `reproducible radiomics CLI`, `zero-C++ radiomics`, `cMCF spiculation`, `Nextflow radiomics pipeline`, `TCIA DICOM radiomics` |
+| **Multi-Agent Stack** | `/nexus-lite/`, `/loom/` | `file-bus multi-agent Python`, `sandboxed CLI agent Go`, `PHI-safe local LLM agent`, `reproducible agentic medical imaging` |
+| **Education** | `/posts/2026-08-04-introducing-medimage/` | `medical image analysis Colab course`, `quantitative imaging tutorial`, `hands-on radiomics course` |
+| **Clinical AI & E-E-A-T** | `/ecosystem/`, `/about/`, `/profile/` | `TRACER LLM cardiac event extraction`, `longitudinal CBCT delta-radiomics`, `cardiac PET cardiotoxicity`, `interpretable lung cancer radiomics`, `CHOI Lab Thomas Jefferson University` |
+
+- **Internal Linking Hub-and-Spoke:** Keep `/ecosystem/` and `/qradiomics/` as the primary hubs linking out to the 2026 detail/validation posts (and ensure every detail post links back to its hub with descriptive anchor text).
+- **Canonical Alias Discipline:** Preserve existing short aliases (`/ecosystem/`, `/nexus-lite/`, `/loom/`, `/portfolio/qradiomics/`) without introducing redirect chains.
+
+---
+
+## 3. GEO (Generative Engine Optimization) & `llms.txt`
+
+- [x] **Curate `llms.txt`:** Added `layouts/llms.txt` override with lab summary, canonical 4-layer tool links + install commands (driven from `hugo.yaml`), and per-page descriptions.
+- [ ] **Crawler Policy Review:** Periodically review Cloudflare Managed `robots.txt` (`Content-Signal: search=yes,ai-train=no,use=reference`) to confirm search/grounding bots can index key documentation while respecting the lab's AI training preference.
+- **Citation-Ready Evidence Blocks:** Keep reproducible benchmark tables (IBSI-1 270/270 phantom parity, IBSI-SUV v3.1, 8-protocol reproduction, `TRACER` timing/accuracy, `loom` runtime tables) in clean semantic Markdown tables with clear units and cohort definitions.
+
+---
+
+## 4. Measurement & Analytics Loop (GA4 + Search Console)
+
+### A. Google Analytics 4 (`G-733B4FBTFG`)
+- [x] **Custom Event Tracking (`assets/js/qualia.js`):** Instrumented progressive `gtag` events for install-command copy clicks (`copy_install`) and outbound clicks (`outbound_click`) to PyPI, GitHub, Google Colab, and journal DOIs.
+- [ ] **Automated Reporting:** Query GA4 Data API / `analytics-mcp` (paired with `google-analytics-data-api-basics` and `google-analytics-admin-api-basics` skills) for monthly reviews of top landing pages, referral sources, and install/Colab conversion events.
+
+### B. Google Search Console
+- [ ] Confirm domain/URL-prefix verification for `https://qradiomics.com/` and verify `https://qradiomics.com/sitemap.xml` processing without errors.
+- [ ] Track quarterly query impressions, average position, and CTR for core queries (`qradiomics`, `IBSI radiomics`, `radiomics CLI`, `nexus-lite`, `medimage`, `TRACER radiation oncology`).
+- [ ] Inspect crawl/index status whenever major tool releases or conference abstract posts (AAPM, ASTRO) are published.
+
+---
+
+## 5. Off-Page Authority & Distribution
+
+- **Package & Repo Metadata:** Ensure `qradiomics` and `nexus-lite` PyPI pages and all `choilab-jefferson/*` GitHub repo descriptions/homepages link back to canonical `https://qradiomics.com/` landing pages with matching keywords.
+- **Academic Identity Graph:** Maintain bidirectional links between `/profile/`, `/about/`, Google Scholar, ORCID, ResearchGate, Web of Science, and Jefferson institutional pages (`sameAs` in JSON-LD).
+- **Reproducible Benchmarks & Community:** Cross-link Colab notebooks (`Lung1`, `medimage`, `nexus-lite` demos), IBSI/TCIA community resources, and *IJROBP*/AAPM/ASTRO publication pages back to the corresponding validation posts on `qradiomics.com`.

@@ -19,7 +19,7 @@ tags:
   - "segmentation"
 aliases:
   - /2023/10/07/deep-learning-segmentation-for-accurate-gtv-and-oar-segmentation-in-mr-guided-adaptive-radiotherapy-for-pancreatic-cancer-patients/
-description: "AAPM 2023, ASTRO 2023"
+description: "AAPM 2023 and ASTRO 2023 poster on deep learning segmentation for GTV and organ-at-risk delineation in MR-guided adaptive radiotherapy for pancreatic cancer."
 ---
 
 {{< slideshare id="260812562" >}}
