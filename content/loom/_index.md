@@ -1,7 +1,7 @@
 ---
 title: "loom: Sandboxed Go Leaf-Agent CLI"
 date: "2026-11-01T12:00:00.000-05:00"
-lastmod: "2026-11-28T18:00:00.000-05:00"
+lastmod: "2026-12-01T21:00:00.000-05:00"
 math: true
 categories:
   - "news"
@@ -31,24 +31,27 @@ aliases:
   - /2026/11/01/introducing-loom/
   - /projects/loom/
   - /posts/2026-11-01-introducing-loom/
-description: "loom v0.5.0 is a zero-dependency Go CLI that runs one budgeted, sandboxed, traced coding agent per task with PHI-safe local model enforcement."
+description: "loom v0.6.0 is a zero-dependency Go CLI that runs one budgeted, sandboxed, traced coding agent per task with PHI-safe local model enforcement."
 schema: "software"
+doi: "https://doi.org/10.5281/zenodo.24734832"
 schemaCategory: "DeveloperApplication"
 schemaFeatures: "Zero-dependency Go single-agent CLI, workspace and glob confinement, per-file locking, hard turn/token/time budgets, persistent file-bus loop mode, PHI local-only model confinement, JSONL execution traces"
 layout: "project"
 project:
   name: "loom"
-  version: "0.5.0"
+  version: "0.6.0"
   source: "github"
   live_id: "choilab-jefferson/nexus.loom"
   tagline: "A Go command-line agent that runs one budgeted, traced task per call and returns a machine-readable result."
-  install: "curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/loom-linux-amd64 && chmod +x loom"
-  note: "Linux amd64 binary from release v0.5.0. Other platforms and checksums are on the releases page."
+  install: "curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.6.0/loom-linux-amd64 && chmod +x loom"
+  note: "Linux amd64 binary from release v0.6.0. Other platforms and checksums are on the releases page."
   links:
     - label: "GitHub"
       url: "https://github.com/choilab-jefferson/nexus.loom"
     - label: "Releases"
       url: "https://github.com/choilab-jefferson/nexus.loom/releases"
+    - label: "Zenodo DOI"
+      url: "https://doi.org/10.5281/zenodo.24734832"
     - label: "Contract"
       url: "https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md"
   artifact_title: "A task in, a trace and a result out"
@@ -87,7 +90,7 @@ project:
       d: "Written in Go with no third-party modules, shipped as one binary."
   steps:
     - t: "Download the release binary."
-      cmd: "curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/loom-linux-amd64 && chmod +x loom"
+      cmd: "curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.6.0/loom-linux-amd64 && chmod +x loom"
     - t: "Run an offline smoke test. No key and no network are needed."
       cmd: "./loom -p \"hello\" --provider mock --json"
     - t: "Run a real task in a workspace, with a local model."
@@ -98,15 +101,15 @@ project:
     - t: "Building a harness on loom"
       url: "/loom/harness-integration/"
       d: "Task JSON, TaskResult, exit codes, trace events and a complete Python loop."
-    - t: "loom v0.5.0 reference"
+    - t: "loom v0.6.0 reference"
       url: "/loom/reference/"
-      d: "Provider and flag tables, what changed in v0.5.0, and the IBSI verification suites."
+      d: "Provider and flag tables, what changed in v0.5.0–v0.6.0, and the IBSI verification suites."
     - t: "nexus-lite and loom in context"
       url: "/nexus-lite/in-context/"
       d: "Similar projects and a three-runtime comparison."
 ---
 
-**[loom](https://github.com/choilab-jefferson/nexus.loom)** (`v0.5.0`, MIT) is a small single-agent CLI written in Go (standard library only, no third-party modules). One call runs one bounded task for an unattended worker: it talks to a model, runs the tools the model asks for inside a workspace, stops on hard budgets, and reports a JSON result, a trace and an exit code. It can run one-shot or stay alive as a worker on a shared file bus (`loom serve`).
+**[loom](https://github.com/choilab-jefferson/nexus.loom)** (`v0.6.0`, MIT) is a small single-agent CLI written in Go (standard library only, no third-party modules). One call runs one bounded task for an unattended worker: it talks to a model, runs the tools the model asks for inside a workspace, stops on hard budgets, and reports a JSON result, a trace and an exit code. It can run one-shot or stay alive as a worker on a shared file bus (`loom serve`).
 
 loom is deliberately **not** an orchestrator. In our stack each layer has one job:
 
@@ -116,7 +119,7 @@ loom is deliberately **not** an orchestrator. In our stack each layer has one jo
 | Multi-agent environment | **[nexus-lite](/nexus-lite/)** | File bus, wake-up, detached jobs, ledgers, orchestration, team roles |
 | Single agent worker | **loom** | One sandboxed agent run with a contract |
 
-- **Repository:** [github.com/choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom) · **Releases:** [binaries for linux and darwin (amd64, arm64) with `checksums.txt`](https://github.com/choilab-jefferson/nexus.loom/releases) · **Contract:** [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md)
+- **Repository:** [github.com/choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom) · **Releases:** [binaries for linux and darwin (amd64, arm64) with `checksums.txt`](https://github.com/choilab-jefferson/nexus.loom/releases) · **Contract:** [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md) · **DOI:** [10.5281/zenodo.24734832](https://doi.org/10.5281/zenodo.24734832)
 - **Colab notebooks that use loom:** [Loom + IBSI suite](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/loom_multi_agent_colab.ipynb) · [Core primitives](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/nexus_lite_colab_demo.ipynb) · [QRadiomics + MedImage](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb)
 
 ## How a loom run works
@@ -155,12 +158,12 @@ Interactive terminals such as `agy`, `claude` and `opencode` are good for open-e
 
 ```bash
 # Option 1: via nexus-lite (downloads and SHA-256-verifies ~/.local/bin/loom).
-# Since nexus-lite 0.5.1 the installer's default is loom 0.5.0.
-pip install -U nexus-lite && nexus-lite loom install
+# nexus-lite 0.5.1–0.5.3 defaults to loom 0.5.0; pass --version 0.6.0 for the latest release.
+pip install -U nexus-lite && nexus-lite loom install --version 0.6.0
 
 # Option 2: checksum-verified prebuilt binary (Linux amd64 shown)
-curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/loom-linux-amd64
-curl -fsSL -o checksums.txt https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.5.0/checksums.txt
+curl -fsSL -o loom https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.6.0/loom-linux-amd64
+curl -fsSL -o checksums.txt https://github.com/choilab-jefferson/nexus.loom/releases/download/v0.6.0/checksums.txt
 grep loom-linux-amd64 checksums.txt | sed 's/loom-linux-amd64/loom/' | sha256sum -c -
 chmod +x loom && ./loom version
 
@@ -204,10 +207,16 @@ The code for making loom a bus member from nexus-lite (an adapter and a command 
 ## Details
 
 - **[Building a harness on loom](/loom/harness-integration/):** task JSON, `TaskResult`, exit codes, trace events, capabilities, the file-bus host and a complete Python loop.
-- **[loom v0.5.0 reference](/loom/reference/):** provider and flag tables, what changed in `v0.5.0`, and the three IBSI verification suites (93 hidden tests).
+- **[loom v0.6.0 reference](/loom/reference/):** provider and flag tables, what changed in `v0.5.0–v0.6.0`, and the three IBSI verification suites (93 hidden tests).
 - **[nexus-lite and loom in context](/nexus-lite/in-context/):** similar projects and a three-runtime comparison (loom, pi, mini-swe-agent).
 
-For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.9` (`qradiomics.io.dicom.pet_suv`).
+For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.10` (`qradiomics.io.dicom.pet_suv`).
+
+## Citing
+
+If you use `loom` in research or reproducible workflows, please cite the software ([`CITATION.cff`](https://github.com/choilab-jefferson/nexus.loom/blob/main/CITATION.cff)):
+
+- Choi W. *Loom: Zero-Dependency Go Sandboxed Single-Agent Execution CLI* (v0.6.0, 2026). [doi:10.5281/zenodo.24734832](https://doi.org/10.5281/zenodo.24734832) · [github.com/choilab-jefferson/nexus.loom](https://github.com/choilab-jefferson/nexus.loom)
 
 ---
 

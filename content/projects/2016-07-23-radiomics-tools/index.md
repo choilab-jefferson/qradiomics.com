@@ -9,7 +9,7 @@ aliases:
 description: "> ⚠️ This project is no longer maintained. It has been superseded by QRadiomics, which provides a unified modern Python implementation. Image processing..."
 ---
 
-> ⚠️ **This project is no longer maintained.** It has been superseded by [QRadiomics](/qradiomics/) (`v0.9.9`), which provides a unified modern pure-Python implementation (`qradiomics.feature.rtools` is the default engine everywhere and reproduces the legacy C++ `FeatureExtraction` binary to printed precision without requiring ITK Python or a compiled binary, while natively supporting **IBSI-1** standardization alongside legacy feature extraction).
+> ⚠️ **This project is no longer maintained.** It has been superseded by [QRadiomics](/qradiomics/) (`v0.9.10`), which provides a unified modern pure-Python implementation (`qradiomics.feature.rtools` is the default engine everywhere and reproduces the legacy C++ `FeatureExtraction` binary to printed precision without requiring ITK Python or a compiled binary, while natively supporting **IBSI-1** standardization alongside legacy feature extraction).
 
 Image processing tools and [ruffus](http://www.ruffus.org.uk/) based pipeline for radiomics feature analysis
 

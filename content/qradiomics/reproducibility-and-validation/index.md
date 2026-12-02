@@ -1,7 +1,7 @@
 ---
 title: "qradiomics: Published-Paper Reproduction, Validated Cohorts and Pipelines"
 date: "2026-11-28T09:00:00.000-05:00"
-lastmod: "2026-11-28T09:00:00.000-05:00"
+lastmod: "2026-12-01T21:00:00.000-05:00"
 categories:
   - "news"
   - "research"
@@ -16,7 +16,7 @@ tags:
   - "TCIA"
   - "Lung"
   - "NSCLC"
-description: "Per-family IBSI parity, the reproduction of published radiomics papers, the validated TCIA cohorts and the verified end-to-end pipelines in qradiomics v0.9.9."
+description: "Per-family IBSI parity, the reproduction of published radiomics papers, the validated TCIA cohorts and the verified end-to-end pipelines in qradiomics v0.9.10."
 aliases:
   - /posts/2026-11-28-qradiomics-reproducibility-and-validation/
 ---
@@ -25,9 +25,9 @@ Part of the **[qradiomics](/qradiomics/)** documentation. It holds the per-famil
 
 ## IBSI-1 and IBSI-SUV v3.1 parity by feature family
 
-As of **`v0.9.9`**, pure-Python `rtools` is the default extraction engine across all commands and pattern templates, satisfying both **IBSI-1** (radiomic feature standardization) and **IBSI-SUV v3.1** (quantitative PET normalization) natively in pure Python (`numpy` + `scipy` + `SimpleITK`), with **zero dependency on `pyradiomics`, `pysera`, or C++/ITK binaries**. Furthermore, `qradiomics.feature.rtools` extracts both the **IBSI-1 standardized feature set (`270` features)** and the **legacy C++-exact `radiomics-tools` feature set (`97` features)** simultaneously (**`367` non-overlapping features** in total):
+As of **`v0.9.10`** (with pure-Python `rtools` as the default extraction engine everywhere since `v0.9.9`), `qradiomics` satisfies both **IBSI-1** (radiomic feature standardization) and **IBSI-SUV v3.1** (quantitative PET normalization) natively in pure Python (`numpy` + `scipy` + `SimpleITK`), with **zero dependency on `pyradiomics`, `pysera`, or C++/ITK binaries**. Furthermore, `qradiomics.feature.rtools` extracts both the **IBSI-1 standardized feature set (`270` features)** and the **legacy C++-exact `radiomics-tools` feature set (`97` features)** simultaneously (**`367` non-overlapping features** in total):
 
-| IBSI Standard / Profile | Pure-Python Module | Benchmark / Reference Suite | Verified Parity (`v0.9.9`) |
+| IBSI Standard / Profile | Pure-Python Module | Benchmark / Reference Suite | Verified Parity (`v0.9.10`) |
 | :--- | :--- | :--- | :--- |
 | **IBSI-1 Intensity Statistics (`stat_*`)** | `qradiomics.feature.rtools.ibsi` (`ibsi=True`) | IBSI-1 Digital Phantom (`Zwanenburg et al., Radiology 2020`, §3.3) | **18 / 18 (100%)** (`±1e-3`) |
 | **IBSI-1 Voxel Morphology (`morph_*`)** | `qradiomics.feature.rtools.ibsi` (`ibsi=True`) | IBSI-1 Digital Phantom (§3.1; `morph_vol_approx`, `morph_area_dens_*`) | **6 / 6 (100%)** (`±1e-3`) |
@@ -56,9 +56,9 @@ Aerts et al. 2014 published no c-index for these cohorts, so there is no paper t
 
 | Analysis | n (events) | Signature c [95% CI] | Tumour volume alone c [95% CI] |
 |---|--:|--:|--:|
-| Lung1, 5-fold CV | 419 (372) | **0.579** [0.546, 0.612] | n/a |
-| Lung1 → Cetuximab | 459 (278) | **0.551** [0.514, 0.589] | 0.562 [0.528, 0.596] |
-| Lung1 → Cetuximab, exact GTV | 342 (208) | **0.564** [0.522, 0.606] | 0.577 [0.538, 0.614] |
+| Lung1, 5-fold CV | 419 (372) | **0.579** [0.544, 0.611] | n/a |
+| Lung1 → Cetuximab | 459 (278) | **0.554** [0.519, 0.590] | 0.562 [0.528, 0.596] |
+| Lung1 → Cetuximab, exact GTV | 342 (208) | **0.564** [0.524, 0.605] | 0.577 [0.538, 0.614] |
 
 **Takeaway:** the signature transfers above chance, but no better than tumour volume alone (all differences span 0). Native grid and 1 mm resampling give no detectable difference.
 

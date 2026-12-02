@@ -1,7 +1,7 @@
 ---
 title: "qradiomics: CLI, Python API, Shape and rtools Reference"
 date: "2026-11-28T09:10:00.000-05:00"
-lastmod: "2026-11-28T09:10:00.000-05:00"
+lastmod: "2026-12-01T21:00:00.000-05:00"
 categories:
   - "news"
   - "research"
@@ -15,7 +15,7 @@ tags:
   - "Shape"
   - "Spiculation"
   - "Workflow"
-description: "The qr command reference, the Python API, qradiomics.shape, the native rtools engine, repository layout and bundled pattern templates for qradiomics v0.9.9."
+description: "The qr command reference, the Python API, qradiomics.shape, the native rtools engine, repository layout and bundled pattern templates for qradiomics v0.9.10."
 aliases:
   - /posts/2026-11-28-qradiomics-cli-and-api-reference/
 ---
@@ -41,14 +41,14 @@ The AHSN shape descriptor pipeline (CMPB 2014) and the spiculation quantificatio
 | `qr tcia download` | data | Bulk-download a TCIA collection (multi-process + progress) |
 | `qr anonymize` | data | Strip PHI from a DICOM tree (DICOM PS3.15 Annex E) |
 | `qr convert dicom-series` | data/image | DICOM CT/MR → NRRD; PT auto-routes through IBSI-SUV v3.1 conversion (`--pet-suv-ibsi-strict`, `--pet-suv-norm`, Enhanced PET) |
-| `qr convert rtstruct` | data/image | DICOM RTSTRUCT contour → label NRRD (case-insensitive ROI) |
+| `qr convert rtstruct` | data/image | DICOM RTSTRUCT contour → label NRRD (case-insensitive ROI or GTV-first tier list via `--roi-candidates 'GTV\|ITV\|CTV'`) |
 | `qr convert manifest-from-dir` | data | Glob image+mask pairs into a manifest CSV |
 | `qr preprocess` | image | bbox crop + isotropic resample per (image, mask) row |
 | `qr register` | image | Rigid / affine / deformable registration (`--backend {sitk,plastimatch,elastix}`, `--stages`) and Scenario C mask transfer |
 | `qr hu-correct` | image | Histogram-match CBCT to a reference CT |
 | `qr longitudinal` | image/QC | Longitudinal RTSTRUCT session pairing, contour trajectory, outlier flags, validity checks, surface displacement & noise (`{sessions,trajectory,flags,validity,surface,noise,run}`) |
 | `qr select validate` | data | Validate 13-col `.parquet`/`.csv` image-label pair manifest (`--check-paths`) |
-| `qr extract` | features | Multi-engine feature extraction → `features.csv` (pure-Python `rtools` IBSI-1 + legacy default everywhere in `v0.9.9`; `--case` fan-out; `--engine pyradiomics`/`pysera` opt-in comparison) |
+| `qr extract` | features | Multi-engine feature extraction → `features.csv` (pure-Python `rtools` IBSI-1 + legacy default everywhere since `v0.9.9`; `--case` fan-out; `--engine pyradiomics`/`pysera` opt-in comparison) |
 | `qr shape extract` | features | AHSN + spiculation (`v0.9.8+` cMCF defaults) + 3D solid-core remodeling & contour-set descriptors |
 | `qr delta` | features | DeltaPair (A - B) + trend slope per patient across timepoints |
 | `qr results merge` | features | `features.csv` + `clinical.csv` → `analysis_ready.csv` (with `--pairs` & `--coverage` audit table) |
@@ -173,9 +173,9 @@ from qradiomics.shape import solid_remodeling, contour_set
 
 See `tests/shape/` for end-to-end usage on analytic shapes (sphere / spiked-sphere / phantoms).
 
-## Native Pure-Python `rtools` Engine & Self-Contained IBSI-1 Support (`qradiomics.feature.rtools`, `v0.9.9`)
+## Native Pure-Python `rtools` Engine & Self-Contained IBSI-1 Support (`qradiomics.feature.rtools`, `v0.9.10`)
 
-In **`v0.9.9`** (building on the pure-Python port in `v0.9.7+`), pure-Python `rtools` is now the **default extraction engine everywhere** (`qr extract`, `FeatureExtractionConfig`, all bundled pattern templates, and Nextflow configs), and the legacy C++ `FeatureExtraction` binary from [`taznux/radiomics-tools`](https://github.com/taznux/radiomics-tools) (ITK 5.1.2) is completely ported to pure Python (`numpy` + `scipy`, with `SimpleITK` for image I/O only). Neither ITK Python nor a compiled C++ binary is required, and **`qradiomics` supports IBSI-1 feature extraction natively without depending on `pyradiomics` or `pysera`**. In our standard research workflows, we extract **both IBSI-1 standardized features and legacy `rtools` features simultaneously** (and optionally pass `--engine pyradiomics` / `pysera` alongside when cross-engine comparison is needed).
+In **`v0.9.10`** (building on the pure-Python port in `v0.9.7+` and default engine switch in `v0.9.9`), pure-Python `rtools` is the **default extraction engine everywhere** (`qr extract`, `FeatureExtractionConfig`, all bundled pattern templates, and Nextflow configs), and the legacy C++ `FeatureExtraction` binary from [`taznux/radiomics-tools`](https://github.com/taznux/radiomics-tools) (ITK 5.1.2) is completely ported to pure Python (`numpy` + `scipy`, with `SimpleITK` for image I/O only). Neither ITK Python nor a compiled C++ binary is required, and **`qradiomics` supports IBSI-1 feature extraction natively without depending on `pyradiomics` or `pysera`**. In our standard research workflows, we extract **both IBSI-1 standardized features and legacy `rtools` features simultaneously** (and optionally pass `--engine pyradiomics` / `pysera` alongside when cross-engine comparison is needed).
 
 - **Self-Contained IBSI-1 Standardization (`ibsi=True` / `rtools_ibsi=True`)**: Implements the IBSI-1 reference manual definitions directly inside `qradiomics`, intensity statistics (`stat_*`, 18 features), voxel-based morphology (`morph_vol_approx`, `morph_pca_*`), GLCM (`cm_*`, 25 features), and GLRLM (`rlm_*`, 16 features), across all **six IBSI aggregation modes** (`2D_avg`, `2D_comb`, `2_5D_avg`, `2_5D_comb`, `3D_avg`, `3D_comb`) with fixed bin size (`bin_width`) or fixed bin number (`bin_number`, default 64) discretization, verified against the IBSI-1 digital phantom (`tests/fixtures/ibsi1_digital_phantom.json`, `tests/test_rtools_ibsi.py`).
 - **Simultaneous Legacy C++-Exact Extraction (`ibsi=False`)**: `feature_text()` and `extract_features()` reproduce the legacy C++ binary's output line-for-line across all six families (`2 i g s c r`: largest-slice 2D, intensity statistics, geometry, shape statistics, GLCM, and GLRLM), preserving 100% continuity with prior CHOI Lab studies (`rtools_backend="cxx"` retains optional parity-check execution against the compiled C++ binary via `tests/test_rtools_parity.py`).
@@ -193,7 +193,7 @@ feats_combined = {**feats_ibsi, **feats_legacy}
 
 ```
 qradiomics/
-├── __init__.py              # exposes PatternLoader, RadiomicsExtractor, __version__ (0.9.9)
+├── __init__.py              # exposes PatternLoader, RadiomicsExtractor, __version__ (0.9.10)
 ├── cli/                     # Click CLI (qr / qradiomics / qrdx)
 │   ├── main.py
 │   ├── config_io.py
@@ -234,7 +234,7 @@ pyproject.toml
 
 ## Bundled Pattern Templates
 
-All five shipped patterns default to the pure-Python `rtools` extraction engine as of `v0.9.9`:
+All five shipped patterns default to the pure-Python `rtools` extraction engine as of `v0.9.9+`:
 
 | `pattern_id` | Description |
 |---|---|

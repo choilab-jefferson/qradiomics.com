@@ -1,7 +1,7 @@
 ---
-title: "loom v0.5.0 Reference: Providers, Flags, What Changed and the IBSI Suites"
+title: "loom v0.6.0 Reference: Providers, Flags, What Changed and the IBSI Suites"
 date: "2026-11-28T08:05:00.000-05:00"
-lastmod: "2026-11-28T08:05:00.000-05:00"
+lastmod: "2026-12-01T21:00:00.000-05:00"
 categories:
   - "news"
   - "research"
@@ -15,12 +15,12 @@ tags:
   - "CLI"
   - "Radiomics"
   - "Reproducibility"
-description: "Provider and flag tables, the v0.5.0 changes and the three IBSI radiomics verification tasks (93 hidden tests) used with loom and nexus-lite."
+description: "Provider and flag tables, the v0.5.0–v0.6.0 changes and the three IBSI radiomics verification tasks (93 hidden tests) used with loom and nexus-lite."
 aliases:
   - /posts/2026-11-28-loom-reference/
 ---
 
-Part of the **[loom](/loom/)** documentation. It lists the providers and flags, what changed in `v0.5.0`, and the IBSI radiomics verification suites that the nexus-lite demos use.
+Part of the **[loom](/loom/)** documentation ([doi:10.5281/zenodo.24734832](https://doi.org/10.5281/zenodo.24734832)). It lists the providers and flags, what changed in `v0.5.0–v0.6.0`, and the IBSI radiomics verification suites that the nexus-lite demos use.
 
 ## Providers and flags
 
@@ -47,10 +47,22 @@ Part of the **[loom](/loom/)** documentation. It lists the providers and flags, 
 | `--context-in`, `--context-out`, `--context-pack` | Conversation files, and an IKB context pack in the cached prefix |
 | `--max-turns`, `--max-total-tokens`, `--deadline` and friends | Hard budgets |
 | `--model-config`, `--reserve-tokens` | Per-model context and output budgets |
+| `--output-schema PATH` (new in `v0.6.0`) | Validate the final answer against a JSON Schema (stdlib validator, up to 2 retries) |
+| `--max-repeat-calls N` (new in `v0.6.0`) | Loop guard ending in `repeated_call` (exit `1`) after `N` identical consecutive tool calls |
+| `--on-compact-cmd "<argv>"` (new in `v0.6.0`) | Run an allowlisted command after compaction and re-inject stdout as working memory |
 | `--phi`, `--no-agents-md` | Local-only endpoints; no `AGENTS.md` auto-load |
 | `--trace`, `--json`, `loom resume`, `loom capabilities --json` | Trace, result, resume, contract |
 
 The README and [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md) list every flag.
+
+## What's new in v0.6.0
+
+The [v0.6.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/tag/v0.6.0) adds structured-output enforcement, loop guards, and compaction re-injection while keeping the `schema_version: 1` contract additive:
+
+- **JSON Schema output validation (`--output-schema` / `constraints.output_schema`):** validates the final answer with a stdlib JSON Schema validator, feeding violations back for up to 2 retries before `output_schema_invalid` (exit `1`).
+- **Repeat-call loop guard (`--max-repeat-calls` / `constraints.max_repeat_calls`):** warns at `N-1` identical consecutive tool calls and ends with `repeated_call` (exit `1`) at `N`.
+- **Post-compaction re-injection (`--on-compact-cmd` / `on_compact_cmd`):** runs an allowlisted command after each compaction fold and appends its stdout (up to 8 KiB) as working memory.
+- **Citation metadata:** added `CITATION.cff` and Zenodo Concept DOI [10.5281/zenodo.24734832](https://doi.org/10.5281/zenodo.24734832).
 
 ## What's new in v0.5.0
 
@@ -63,7 +75,7 @@ The [v0.5.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/ta
 - **Recoverable `path_escape`** (fatal only under `--phi`), unlimited consecutive tool errors by default, and extra `TaskResult` fields (`partial_output`, `last_error`, `turns_used`, `max_turns`).
 - **Read-tool footers** with the total line count and a `continue with start_line=K` hint.
 
-**Companion version.** loom `v0.5.0` pairs with [nexus-lite](/nexus-lite/) `v0.5.2`. Loop mode needs loom `v0.4.0` or newer, and since nexus-lite `v0.5.1` the installer defaults to loom `0.5.0`.
+**Companion version.** loom `v0.6.0` pairs with [nexus-lite](/nexus-lite/) `v0.5.3` (loop mode needs loom `v0.4.0` or newer; pass `--version 0.6.0` to `nexus-lite loom install` for the latest binary).
 
 ## Three IBSI radiomics verification suites
 
@@ -78,8 +90,8 @@ The [v0.5.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/ta
 Two notes on what is runnable:
 
 - `python examples/loom_radiomics.py --providers mock` is an **offline scripted run**. loom's mock provider cannot call tools, so scripted in-process agents write the files and loom is never called. It checks the harness, not a model.
-- The **live-provider path is currently broken** with loom `v0.5.0`: `nexus_lite/demos/loom_multi_agent.py` passes `--no-stm`, which loom removed in `v0.2.3` (`flag provided but not defined: -no-stm`). The one documented set of real runs used loom `v0.2.0`. Wait for an upstream fix before relying on it.
+- The stale `--no-stm` flag in `nexus_lite/demos/loom_multi_agent.py` (which broke live-provider runs on loom `v0.5.0`) was fixed in `nexus-lite v0.5.2+`.
 
-For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.9` (`qradiomics.io.dicom.pet_suv`).
+For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.10` (`qradiomics.io.dicom.pet_suv`).
 
 ---
