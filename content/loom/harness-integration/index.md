@@ -1,7 +1,7 @@
 ---
 title: "Building a Harness on loom: Task JSON, TaskResult, Exit Codes, Trace and the File Bus"
 date: "2026-11-28T08:00:00.000-05:00"
-lastmod: "2026-11-28T08:00:00.000-05:00"
+lastmod: "2026-12-01T21:00:00.000-05:00"
 categories:
   - "news"
   - "research"
@@ -15,7 +15,7 @@ tags:
   - "Go"
   - "CLI"
   - "Reproducibility"
-description: "Drive loom v0.5.0 from your own harness: task JSON, TaskResult, exit codes, JSONL traces, capability probing, file-bus host, and a Python loop."
+description: "Drive loom v0.6.0 from your own harness: task JSON, TaskResult, exit codes, JSONL traces, capability probing, file-bus host, and a Python loop."
 aliases:
   - /posts/2026-11-28-loom-harness-integration/
 ---
@@ -109,7 +109,7 @@ from nexus_lite import loom
 from nexus_lite.loom import probe, LoomAdapter
 
 if not probe().available:
-    os.environ["LOOM_BIN"] = str(loom.install_loom(version="0.5.0"))   # ~/.local/bin may not be on PATH
+    os.environ["LOOM_BIN"] = str(loom.install_loom(version="0.6.0"))   # ~/.local/bin may not be on PATH
 bus, work = os.path.abspath("bus"), os.path.abspath("work")             # loom serve starts inside the workspace
 os.makedirs(work, exist_ok=True)
 with LoomAdapter().serve(bus, "worker", provider="mock", workspace=work) as loop:
@@ -125,4 +125,4 @@ The second is a command agent, `nexus-lite agent run NAME --shell 'loom -p "$(ca
 
 For a medical imaging example (a planner, `qr` extraction runners and a reviewer on one bus), see the [nexus-lite team and imaging post](/nexus-lite/multi-agent-team-and-imaging/#medical-imaging-use-case-coordinating-qr-over-the-bus).
 
-For provider and flag tables, budgets and what changed in `v0.5.0`, see [loom reference](/loom/reference/).
+For provider and flag tables, budgets and what changed in `v0.5.0–v0.6.0`, see [loom reference](/loom/reference/).

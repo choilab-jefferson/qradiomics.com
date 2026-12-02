@@ -1,7 +1,7 @@
 ---
 title: "qradiomics: DICOM Conversion and the Lung1 End-to-End Example"
 date: "2026-11-28T08:40:00.000-05:00"
-lastmod: "2026-11-28T08:40:00.000-05:00"
+lastmod: "2026-12-01T21:00:00.000-05:00"
 categories:
   - "news"
   - "research"
@@ -17,7 +17,7 @@ tags:
   - "NSCLC"
   - "Lung"
   - "Survival"
-description: "DICOM/RTSTRUCT conversion, IBSI-SUV v3.1 PET normalization, and the full TCIA NSCLC-Radiomics (Lung1) Cox PH walkthrough in qradiomics v0.9.9."
+description: "DICOM/RTSTRUCT conversion, IBSI-SUV v3.1 PET normalization, and the full TCIA NSCLC-Radiomics (Lung1) Cox PH walkthrough in qradiomics v0.9.10."
 aliases:
   - /posts/2026-11-28-qradiomics-lung1-end-to-end/
 ---

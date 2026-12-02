@@ -1,7 +1,7 @@
 ---
 title: "QRadiomics: Radiomics Research CLI"
 date: "2026-05-17T20:31:21.000-04:00"
-lastmod: "2026-12-01T18:30:00.000-05:00"
+lastmod: "2026-12-01T21:00:00.000-05:00"
 categories:
   - "research"
 tags:
@@ -25,13 +25,14 @@ tags:
 aliases:
   - /portfolio/qradiomics/
   - /projects/2026-05-17-qradiomics/
-description: "QRadiomics (v0.9.9): open-source pure-Python CLI for reproducible IBSI-1 and IBSI-SUV v3.1 radiomics, DICOM conversion, Nextflow pipelines, and survival ML."
+description: "QRadiomics (v0.9.10): open-source pure-Python CLI for reproducible IBSI-1 and IBSI-SUV v3.1 radiomics, DICOM conversion, Nextflow pipelines, and survival ML."
 schema: "software"
+doi: "https://doi.org/10.5281/zenodo.24734701"
 schemaFeatures: "DICOM and Enhanced PET conversion, pair manifests (qr select validate), self-contained pure-Python IBSI-1 (rtools) and IBSI-SUV v3.1 PET standardization with zero mandatory PyRadiomics/C++ dependencies, simultaneous IBSI-1 and legacy feature extraction with optional PyRadiomics/PySERA cross-comparison, deformable registration (SimpleITK, Plastimatch, Elastix), longitudinal contour QC, conformal cMCF 3D shape descriptors (AHSN, spic6, solid-core remodeling), packaged Nextflow and inline workflow orchestration, survival analysis and multi-model ML benchmarking"
 layout: "project"
 project:
   name: "qradiomics"
-  version: "0.9.9"
+  version: "0.9.10"
   source: "pypi"
   live_id: "qradiomics"
   tagline: "A command-line toolkit for reproducible radiomics, from DICOM to features to survival models."
@@ -42,6 +43,8 @@ project:
       url: "https://github.com/choilab-jefferson/qradiomics"
     - label: "PyPI"
       url: "https://pypi.org/project/qradiomics/"
+    - label: "Zenodo DOI"
+      url: "https://doi.org/10.5281/zenodo.24734701"
     - label: "Lung1 survival in Colab"
       url: "https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/lung1_survival_colab.ipynb"
   artifact_title: "qr extract, and the IBSI-1 phantom it is checked against"
@@ -100,16 +103,16 @@ project:
 
 ---
 
-**License:** MIT · **Python:** 3.11+ · **Version:** 0.9.9 · **Repo:** [choilab-jefferson/qradiomics](https://github.com/choilab-jefferson/qradiomics) · **PyPI:** [qradiomics](https://pypi.org/project/qradiomics/)
+**License:** MIT · **Python:** 3.11+ · **Version:** 0.9.10 · **Repo:** [choilab-jefferson/qradiomics](https://github.com/choilab-jefferson/qradiomics) · **PyPI:** [qradiomics](https://pypi.org/project/qradiomics/) · **DOI:** [10.5281/zenodo.24734701](https://doi.org/10.5281/zenodo.24734701)
 
 - **LUNG1 (NSCLC-Radiomics) Survival Reproduction Colab Notebook (`examples/lung1_survival_colab.ipynb`):**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/lung1_survival_colab.ipynb)
 - **IBSI-1 Digital Phantom Parity (`270/270`) Colab Notebook (`examples/ibsi1_phantom_colab.ipynb`):**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/ibsi1_phantom_colab.ipynb)
-- **QRadiomics + MedImage Multi-Agent Colab Notebook (`nexus-lite v0.5.2`):**  
+- **QRadiomics + MedImage Multi-Agent Colab Notebook (`nexus-lite v0.5.3`):**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb)
 
-> **Self-contained pure-Python IBSI-1 and IBSI-SUV v3.1 radiomics, with `rtools` as the default engine everywhere (`v0.9.9`).**
+> **Self-contained pure-Python IBSI-1 and IBSI-SUV v3.1 radiomics, with `rtools` as the default engine everywhere (`v0.9.10`).**
 > `qradiomics` is the active successor to three earlier Choi Lab radiomics codebases:
 > [taznux/radiomics-tools](https://github.com/taznux/radiomics-tools),
 > [taznux/lung-image-analysis](https://github.com/taznux/lung-image-analysis), and
@@ -190,7 +193,7 @@ The [Lung1 end-to-end post](/qradiomics/lung1-end-to-end/) starts from nothing: 
 ## Learn and extend
 
 - **[medimage](/medimage/)** is Choi Lab's free, 13-chapter Colab course in quantitative medical image analysis. Chapters 5, 9, 11, 12 and 13 run `qradiomics` directly, and Chapter 13 reproduces the Aerts 2014 NSCLC-Radiomics result end to end. No install is required.
-- **Agents:** `qr` has JSON output and structured errors, so it works as the engine of a radiomics agent. The repo ships an agent skill (`.claude/skills/qradiomics/`, mirrored in `.agents/skills/qradiomics/`), and the multi-agent Colab demo uses **[nexus-lite](/nexus-lite/)** (`v0.5.2`) and **[loom](/loom/)**. The agent flow in Colab is: install `qradiomics>=0.9.9` and `nexus-lite>=0.5.0` from PyPI, run `nexus_lite.colab.ensure_env()`, then `qr select validate` → `qr extract` → `qr results merge` → `qr analyze survival` with no external daemons or C++ builds. Details are in the [workflows and agents post](/qradiomics/workflows-and-agents/).
+- **Agents:** `qr` has JSON output and structured errors, so it works as the engine of a radiomics agent. The repo ships an agent skill (`.claude/skills/qradiomics/`, mirrored in `.agents/skills/qradiomics/`), and the multi-agent Colab demo uses **[nexus-lite](/nexus-lite/)** (`v0.5.3`) and **[loom](/loom/)** (`v0.6.0`). The agent flow in Colab is: install `qradiomics>=0.9.10` and `nexus-lite>=0.5.0` from PyPI, run `nexus_lite.colab.ensure_env()`, then `qr select validate` → `qr extract` → `qr results merge` → `qr analyze survival` with no external daemons or C++ builds. Details are in the [workflows and agents post](/qradiomics/workflows-and-agents/).
 
 ## Details
 
@@ -204,7 +207,7 @@ The [Lung1 end-to-end post](/qradiomics/lung1-end-to-end/) starts from nothing: 
 
 If you use `qradiomics` in published work, please cite the software ([`CITATION.cff`](https://github.com/choilab-jefferson/qradiomics/blob/main/CITATION.cff)) and the relevant CHOI Lab methodological papers below:
 
-- **qradiomics software**: Choi W. *qradiomics: Reproducible Pure-Python CLI and Library for Quantitative Medical Image Analysis and IBSI Radiomics* (v0.9.9, 2026). [github.com/choilab-jefferson/qradiomics](https://github.com/choilab-jefferson/qradiomics) · [`CITATION.cff`](https://github.com/choilab-jefferson/qradiomics/blob/main/CITATION.cff)
+- **qradiomics software**: Choi W. *qradiomics: Reproducible Pure-Python CLI and Library for Quantitative Medical Image Analysis and IBSI Radiomics* (v0.9.10, 2026). [doi:10.5281/zenodo.24734701](https://doi.org/10.5281/zenodo.24734701) · [github.com/choilab-jefferson/qradiomics](https://github.com/choilab-jefferson/qradiomics) · [`CITATION.cff`](https://github.com/choilab-jefferson/qradiomics/blob/main/CITATION.cff)
 - Choi W, Jia Y, Kwak J, Werner-Wasik M, Dicker AP, Simone NL, Storozynsky E, Jain V, Vinogradskiy Y. *Novel Functional Radiomics for Prediction of Cardiac Positron Emission Tomography Avidity in Lung Cancer Radiotherapy.* JCO Clinical Cancer Informatics 2024; 8:e2300241. [doi:10.1200/CCI.23.00241](https://doi.org/10.1200/CCI.23.00241)
 - Choi W, Nadeem S, Riyahi S, Deasy JO, Tannenbaum A, Lu W. *Reproducible and Interpretable Spiculation Quantification for Lung Cancer Screening.* Computer Methods and Programs in Biomedicine 2021; 200:105839. [doi:10.1016/j.cmpb.2020.105839](https://doi.org/10.1016/j.cmpb.2020.105839)
 - Choi W, Oh JH, Riyahi S, Liu C-J, Jiang F, Chen W, White C, Rimner A, Mechalakos JG, Deasy JO, Lu W. *Radiomics analysis of pulmonary nodules in low-dose CT for early detection of lung cancer.* Medical Physics 2018; 45(4):1537-1549. [doi:10.1002/mp.12820](https://doi.org/10.1002/mp.12820)
