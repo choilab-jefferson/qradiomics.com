@@ -1,5 +1,5 @@
 ---
-title: "loom v0.6.0 Reference: Providers, Flags, What Changed and the IBSI Suites"
+title: "loom v0.6.2 Reference: Providers, Flags, What Changed and the IBSI Suites"
 date: "2026-11-28T08:05:00.000-05:00"
 lastmod: "2026-12-01T21:00:00.000-05:00"
 categories:
@@ -15,12 +15,12 @@ tags:
   - "CLI"
   - "Radiomics"
   - "Reproducibility"
-description: "Provider and flag tables, the v0.5.0–v0.6.0 changes and the three IBSI radiomics verification tasks (93 hidden tests) used with loom and nexus-lite."
+description: "Provider and flag tables, the v0.5.0–v0.6.2 changes and the three IBSI radiomics verification tasks (93 hidden tests) used with loom and nexus-lite."
 aliases:
   - /posts/2026-11-28-loom-reference/
 ---
 
-Part of the **[loom](/loom/)** documentation ([doi:10.5281/zenodo.24734832](https://doi.org/10.5281/zenodo.24734832)). It lists the providers and flags, what changed in `v0.5.0–v0.6.0`, and the IBSI radiomics verification suites that the nexus-lite demos use.
+Part of the **[loom](/loom/)** documentation ([doi:10.5281/zenodo.24734832](https://doi.org/10.5281/zenodo.24734832)). It lists the providers and flags, what changed in `v0.5.0–v0.6.2`, and the IBSI radiomics verification suites that the nexus-lite demos use.
 
 ## Providers and flags
 
@@ -55,6 +55,14 @@ Part of the **[loom](/loom/)** documentation ([doi:10.5281/zenodo.24734832](http
 
 The README and [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md) list every flag.
 
+## What's new in v0.6.1 and v0.6.2
+
+The [v0.6.2 release](https://github.com/choilab-jefferson/nexus.loom/releases/tag/v0.6.2) (Linux and macOS binaries for amd64 and arm64, with `checksums.txt`) adds steering for a running `loom serve` worker and makes key handling explicit:
+
+- **`loom.steer`:** a bus message read between model calls of a running turn (never inside a tool call) and appended as a user message before the next call; traced as a `turn_notice` of kind `steer`. While idle it starts a turn.
+- **`loom.followup`:** same shape as `loom.task`, queued to run as the next user turn with its own `loom.result`, never refused as busy.
+- **Explicit key file (`--token-file PATH`):** loom no longer falls back to a local key file. Keys come from the environment (standard variable, then the `NEXUS_*` alias), and `--token-file` is the only key file loom reads.
+
 ## What's new in v0.6.0
 
 The [v0.6.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/tag/v0.6.0) adds structured-output enforcement, loop guards, and compaction re-injection while keeping the `schema_version: 1` contract additive:
@@ -75,7 +83,7 @@ The [v0.5.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/ta
 - **Recoverable `path_escape`** (fatal only under `--phi`), unlimited consecutive tool errors by default, and extra `TaskResult` fields (`partial_output`, `last_error`, `turns_used`, `max_turns`).
 - **Read-tool footers** with the total line count and a `continue with start_line=K` hint.
 
-**Companion version.** loom `v0.6.0` pairs with [nexus-lite](/nexus-lite/) `v0.5.3` (loop mode needs loom `v0.4.0` or newer; pass `--version 0.6.0` to `nexus-lite loom install` for the latest binary).
+**Companion version.** loom `v0.6.2` pairs with [nexus-lite](/nexus-lite/) `v0.5.4`, whose `nexus-lite loom install` installs `0.6.2` by default (loop mode needs loom `v0.4.0` or newer).
 
 ## Three IBSI radiomics verification suites
 
