@@ -109,7 +109,7 @@ project:
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/lung1_survival_colab.ipynb)
 - **IBSI-1 Digital Phantom Parity (`270/270`) Colab Notebook (`examples/ibsi1_phantom_colab.ipynb`):**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/ibsi1_phantom_colab.ipynb)
-- **QRadiomics + MedImage Multi-Agent Colab Notebook (`nexus-lite v0.5.3`):**  
+- **QRadiomics + MedImage Multi-Agent Colab Notebook (`nexus-lite v0.5.4`):**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb)
 
 > **Self-contained pure-Python IBSI-1 and IBSI-SUV v3.1 radiomics, with `rtools` as the default engine everywhere (`v0.9.10`).**
@@ -193,7 +193,7 @@ The [Lung1 end-to-end post](/qradiomics/lung1-end-to-end/) starts from nothing: 
 ## Learn and extend
 
 - **[medimage](/medimage/)** is Choi Lab's free, 13-chapter Colab course in quantitative medical image analysis. Chapters 5, 9, 11, 12 and 13 run `qradiomics` directly, and Chapter 13 reproduces the Aerts 2014 NSCLC-Radiomics result end to end. No install is required.
-- **Agents:** `qr` has JSON output and structured errors, so it works as the engine of a radiomics agent. The repo ships an agent skill (`.claude/skills/qradiomics/`, mirrored in `.agents/skills/qradiomics/`), and the multi-agent Colab demo uses **[nexus-lite](/nexus-lite/)** (`v0.5.3`) and **[loom](/loom/)** (`v0.6.0`). The agent flow in Colab is: install `qradiomics>=0.9.10` and `nexus-lite>=0.5.0` from PyPI, run `nexus_lite.colab.ensure_env()`, then `qr select validate` → `qr extract` → `qr results merge` → `qr analyze survival` with no external daemons or C++ builds. Details are in the [workflows and agents post](/qradiomics/workflows-and-agents/).
+- **Agents:** `qr` has JSON output and structured errors, so it works as the engine of a radiomics agent. The repo ships an agent skill (`.claude/skills/qradiomics/`, mirrored in `.agents/skills/qradiomics/`), and the multi-agent Colab demo uses **[nexus-lite](/nexus-lite/)** (`v0.5.4`) and **[loom](/loom/)** (`v0.6.2`). The agent flow in Colab is: install `qradiomics>=0.9.10` and `nexus-lite>=0.5.0` from PyPI, run `nexus_lite.colab.ensure_env()`, then `qr select validate` → `qr extract` → `qr results merge` → `qr analyze survival` with no external daemons or C++ builds. Details are in the [workflows and agents post](/qradiomics/workflows-and-agents/).
 
 ## Details
 
