@@ -1,5 +1,5 @@
 ---
-title: "loom v0.6.2 Reference: Providers, Flags, What Changed and the IBSI Suites"
+title: "loom v0.7.0 Reference: Providers, Flags, What Changed and the IBSI Suites"
 date: "2026-11-28T08:05:00.000-05:00"
 lastmod: "2026-12-01T21:00:00.000-05:00"
 categories:
@@ -15,12 +15,12 @@ tags:
   - "CLI"
   - "Radiomics"
   - "Reproducibility"
-description: "Provider and flag tables, the v0.5.0–v0.6.2 changes and the three IBSI radiomics verification tasks (93 hidden tests) used with loom and nexus-lite."
+description: "Provider and flag tables, the v0.5.0–v0.7.0 changes and the three IBSI radiomics verification tasks (93 hidden tests) used with loom and nexus-lite."
 aliases:
   - /posts/2026-11-28-loom-reference/
 ---
 
-Part of the **[loom](/loom/)** documentation ([doi:10.5281/zenodo.24734832](https://doi.org/10.5281/zenodo.24734832)). It lists the providers and flags, what changed in `v0.5.0–v0.6.2`, and the IBSI radiomics verification suites that the nexus-lite demos use.
+Part of the **[loom](/loom/)** documentation ([doi:10.5281/zenodo.24734832](https://doi.org/10.5281/zenodo.24734832)). It lists the providers and flags, what changed in `v0.5.0–v0.7.0`, and the IBSI radiomics verification suites that the nexus-lite demos use.
 
 ## Providers and flags
 
@@ -55,6 +55,15 @@ Part of the **[loom](/loom/)** documentation ([doi:10.5281/zenodo.24734832](http
 
 The README and [`docs/contract.md`](https://github.com/choilab-jefferson/nexus.loom/blob/main/docs/contract.md) list every flag.
 
+## What's new in v0.7.0
+
+The [v0.7.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/tag/v0.7.0) adds multi-file reads and better support for self-hosted OpenAI-compatible servers. The `schema_version: 1` contract stays additive.
+
+- **Multi-file `read_file`:** `read_file {paths: [...]}` reads up to 8 workspace paths or globs (for example `stages/*.md`) in one call, each under a `--- <path> ---` header with the same confinement, deny globs, PHI rules and per-file cap as a single read. Glob matches refused by policy are skipped without being named.
+- **Self-hosted `openai` servers (sglang, vLLM, llama.cpp):** when the base URL is a loopback or private address, loom sends no `temperature`, so the server applies the model card's sampling, and it keeps the model's `reasoning_content` and resends it on later turns (saved in `loom.context.v1`). These requests also get no default HTTP timeout; `LOOM_HTTP_TIMEOUT` sets one. Cloud endpoints are unchanged.
+- **`LOOM_EXTRA_BODY` for plain `openai`:** the JSON object is merged into the request, and no default temperature is added when it is set.
+- **Reasoning-aware compaction:** reasoning counts toward the context estimate and is dropped first, oldest first, before tool results are folded; the `compaction` trace event reports `reasoning_dropped`.
+
 ## What's new in v0.6.1 and v0.6.2
 
 The [v0.6.2 release](https://github.com/choilab-jefferson/nexus.loom/releases/tag/v0.6.2) (Linux and macOS binaries for amd64 and arm64, with `checksums.txt`) adds steering for a running `loom serve` worker and makes key handling explicit:
@@ -83,7 +92,7 @@ The [v0.5.0 release](https://github.com/choilab-jefferson/nexus.loom/releases/ta
 - **Recoverable `path_escape`** (fatal only under `--phi`), unlimited consecutive tool errors by default, and extra `TaskResult` fields (`partial_output`, `last_error`, `turns_used`, `max_turns`).
 - **Read-tool footers** with the total line count and a `continue with start_line=K` hint.
 
-**Companion version.** loom `v0.6.2` pairs with [nexus-lite](/nexus-lite/) `v0.5.4`, whose `nexus-lite loom install` installs `0.6.2` by default (loop mode needs loom `v0.4.0` or newer).
+**Companion version.** [nexus-lite](/nexus-lite/) `v0.6.0` (like `v0.5.4`) installs loom `0.6.2` by default; run `nexus-lite loom install --version 0.7.0` for `v0.7.0` (loop mode needs loom `v0.4.0` or newer).
 
 ## Three IBSI radiomics verification suites
 
