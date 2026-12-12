@@ -1,4 +1,7 @@
-<header class="header{{ if .IsHome }} header--home{{ end }}">
+{{- /* The home header styling relies on the hero, which only page 1 renders. */ -}}
+{{- $homeHero := false }}
+{{- if .IsHome }}{{ $homeHero = eq (.Paginate (partial "home_pages.html" .)).PageNumber 1 }}{{ end }}
+<header class="header{{ if $homeHero }} header--home{{ end }}">
     <nav class="header-nav">
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
