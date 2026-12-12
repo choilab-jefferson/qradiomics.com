@@ -109,6 +109,6 @@ Two notes on what is runnable:
 - `python examples/loom_radiomics.py --providers mock` is an **offline scripted run**. loom's mock provider cannot call tools, so scripted in-process agents write the files and loom is never called. It checks the harness, not a model.
 - The stale `--no-stm` flag in `nexus_lite/demos/loom_multi_agent.py` (which broke live-provider runs on loom `v0.5.0`) was fixed in `nexus-lite v0.5.2+`.
 
-For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.10` (`qradiomics.io.dicom.pet_suv`).
+For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.11` (`qradiomics.io.dicom.pet_suv`).
 
 ---

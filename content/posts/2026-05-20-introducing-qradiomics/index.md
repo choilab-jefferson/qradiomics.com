@@ -30,10 +30,10 @@ cover:
   relative: true
 aliases:
   - /2026/05/20/introducing-qradiomics/
-description: "qradiomics v0.9.10: pure-Python IBSI-1 and IBSI-SUV v3.1 radiomics CLI with rtools default engine, pair manifests, and Nextflow pipelines."
+description: "qradiomics v0.9.11: pure-Python IBSI-1 and IBSI-SUV v3.1 radiomics CLI with rtools default engine, pair manifests, and Nextflow pipelines."
 ---
 
-Today, we are thrilled to announce the latest release of **[qradiomics](https://github.com/choilab-jefferson/qradiomics)** (`v0.9.10`, [doi:10.5281/zenodo.24734701](https://doi.org/10.5281/zenodo.24734701)), an open-source Command Line Interface (CLI) and **agent-friendly orchestrator** designed to bring reproducibility, scalability, and AI-driven automation to the world of radiomics research (`rtools` is the default extraction engine everywhere, with `pyradiomics` and `pysera` strictly opt-in). It is available on PyPI at [pypi.org/project/qradiomics](https://pypi.org/project/qradiomics/).
+Today, we are thrilled to announce the latest release of **[qradiomics](https://github.com/choilab-jefferson/qradiomics)** (`v0.9.11`, [doi:10.5281/zenodo.24734701](https://doi.org/10.5281/zenodo.24734701)), an open-source Command Line Interface (CLI) and **agent-friendly orchestrator** designed to bring reproducibility, scalability, and AI-driven automation to the world of radiomics research (`rtools` is the default extraction engine everywhere, with `pyradiomics` and `pysera` strictly opt-in). It is available on PyPI at [pypi.org/project/qradiomics](https://pypi.org/project/qradiomics/).
 
 - **LUNG1 (NSCLC-Radiomics) Survival Reproduction Colab Notebook:**  
   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/choilab-jefferson/qradiomics/blob/main/examples/lung1_survival_colab.ipynb)
