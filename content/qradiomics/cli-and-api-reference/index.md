@@ -15,7 +15,7 @@ tags:
   - "Shape"
   - "Spiculation"
   - "Workflow"
-description: "The qr command reference, the Python API, qradiomics.shape, the native rtools engine, repository layout and bundled pattern templates for qradiomics v0.9.10."
+description: "The qr command reference, the Python API, qradiomics.shape, the native rtools engine, repository layout and bundled pattern templates for qradiomics v0.9.11."
 aliases:
   - /posts/2026-11-28-qradiomics-cli-and-api-reference/
 ---
@@ -173,9 +173,9 @@ from qradiomics.shape import solid_remodeling, contour_set
 
 See `tests/shape/` for end-to-end usage on analytic shapes (sphere / spiked-sphere / phantoms).
 
-## Native Pure-Python `rtools` Engine & Self-Contained IBSI-1 Support (`qradiomics.feature.rtools`, `v0.9.10`)
+## Native Pure-Python `rtools` Engine & Self-Contained IBSI-1 Support (`qradiomics.feature.rtools`, `v0.9.11`)
 
-In **`v0.9.10`** (building on the pure-Python port in `v0.9.7+` and default engine switch in `v0.9.9`), pure-Python `rtools` is the **default extraction engine everywhere** (`qr extract`, `FeatureExtractionConfig`, all bundled pattern templates, and Nextflow configs), and the legacy C++ `FeatureExtraction` binary from [`taznux/radiomics-tools`](https://github.com/taznux/radiomics-tools) (ITK 5.1.2) is completely ported to pure Python (`numpy` + `scipy`, with `SimpleITK` for image I/O only). Neither ITK Python nor a compiled C++ binary is required, and **`qradiomics` supports IBSI-1 feature extraction natively without depending on `pyradiomics` or `pysera`**. In our standard research workflows, we extract **both IBSI-1 standardized features and legacy `rtools` features simultaneously** (and optionally pass `--engine pyradiomics` / `pysera` alongside when cross-engine comparison is needed).
+In **`v0.9.11`** (building on the pure-Python port in `v0.9.7+` and default engine switch in `v0.9.9`), pure-Python `rtools` is the **default extraction engine everywhere** (`qr extract`, `FeatureExtractionConfig`, all bundled pattern templates, and Nextflow configs), and the legacy C++ `FeatureExtraction` binary from [`taznux/radiomics-tools`](https://github.com/taznux/radiomics-tools) (ITK 5.1.2) is completely ported to pure Python (`numpy` + `scipy`, with `SimpleITK` for image I/O only). Neither ITK Python nor a compiled C++ binary is required, and **`qradiomics` supports IBSI-1 feature extraction natively without depending on `pyradiomics` or `pysera`**. In our standard research workflows, we extract **both IBSI-1 standardized features and legacy `rtools` features simultaneously** (and optionally pass `--engine pyradiomics` / `pysera` alongside when cross-engine comparison is needed).
 
 - **Self-Contained IBSI-1 Standardization (`ibsi=True` / `rtools_ibsi=True`)**: Implements the IBSI-1 reference manual definitions directly inside `qradiomics`, intensity statistics (`stat_*`, 18 features), voxel-based morphology (`morph_vol_approx`, `morph_pca_*`), GLCM (`cm_*`, 25 features), and GLRLM (`rlm_*`, 16 features), across all **six IBSI aggregation modes** (`2D_avg`, `2D_comb`, `2_5D_avg`, `2_5D_comb`, `3D_avg`, `3D_comb`) with fixed bin size (`bin_width`) or fixed bin number (`bin_number`, default 64) discretization, verified against the IBSI-1 digital phantom (`tests/fixtures/ibsi1_digital_phantom.json`, `tests/test_rtools_ibsi.py`).
 - **Simultaneous Legacy C++-Exact Extraction (`ibsi=False`)**: `feature_text()` and `extract_features()` reproduce the legacy C++ binary's output line-for-line across all six families (`2 i g s c r`: largest-slice 2D, intensity statistics, geometry, shape statistics, GLCM, and GLRLM), preserving 100% continuity with prior CHOI Lab studies (`rtools_backend="cxx"` retains optional parity-check execution against the compiled C++ binary via `tests/test_rtools_parity.py`).
@@ -193,7 +193,7 @@ feats_combined = {**feats_ibsi, **feats_legacy}
 
 ```
 qradiomics/
-├── __init__.py              # exposes PatternLoader, RadiomicsExtractor, __version__ (0.9.10)
+├── __init__.py              # exposes PatternLoader, RadiomicsExtractor, __version__ (0.9.11)
 ├── cli/                     # Click CLI (qr / qradiomics / qrdx)
 │   ├── main.py
 │   ├── config_io.py

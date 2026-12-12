@@ -16,7 +16,7 @@ tags:
   - "TCIA"
   - "Lung"
   - "NSCLC"
-description: "Per-family IBSI parity, the reproduction of published radiomics papers, the validated TCIA cohorts and the verified end-to-end pipelines in qradiomics v0.9.10."
+description: "Per-family IBSI parity, the reproduction of published radiomics papers, the validated TCIA cohorts and the verified end-to-end pipelines in qradiomics v0.9.11."
 aliases:
   - /posts/2026-11-28-qradiomics-reproducibility-and-validation/
 ---
@@ -25,9 +25,9 @@ Part of the **[qradiomics](/qradiomics/)** documentation. It holds the per-famil
 
 ## IBSI-1 and IBSI-SUV v3.1 parity by feature family
 
-As of **`v0.9.10`** (with pure-Python `rtools` as the default extraction engine everywhere since `v0.9.9`), `qradiomics` satisfies both **IBSI-1** (radiomic feature standardization) and **IBSI-SUV v3.1** (quantitative PET normalization) natively in pure Python (`numpy` + `scipy` + `SimpleITK`), with **zero dependency on `pyradiomics`, `pysera`, or C++/ITK binaries**. Furthermore, `qradiomics.feature.rtools` extracts both the **IBSI-1 standardized feature set (`270` features)** and the **legacy C++-exact `radiomics-tools` feature set (`97` features)** simultaneously (**`367` non-overlapping features** in total):
+As of **`v0.9.11`** (with pure-Python `rtools` as the default extraction engine everywhere since `v0.9.9`), `qradiomics` satisfies both **IBSI-1** (radiomic feature standardization) and **IBSI-SUV v3.1** (quantitative PET normalization) natively in pure Python (`numpy` + `scipy` + `SimpleITK`), with **zero dependency on `pyradiomics`, `pysera`, or C++/ITK binaries**. Furthermore, `qradiomics.feature.rtools` extracts both the **IBSI-1 standardized feature set (`270` features)** and the **legacy C++-exact `radiomics-tools` feature set (`97` features)** simultaneously (**`367` non-overlapping features** in total):
 
-| IBSI Standard / Profile | Pure-Python Module | Benchmark / Reference Suite | Verified Parity (`v0.9.10`) |
+| IBSI Standard / Profile | Pure-Python Module | Benchmark / Reference Suite | Verified Parity (`v0.9.11`) |
 | :--- | :--- | :--- | :--- |
 | **IBSI-1 Intensity Statistics (`stat_*`)** | `qradiomics.feature.rtools.ibsi` (`ibsi=True`) | IBSI-1 Digital Phantom (`Zwanenburg et al., Radiology 2020`, §3.3) | **18 / 18 (100%)** (`±1e-3`) |
 | **IBSI-1 Voxel Morphology (`morph_*`)** | `qradiomics.feature.rtools.ibsi` (`ibsi=True`) | IBSI-1 Digital Phantom (§3.1; `morph_vol_approx`, `morph_area_dens_*`) | **6 / 6 (100%)** (`±1e-3`) |

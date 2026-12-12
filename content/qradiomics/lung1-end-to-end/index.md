@@ -17,7 +17,7 @@ tags:
   - "NSCLC"
   - "Lung"
   - "Survival"
-description: "DICOM/RTSTRUCT conversion, IBSI-SUV v3.1 PET normalization, and the full TCIA NSCLC-Radiomics (Lung1) Cox PH walkthrough in qradiomics v0.9.10."
+description: "DICOM/RTSTRUCT conversion, IBSI-SUV v3.1 PET normalization, and the full TCIA NSCLC-Radiomics (Lung1) Cox PH walkthrough in qradiomics v0.9.11."
 aliases:
   - /posts/2026-11-28-qradiomics-lung1-end-to-end/
 ---
