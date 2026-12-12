@@ -84,7 +84,7 @@ params:
         install: "pip install qradiomics"
       - name: "nexus-lite"
         url: "/nexus-lite/"
-        desc: "A standard-library Python kernel that lets command-line agents and people share one file-based message bus."
+        desc: "A standard-library Python kernel that lets command-line AI agents share one file-based message bus."
         install: "pip install nexus-lite"
       - name: "loom"
         url: "/loom/"

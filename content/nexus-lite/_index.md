@@ -39,7 +39,7 @@ project:
   version: "0.6.0"
   source: "pypi"
   live_id: "nexus-lite"
-  tagline: "A standard-library Python kernel that lets command-line agents and people share one bus made of plain files."
+  tagline: "A standard-library Python kernel that lets command-line AI agents share one message bus made of plain files."
   install: "pip install nexus-lite"
   note: "Python 3.10 or newer. The kernel has no dependencies."
   links:
