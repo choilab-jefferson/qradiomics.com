@@ -1,0 +1,5 @@
+{{- /* Pages listed on the paginated home page. Shared by list.html and
+       header.html so both call .Paginate with the same arguments. */ -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- return $pages }}
