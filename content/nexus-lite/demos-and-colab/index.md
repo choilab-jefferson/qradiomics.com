@@ -73,7 +73,7 @@ The Lung1 audit contrasts a leaked survival column (AUC 1.000) with leak-free cr
 
 ## Colab, local LLM swarms and remote compute
 
-Seven notebooks ship in [`notebooks/`](https://github.com/choilab-jefferson/nexus.lite/tree/main/notebooks). Only the qradiomics notebook pins versions; the others run `pip install -qU nexus-lite`.
+Eight notebooks ship in [`notebooks/`](https://github.com/choilab-jefferson/nexus.lite/tree/main/notebooks). Only the qradiomics notebook pins versions; the others run `pip install -qU nexus-lite`.
 
 | Notebook | Runtime | Focus |
 | :--- | :--- | :--- |
@@ -84,6 +84,7 @@ Seven notebooks ship in [`notebooks/`](https://github.com/choilab-jefferson/nexu
 | [5. Local swarm, T4](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_t4.ipynb) | T4 GPU | One 4-bit `gemma4:12b`, a 3-agent swarm and a 3-stage pipeline |
 | [6. Local swarm, A100](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_a100_pro.ipynb) | A100 (Pro) | `qwen3.8:27b` and `gemma4:12b` resident together for cross-family review |
 | [7. Tiny 6-agent swarm](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_tiny.ipynb) | T4 or CPU | `lfm3:1.7b` and `gemma4:e2b`, six specialists in parallel |
+| [8. herdr agent team](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/herdr_agent_team_colab.ipynb) | Free Colab | Two `agy` agents in [herdr](https://herdr.dev) panes talk over the bus, a bridge wakes the idle one, a loom worker joins ([post](/posts/2026-12-20-herdr-lite-loom-agent-workspace/)) |
 
 The local swarms use [`examples/ollama_agent.py`](https://github.com/choilab-jefferson/nexus.lite/blob/main/examples/ollama_agent.py), which sends `think: false` by default since `v0.5.0` (`--think` opts in) and makes no external API calls. Swarms and pipelines are kernel functions, and parallelism comes from the number of specs (and `OLLAMA_NUM_PARALLEL` on the model side):
 
