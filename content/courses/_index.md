@@ -29,11 +29,17 @@ This portal collects **8 open, copyright-clean Computer Science courses (65 focu
 <div class="mi-part">
   <div class="mi-part-eyebrow">Featured Courses &amp; Lectures</div>
   <div class="mi-chapter-grid">
-    <a class="mi-chapter" href="/courses/special-lectures/">
-      <span class="mi-chapter-num">SPECIAL LECTURES</span>
-      <span class="mi-chapter-title">AI &amp; Quantum Computing in Radiation Oncology</span>
-      <span class="mi-chapter-hook">Annual AI lecture and introductory AI, quantum computing overview for precision radiotherapy</span>
-      <span class="mi-chapter-cta">Read Summaries</span>
+    <a class="mi-chapter" href="/courses/ai-in-radiation-oncology/">
+      <span class="mi-chapter-num">SPECIAL LECTURE</span>
+      <span class="mi-chapter-title">AI in Radiation Oncology</span>
+      <span class="mi-chapter-hook">Annual lecture on AI paradigms, clinical safety, calibration, and a Colab lab</span>
+      <span class="mi-chapter-cta">View Lecture</span>
+    </a>
+    <a class="mi-chapter" href="/courses/quantum-computing-radiotherapy/">
+      <span class="mi-chapter-num">SPECIAL LECTURE</span>
+      <span class="mi-chapter-title">Quantum Computing in Radiation Oncology</span>
+      <span class="mi-chapter-hook">Qubits, interference, hybrid AI-quantum workflows, and a pure-NumPy QUBO Colab lab</span>
+      <span class="mi-chapter-cta">View Lecture</span>
     </a>
     <a class="mi-chapter" href="/medimage/">
       <span class="mi-chapter-num">MEDICAL IMAGING</span>
