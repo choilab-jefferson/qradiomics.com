@@ -144,9 +144,13 @@ menu:
       url: /qradiomics/
       weight: 10
     - identifier: course
-      name: Course
+      name: medimage
       url: /medimage/
       weight: 15
+    - identifier: courses
+      name: CS Courses
+      url: /courses/
+      weight: 16
     - identifier: projects
       name: Projects
       url: /projects/
