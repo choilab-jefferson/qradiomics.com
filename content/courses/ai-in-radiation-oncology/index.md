@@ -1,7 +1,7 @@
 ---
 title: "AI in Radiation Oncology"
 date: "2026-12-24T15:40:00.000-05:00"
-lastmod: "2026-12-24T15:50:00.000-05:00"
+lastmod: "2026-12-24T17:25:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -10,7 +10,7 @@ tags:
   - "Radiation Oncology"
   - "Medical Physics"
   - "Google Colab"
-description: "Annual special lecture on AI in radiation oncology: the four paradigms, clinical QA, cardiotoxicity and functional imaging examples, uncertainty, and a Colab calibration lab."
+description: "Annual special lecture on AI in radiation oncology: the four paradigms, clinical QA, cardiotoxicity and functional imaging examples, uncertainty, and three interactive Colab labs."
 aliases:
   - /courses/special-lectures/
   - /courses/seminars/
@@ -25,7 +25,7 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI
 **License:** MIT (code) · CC BY 4.0 (text &amp; diagrams)
 
 <div class="q-actions">
-  <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/AI_Calibration_and_Safety.ipynb" target="_blank" rel="noopener">Open Colab Lab</a>
+  <a class="q-btn q-btn--primary" href="#hands-on-colab-labs">Open 3 Colab Labs</a>
   <a class="q-btn" href="https://github.com/choilab-jefferson/special-lectures" target="_blank" rel="noopener">GitHub Repo</a>
   <a class="q-btn" href="/courses/">All Courses</a>
 </div>
@@ -96,15 +96,29 @@ Safe clinical AI requires clear technical standards, governance, and continuous 
 - **Standardization matters:** Scanner and preprocessing drift breaks reproducibility.
 - **Auditing matters:** The future human role shifts from manual coding toward strategic design, validation, and auditing.
 
-## Hands-On Colab Lab
+## Hands-On Colab Labs
+
+Run all cells and adjust the sliders and dropdowns. All labs use synthetic data only.
 
 <div class="mi-part">
-  <div class="mi-part-eyebrow">Interactive Companion</div>
+  <div class="mi-part-eyebrow">Interactive Companions</div>
   <div class="mi-chapter-grid">
-    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/AI_Calibration_and_Safety.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">COLAB LAB</span>
-      <span class="mi-chapter-title">AI Calibration &amp; Safety</span>
-      <span class="mi-chapter-hook">Compare ROC-AUC, Brier score, and reliability diagrams on synthetic data with a fill-in-the-blank check</span>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/01_Calibration_and_Trust.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">LAB 01</span>
+      <span class="mi-chapter-title">Calibration, OOD &amp; Clinical Trust</span>
+      <span class="mi-chapter-hook">Compare ROC-AUC vs ECE and Brier score under temperature scaling, OOD shift, and Decision Curve thresholds</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/02_Contour_Variability_and_DVH.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">LAB 02</span>
+      <span class="mi-chapter-title">Contour Variability &amp; DVH Impact</span>
+      <span class="mi-chapter-hook">Explore how focal OAR contour errors hide behind high Volumetric Dice yet spike Surface DSC, HD95, and Dmax</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/03_Clinical_LLM_Audit_and_TG263.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">LAB 03</span>
+      <span class="mi-chapter-title">Clinical LLM Audit &amp; TG-263</span>
+      <span class="mi-chapter-hook">Tune TG-263 structure triage thresholds and catch fluent LLM hallucinations and critical clinical omissions</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>

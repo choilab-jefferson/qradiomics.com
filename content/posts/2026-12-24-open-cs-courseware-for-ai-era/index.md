@@ -1,7 +1,7 @@
 ---
 title: "Why We Open-Sourced Our CS and Medical AI Courseware for the AI Era"
 date: "2026-12-24T15:30:00.000-05:00"
-lastmod: "2026-12-24T16:20:00.000-05:00"
+lastmod: "2026-12-24T17:25:00.000-05:00"
 categories:
   - "news"
   - "open-source"
@@ -25,7 +25,7 @@ Instead, they provide a **conceptual and structural map** across core CS topics.
 - **Foundation for medical AI research:** Connect programming, data structures, algorithms, systems, and ML/DL directly to imaging and clinical workflows.
 - **Working effectively with AI:** Frame problems clearly, audit AI-generated code, spot subtle failure modes, and verify research outputs.
 
-Today we are sharing **[Open Computer Science Courses](/courses/)**, which brings together **8 CS courses (66 Google Colab labs)**, **2 Special Lectures (2 Colab labs)** on AI and Quantum Computing in radiation oncology, and matching web lecture notes maintained by [Wookjin Choi, Ph.D.](/profile/).
+Today we are sharing **[Open Computer Science Courses](/courses/)**, which brings together **8 CS courses (66 Google Colab labs)**, **2 Special Lectures (4 Colab labs)** on AI and Quantum Computing in radiation oncology, and matching web lecture notes maintained by [Wookjin Choi, Ph.D.](/profile/).
 
 <div class="q-actions">
   <a class="q-btn q-btn--primary" href="/courses/">Browse All Courses</a>
@@ -46,7 +46,7 @@ Each topic pairs two connected layers so learners grasp the structure first and 
 
 | Course / Lecture | Focus | Format |
 |---|---|---|
-| [AI in Radiation Oncology](/courses/ai-in-radiation-oncology/) | Clinical AI workflows, standards and regulation (TG-263, IBSI, TG-53/MPPG.5a), calibration, and safety | 1 Colab lab |
+| [AI in Radiation Oncology](/courses/ai-in-radiation-oncology/) | Clinical AI workflows, standards and regulation (TG-263, IBSI, TG-53/MPPG.5a), calibration, and safety | 3 Colab labs |
 | [Bridging AI and Quantum Computing for Precision Radiotherapy](/courses/quantum-computing-radiotherapy/) | Hybrid AI-QC workflows, QUBO optimization, and pure-NumPy quantum simulation | 1 Colab lab |
 | [medimage: Quantitative Medical Image Analysis](/medimage/) | Hands-on DICOM/NIfTI, segmentation, radiomics, and deep learning | 13 chapters |
 
