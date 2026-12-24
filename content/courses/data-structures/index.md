@@ -10,6 +10,7 @@ tags:
   - "Google Colab"
 description: "Dynamic arrays, doubly linked lists, stacks, circular queues, sets/maps, trees, heaps & tries."
 schema: "course"
+math: true
 ---
 
 **Data Structures** — Dynamic arrays, doubly linked lists, stacks, circular queues, sets/maps, trees, heaps & tries. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 287, Fall 2019 &amp; Fall 2020)*.

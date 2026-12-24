@@ -10,6 +10,7 @@ tags:
   - "Google Colab"
 description: "scikit-learn, regression, cross-validation, ROC-AUC, clustering, image features & ensembles."
 schema: "course"
+math: true
 ---
 
 **Introduction to Machine Learning** — scikit-learn, regression, cross-validation, ROC-AUC, clustering, image features & ensembles. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 643, Spring 2021)*.
