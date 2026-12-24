@@ -12,7 +12,7 @@ tags:
   - "Algorithms"
   - "Parallel Computing"
   - "Deep Learning"
-description: "Copyright-clean open courseware and runnable Google Colab notebooks covering Discrete Structures, Algorithms & Data Structures, Parallel & Distributed Programming, and Deep Learning."
+description: "Copyright-clean open courseware and runnable Google Colab notebooks covering Discrete Structures, Algorithms & Data Structures, Parallel & Distributed Programming, Machine Learning, and Deep Learning."
 schema: "course"
 ---
 
@@ -43,7 +43,7 @@ Every module runs directly in your browser with no local setup. Click any course
     <a class="mi-chapter" href="/courses/algorithms/">
       <span class="mi-chapter-num">COURSE 02</span>
       <span class="mi-chapter-title">Algorithms &amp; Advanced Data Structures</span>
-      <span class="mi-chapter-hook">Generics, recursion, Big-O, linked lists, stacks/queues, sorting, hashing, BSTs, heaps &amp; graphs (6 notebooks · ref. VSU CSCI 392/592)</span>
+      <span class="mi-chapter-hook">Generics, recursion, Big-O, linked lists, stacks/queues, sorting, hashing, BSTs, heaps, graphs, greedy &amp; P vs NP (7 notebooks · ref. VSU CSCI 392/592, 287)</span>
       <span class="mi-chapter-cta">View Course</span>
     </a>
   </div>
@@ -59,8 +59,14 @@ Every module runs directly in your browser with no local setup. Click any course
       <span class="mi-chapter-hook">Amdahl's Law, threads, locks, queues, ThreadPoolExecutor, multiprocessing, asyncio &amp; MapReduce (6 notebooks · ref. VSU CSCI 471)</span>
       <span class="mi-chapter-cta">View Course</span>
     </a>
-    <a class="mi-chapter" href="/courses/deep-learning/">
+    <a class="mi-chapter" href="/courses/machine-learning/">
       <span class="mi-chapter-num">COURSE 04</span>
+      <span class="mi-chapter-title">Introduction to Machine Learning</span>
+      <span class="mi-chapter-hook">scikit-learn, regression, cross-validation, ROC-AUC, clustering &amp; image features (6 notebooks · ref. VSU CSCI 643)</span>
+      <span class="mi-chapter-cta">View Course</span>
+    </a>
+    <a class="mi-chapter" href="/courses/deep-learning/">
+      <span class="mi-chapter-num">COURSE 05</span>
       <span class="mi-chapter-title">Introduction to Deep Learning</span>
       <span class="mi-chapter-hook">NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs &amp; transfer learning (6 notebooks · ref. VSU CSCI 640)</span>
       <span class="mi-chapter-cta">View Course</span>
@@ -73,8 +79,9 @@ Every module runs directly in your browser with no local setup. Click any course
 | Course | Historical VSU Reference | Status |
 |---|---|---|
 | Discrete Structures | CSCI 281 (Spring 2020, Spring 2021) | Published — 6 Colab notebooks |
-| Algorithms &amp; Advanced Data Structures | CSCI 392 / 592 (Fall 2019, Spring 2020, Spring 2021) | Published — 6 Colab notebooks |
+| Algorithms &amp; Advanced Data Structures | CSCI 392 / 592 (Fall 2019, Spring 2020, Spring 2021) | Published — 7 Colab notebooks |
 | Parallel &amp; Distributed Programming | CSCI 471 (Fall 2021) | Published — 6 Colab notebooks |
+| Introduction to Machine Learning | CSCI 643 (Spring 2021) | Published — 6 Colab notebooks |
 | Introduction to Deep Learning | CSCI 640 (Fall 2021) | Published — 6 Colab notebooks |
 | Introduction to Programming (Python) | CSCI 150 (Fall 2020) | Core topics integrated into Discrete Structures Ch. 1 |
 | Data Structures | CSCI 287 (Fall 2019, 2020) | Core topics integrated into Algorithms |

@@ -10,7 +10,7 @@ tags:
   - "Data Structures"
   - "Python"
   - "Google Colab"
-description: "Open, copyright-clean Algorithms and Advanced Data Structures guide with 6 runnable Google Colab notebooks."
+description: "Open, copyright-clean Algorithms and Advanced Data Structures guide with 7 runnable Google Colab notebooks."
 schema: "course"
 ---
 
@@ -72,6 +72,12 @@ schema: "course"
       <span class="mi-chapter-hook">BFS, DFS, Dijkstra's algorithm, and weighted directed graph visualization</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter07_Greedy_DC_and_Complexity_Classes.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">CH. 07</span>
+      <span class="mi-chapter-title">Greedy, D&amp;C &amp; Complexity Classes</span>
+      <span class="mi-chapter-hook">Activity selection, max subarray D&amp;C, and exact TSP vs. heuristic (P vs NP)</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
   </div>
 </div>
 
@@ -84,7 +90,8 @@ schema: "course"
 | Chapter 3 | L9–L12 | Arrays, singly linked lists, stacks, FIFO queues |
 | Chapter 4 | L13–L14 | Linear &amp; binary search, Merge Sort, Quick Sort, runtime benchmarks |
 | Chapter 5 | L15–L17 | Hash tables (separate chaining), binary search trees, min-heaps |
-| Chapter 6 | L18–L20 | Graph representations, BFS, DFS, Dijkstra's shortest-path algorithm |
+| Chapter 6 | L18–L20 | Graph representations, BFS, DFS, Dijkstra's shortest-path algorithm, Kruskal MST |
+| Chapter 7 | Supplement | Greedy algorithms, divide &amp; conquer (max subarray), P vs NP intuition (TSP) |
 
 ## Running the Notebooks
 
