@@ -8,12 +8,12 @@ tags:
   - "Education"
   - "Python"
   - "Google Colab"
-description: "8 open, copyright-clean Computer Science courses (65 single-topic Google Colab notebooks) organized into natural Modules and Chapters."
+description: "8 open, copyright-clean Computer Science courses (66 single-topic Google Colab notebooks) organized into natural Modules and Chapters."
 schema: "course"
 math: true
 ---
 
-This portal collects **8 open, copyright-clean Computer Science courses (65 focused single-topic Google Colab labs + web Lecture Notes)** authored by **Wookjin Choi, Ph.D.** Every course is organized into **natural Modules → Chapters** (no forced equal lengths) inside the **[`choilab-jefferson/courses`](https://github.com/choilab-jefferson/courses)** meta-repository, following the same notebook-first philosophy as **[medimage](/medimage/)**.
+This portal collects **8 open, copyright-clean Computer Science courses (66 focused single-topic Google Colab labs + web Lecture Notes)** authored by **Wookjin Choi, Ph.D.** Every course is organized into **natural Modules → Chapters** (no forced equal lengths) inside the **[`choilab-jefferson/courses`](https://github.com/choilab-jefferson/courses)** meta-repository, following the same notebook-first philosophy as **[medimage](/medimage/)**.
 
 > **Copyright &amp; Open License Notice:** All text, Python code, exercises, simulations, and generated figures are **newly authored original works**. No third-party textbook text, publisher slide figures, vendor lab manuals, or student records are redistributed.  
 > **Code:** MIT License · **Course text:** CC BY 4.0 · **Meta Repo:** [choilab-jefferson/courses](https://github.com/choilab-jefferson/courses)
@@ -115,7 +115,7 @@ This portal collects **8 open, copyright-clean Computer Science courses (65 focu
     <a class="mi-chapter" href="/courses/deep-learning/">
       <span class="mi-chapter-num">COURSE 08</span>
       <span class="mi-chapter-title">Introduction to Deep Learning</span>
-      <span class="mi-chapter-hook">NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, and regularization. (3 modules · 7 labs)</span>
+      <span class="mi-chapter-hook">NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, regularization, and Transformers, GPT &amp; LLMs. (3 modules · 8 labs)</span>
       <span class="mi-chapter-cta">View Course</span>
     </a>
   </div>
@@ -146,7 +146,7 @@ These fundamentals are the everyday building blocks behind open-source scientifi
 | [Computer Networks](/courses/computer-networks/) | VSU CSCI 445 / 545 (Fall 2020) | 4 modules / 8 labs |
 | [Parallel &amp; Distributed Programming](/courses/parallel-programming/) | VSU CSCI 471 (Fall 2021) | 3 modules / 8 labs |
 | [Introduction to Machine Learning](/courses/machine-learning/) | VSU CSCI 643 (Spring 2021) | 3 modules / 8 labs |
-| [Introduction to Deep Learning](/courses/deep-learning/) | VSU CSCI 640 (Fall 2021) | 3 modules / 7 labs |
+| [Introduction to Deep Learning](/courses/deep-learning/) | VSU CSCI 640 (Fall 2021) | 3 modules / 8 labs |
 
 ---
 
