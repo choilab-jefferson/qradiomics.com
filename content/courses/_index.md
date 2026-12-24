@@ -8,15 +8,14 @@ tags:
   - "Education"
   - "Python"
   - "Google Colab"
-description: "8 open, copyright-clean Computer Science courses (66 single-topic Google Colab notebooks) organized into natural Modules and Chapters."
+description: "8 open Computer Science courses (66 single-topic Google Colab notebooks) organized into natural Modules and Chapters."
 schema: "course"
 math: true
 ---
 
-This portal collects **8 open, copyright-clean Computer Science courses (66 focused single-topic Google Colab labs + web Lecture Notes)** authored by **Wookjin Choi, Ph.D.** Every course is organized into **natural Modules → Chapters** (no forced equal lengths) inside the **[`choilab-jefferson/courses`](https://github.com/choilab-jefferson/courses)** meta-repository, following the same notebook-first philosophy as **[medimage](/medimage/)**.
+This portal collects **8 open Computer Science courses (66 focused single-topic Google Colab labs + web Lecture Notes)** authored by **Wookjin Choi, Ph.D.** Every course is organized into **natural Modules → Chapters** (no forced equal lengths) inside the **[`choilab-jefferson/courses`](https://github.com/choilab-jefferson/courses)** meta-repository, following the same notebook-first philosophy as **[medimage](/medimage/)**.
 
-> **Copyright &amp; Open License Notice:** All text, Python code, exercises, simulations, and generated figures are **newly authored original works**. No third-party textbook text, publisher slide figures, vendor lab manuals, or student records are redistributed.  
-> **Code:** MIT License · **Course text:** CC BY 4.0 · **Meta Repo:** [choilab-jefferson/courses](https://github.com/choilab-jefferson/courses)
+**License:** MIT (code) · CC BY 4.0 (text) · **Meta Repo:** [choilab-jefferson/courses](https://github.com/choilab-jefferson/courses)
 
 <div class="q-actions">
   <a class="q-btn q-btn--primary" href="/courses/programming/">Start with Programming</a>

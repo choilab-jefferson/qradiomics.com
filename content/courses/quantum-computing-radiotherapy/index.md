@@ -17,8 +17,7 @@ math: true
 
 Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s lecture *Bridging AI and Quantum Computing for Precision Radiotherapy*.
 
-> **Sanitization &amp; Copyright Notice:** Written fresh from high-level educational topics only. Stock graphics, unpublished results, internal slides, and third-party assets are excluded.  
-> **Code:** MIT License. **Text &amp; diagrams:** CC BY 4.0.
+**License:** MIT (code) · CC BY 4.0 (text &amp; diagrams)
 
 <div class="q-actions">
   <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Quantum_Superposition_and_QUBO.ipynb" target="_blank" rel="noopener">Open Colab Lab</a>
