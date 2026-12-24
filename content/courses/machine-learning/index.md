@@ -1,20 +1,18 @@
 ---
 title: "Introduction to Machine Learning"
-date: "2026-12-24T15:00:00.000-05:00"
-lastmod: "2026-12-24T15:00:00.000-05:00"
+date: "2026-12-24T12:00:00.000-05:00"
+lastmod: "2026-12-24T15:15:00.000-05:00"
 categories:
   - "open-source"
 tags:
   - "Education"
-  - "Machine Learning"
-  - "scikit-learn"
   - "Python"
   - "Google Colab"
-description: "Open, copyright-clean Introduction to Machine Learning guide with 6 runnable Google Colab notebooks covering scikit-learn, regression, cross-validation, ROC-AUC, clustering, and image features."
+description: "scikit-learn, regression, cross-validation, ROC-AUC, clustering, image features & ensembles."
 schema: "course"
 ---
 
-**Introduction to Machine Learning** covers the practical machine learning workflow in Python: `scikit-learn` estimators, supervised regression, leak-free cross-validation and grid search, evaluation metrics, cluster analysis, and digital image processing features *(historical curriculum reference: VSU CSCI 643, Spring 2021)*.
+**Introduction to Machine Learning** — scikit-learn, regression, cross-validation, ROC-AUC, clustering, image features & ensembles. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 643, Spring 2021)*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/intro-machine-learning](https://github.com/choilab-jefferson/intro-machine-learning)
 
@@ -26,50 +24,49 @@ schema: "course"
 ## Modules &amp; Colab Notebooks
 
 <div class="mi-part">
-  <div class="mi-part-eyebrow">Chapters 1–3</div>
-  <h3 class="mi-part-title">Foundations, Regression &amp; Validation</h3>
+  <div class="mi-part-eyebrow">Chapters 1–7</div>
+  <h3 class="mi-part-title">Introduction to Machine Learning</h3>
   <div class="mi-chapter-grid">
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter01_Scientific_Python_and_Sklearn.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 01</span>
-      <span class="mi-chapter-title">Scientific Python &amp; scikit-learn</span>
-      <span class="mi-chapter-hook">NumPy, Matplotlib, train/test split, and the scikit-learn estimator API</span>
+      <span class="mi-chapter-title">Python &amp; scikit-learn</span>
+      <span class="mi-chapter-hook">NumPy, Matplotlib, train/test split, sklearn API</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter02_Linear_Regression_and_Modeling.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 02</span>
-      <span class="mi-chapter-title">Linear Regression &amp; Modeling</span>
-      <span class="mi-chapter-hook">OLS fitting, RMSE, R², and train vs. test error diagnostics</span>
+      <span class="mi-chapter-title">Linear Regression</span>
+      <span class="mi-chapter-hook">OLS fitting, RMSE, R², train vs. test error</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter03_Cross_Validation_and_Grid_Search.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 03</span>
-      <span class="mi-chapter-title">Cross-Validation &amp; Grid Search</span>
-      <span class="mi-chapter-hook">StratifiedKFold, Pipeline to prevent leakage, and GridSearchCV</span>
+      <span class="mi-chapter-title">CV &amp; Grid Search</span>
+      <span class="mi-chapter-hook">StratifiedKFold, leak-free Pipeline, GridSearchCV</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
-  </div>
-</div>
-
-<div class="mi-part">
-  <div class="mi-part-eyebrow">Chapters 4–6</div>
-  <h3 class="mi-part-title">Evaluation, Clustering &amp; Imaging</h3>
-  <div class="mi-chapter-grid">
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter04_Evaluation_Metrics.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 04</span>
       <span class="mi-chapter-title">Evaluation Metrics</span>
-      <span class="mi-chapter-hook">Confusion matrix, precision/recall/F1, and ROC-AUC on imbalanced data</span>
+      <span class="mi-chapter-hook">Confusion matrix, precision/recall/F1, ROC-AUC</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter05_Cluster_Analysis.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 05</span>
       <span class="mi-chapter-title">Cluster Analysis</span>
-      <span class="mi-chapter-hook">K-Means clustering, elbow inertia, and silhouette score selection</span>
+      <span class="mi-chapter-hook">K-Means, elbow inertia, silhouette score</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter06_Digital_Image_Processing_for_ML.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 06</span>
-      <span class="mi-chapter-title">Digital Image Processing for ML</span>
-      <span class="mi-chapter-hook">2D convolution, Sobel edge magnitude, and image feature extraction</span>
+      <span class="mi-chapter-title">Image Processing for ML</span>
+      <span class="mi-chapter-hook">2D convolution, Sobel edges, feature extraction</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter07_Regularization_and_Ensembles.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">CH. 07</span>
+      <span class="mi-chapter-title">Regularization &amp; Ensembles</span>
+      <span class="mi-chapter-hook">Ridge vs Lasso sparsity, Tree vs Random Forest</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
@@ -77,14 +74,15 @@ schema: "course"
 
 ## Syllabus Topic Map
 
-| Chapter | Lectures | Core Topics |
-|---|---|---|
-| Chapter 1 | L2–L6 | Python, NumPy, Matplotlib, `scikit-learn` estimator API |
-| Chapter 2 | L7–L8 | Linear regression, RMSE, $R^2$, residual checks |
-| Chapter 3 | L9 | `StratifiedKFold`, leak-free `Pipeline`, `GridSearchCV` |
-| Chapter 4 | L10 | Confusion matrix, precision/recall/F1, ROC-AUC |
-| Chapter 5 | L11 | K-Means clustering, elbow method, silhouette score |
-| Chapter 6 | L12–L13 | 2D convolution filtering, Sobel edge features |
+| Chapter | Core Topics |
+|---|---|
+| Chapter 1 | Estimator API &amp; baseline classifier |
+| Chapter 2 | Linear regression &amp; diagnostics |
+| Chapter 3 | Cross-validation &amp; hyperparameter tuning |
+| Chapter 4 | Imbalanced classification metrics |
+| Chapter 5 | Unsupervised clustering |
+| Chapter 6 | Digital image filtering &amp; edges |
+| Chapter 7 | L1/L2 regularization &amp; ensembles |
 
 ## Running the Notebooks
 
@@ -99,4 +97,4 @@ jupyter lab
 
 ## Copyright Notice
 
-All explanations, code cells, and plots are newly authored original works. No proprietary vendor labs (e.g., IBM), textbook PDFs, or publisher figures are redistributed.
+All explanations, exercises, code cells, and plots are newly authored original works. No third-party textbook text, publisher figures, vendor lab manuals, or student records are redistributed.
