@@ -84,6 +84,69 @@ schema: "course"
 | Chapter 6 | Graph traversal, shortest paths, MST |
 | Chapter 7 | Greedy, D&amp;C, complexity classes |
 
+
+## Lecture Notes
+
+Read the concise study notes for each chapter below, then open the matching **Colab notebook** to run and modify the code interactively.
+
+### Chapter 1: Foundations, Generics & Iterators
+
+- **ADTs vs. implementations:** An abstract data type defines *what* operations exist (e.g., list, stack, map), independent of *how* they are stored.
+- **Generics & iterators:** `Generic[T]` expresses type-safe reusable containers (mirroring Java's `Box<T>`). Implementing `__iter__` and `__next__` (raising `StopIteration`) lets any custom container work seamlessly with `for` loops.
+
+[Open Chapter 1 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter01_Foundations_and_Generics.ipynb)
+
+### Chapter 2: Recursion & Asymptotic Complexity
+
+- **Anatomy of recursion:** Every recursive function needs a **base case** (termination) and a **recursive step** shrinking the problem toward the base case.
+- **Memoization:** Naive Fibonacci recomputes subproblems exponentially ($O(2^n)$); caching results with `@lru_cache` collapses it to $O(n)$.
+- **Big-O intuition:** Measure how work scales as $n \to \infty$, dropping constants and lower-order terms: $O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2) < O(2^n)$.
+
+[Open Chapter 2 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter02_Recursion_and_Complexity.ipynb)
+
+### Chapter 3: Linear Data Structures
+
+- **Time/space comparison:**
+  - *Dynamic array:* $O(1)$ index access, $O(n)$ front insert/delete.
+  - *Singly linked list:* $O(1)$ head insert, $O(n)$ index access.
+  - *Stack / `deque` queue:* $O(1)$ push/pop at allowed ends.
+- **Common pitfall:** Using Python `list.pop(0)` as a queue shifts all remaining elements ($O(n)$); always use `collections.deque.popleft()` ($O(1)$).
+
+[Open Chapter 3 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter03_Linear_Data_Structures.ipynb)
+
+### Chapter 4: Searching & Sorting Algorithms
+
+- **Binary search:** Requires **sorted** input; halves the search interval each step for $O(\log n)$ lookup.
+- **Merge Sort:** Divide-and-conquer, guaranteed $O(n \log n)$ worst-case and **stable**, uses $O(n)$ extra space.
+- **Quick Sort:** Partition around a pivot; $O(n \log n)$ average in practice with low memory, but $O(n^2)$ worst-case on poor pivots.
+- **Production note:** Python's built-in `sorted()` uses Timsort (hybrid merge/insertion sort in C), dramatically outperforming pure-Python loops.
+
+[Open Chapter 4 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter04_Searching_and_Sorting.ipynb)
+
+### Chapter 5: Hash Tables, BSTs & Heaps
+
+- **Hash tables:** Map keys to bucket indices via `hash(key) % capacity`. Separate chaining handles collisions with per-bucket lists; performance stays $O(1)$ average when the **load factor** ($n / m$) stays small.
+- **BST:** Left subtree keys $<$ node $<$ right subtree keys, so in-order traversal visits keys sorted. Average $O(\log n)$ search/insert, worst $O(n)$ if unbalanced.
+- **Min-Heap (`heapq`):** Powers priority queues, event schedulers, and Dijkstra's algorithm in $O(\log n)$ per push/pop.
+
+[Open Chapter 5 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter05_HashTables_BST_Heaps.ipynb)
+
+### Chapter 6: Graphs, Dijkstra & Kruskal MST
+
+- **Traversals:** BFS finds shortest paths in **unweighted** graphs; DFS explores deeply (useful for cycle detection and topological sort).
+- **Dijkstra's Algorithm:** Finds single-source shortest paths on **non-negative** weighted graphs using a min-heap ($O((V+E)\log V)$). Fails if negative edge weights exist.
+- **Kruskal's MST + Union-Find:** Sorts edges by weight and greedily adds any edge connecting two distinct components (checked in near-$O(1)$ amortized via path compression and union by rank).
+
+[Open Chapter 6 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter06_Graphs_and_Shortest_Paths.ipynb)
+
+### Chapter 7: Greedy, Divide & Conquer & Complexity Classes
+
+- **Greedy algorithms:** Make the locally best choice at each step. Optimal for **Activity Selection** (sort by finish time), but can *fail* without the greedy-choice property (e.g., coins `[1, 3, 4]` for amount `6` gives `[4, 1, 1]` instead of `[3, 3]`).
+- **Divide & Conquer:** Split input, solve recursively, combine results (e.g., Maximum Subarray in $O(n \log n)$).
+- **P vs. NP intuition:** Problems in **P** are solvable in polynomial time; **NP** solutions are *verifiable* in polynomial time. Exact TSP explores $(n-1)!$ tours, motivating polynomial-time heuristics like nearest neighbor.
+
+[Open Chapter 7 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter07_Greedy_DC_and_Complexity_Classes.ipynb)
+
 ## Running the Notebooks
 
 All notebooks run directly in **Google Colab** with zero local setup. For local execution:
