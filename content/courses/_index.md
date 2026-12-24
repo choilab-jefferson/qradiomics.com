@@ -1,7 +1,7 @@
 ---
 title: "Open Computer Science Courses"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T16:10:00.000-05:00"
+lastmod: "2026-12-24T16:20:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-This portal collects **8 open Computer Science courses (66 focused single-topic Google Colab labs + web Lecture Notes)** authored by **Wookjin Choi, Ph.D.** Every course is organized into **natural Modules → Chapters** inside the **[`choilab-jefferson/courses`](https://github.com/choilab-jefferson/courses)** meta-repository, following the same notebook-first philosophy as **[medimage](/medimage/)**.
+This collection brings together **8 open Computer Science courses (66 focused single-topic Google Colab labs + web Lecture Notes)** authored by **Wookjin Choi, Ph.D.** Every course is organized into **natural Modules → Chapters** inside the **[`choilab-jefferson/courses`](https://github.com/choilab-jefferson/courses)** meta-repository, following the same notebook-first philosophy as **[medimage](/medimage/)**.
 
 These courses provide a **conceptual map** rather than every low-level detail:
 

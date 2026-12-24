@@ -1,7 +1,7 @@
 ---
 title: "Why We Open-Sourced Our CS and Medical AI Courseware for the AI Era"
 date: "2026-12-24T15:30:00.000-05:00"
-lastmod: "2026-12-24T16:15:00.000-05:00"
+lastmod: "2026-12-24T16:20:00.000-05:00"
 categories:
   - "news"
   - "open-source"
@@ -28,7 +28,7 @@ Instead, they provide a **conceptual and structural map** across core CS topics.
 Today we are sharing **[Open Computer Science Courses](/courses/)**, which brings together **8 CS courses (66 Google Colab labs)**, **2 Special Lectures (2 Colab labs)** on AI and Quantum Computing in radiation oncology, and matching web lecture notes maintained by [Wookjin Choi, Ph.D.](/profile/).
 
 <div class="q-actions">
-  <a class="q-btn q-btn--primary" href="/courses/">Explore the Course Portal</a>
+  <a class="q-btn q-btn--primary" href="/courses/">Browse All Courses</a>
   <a class="q-btn" href="https://github.com/choilab-jefferson/courses" target="_blank" rel="noopener">GitHub Meta Repo</a>
   <a class="q-btn" href="/medimage/">See medimage</a>
 </div>
@@ -65,7 +65,7 @@ Each topic pairs two connected layers so learners grasp the structure first and 
 
 ## Beyond These 8 Courses: Other Essential CS Foundations
 
-This portal covers the courses I taught directly. Several other core CS subjects are just as important for medical AI research and working effectively with AI:
+The courses above reflect the classes I taught directly. Several other core CS subjects are just as important for medical AI research and working effectively with AI:
 
 | Core CS Subject | Why It Matters for Medical AI &amp; Working with AI |
 |---|---|
