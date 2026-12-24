@@ -22,8 +22,7 @@ math: true
 
 Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI lectures.
 
-> **Sanitization &amp; Copyright Notice:** Written fresh from high-level educational topics only. Internal projects, grant budgets, unpublished results, collaborator slides, patient images, and third-party graphics are excluded.  
-> **Code:** MIT License. **Text:** CC BY 4.0.
+**License:** MIT (code) · CC BY 4.0 (text &amp; diagrams)
 
 <div class="q-actions">
   <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/AI_Calibration_and_Safety.ipynb" target="_blank" rel="noopener">Open Colab Lab</a>

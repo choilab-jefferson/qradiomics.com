@@ -178,7 +178,3 @@ cd computer-networks
 pip install -r requirements.txt
 jupyter lab
 ```
-
-## Copyright Notice
-
-All explanations, exercises, code cells, and plots are newly authored original works. No third-party textbook text, publisher figures, vendor lab manuals, or student records are redistributed.

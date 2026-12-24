@@ -11,12 +11,12 @@ tags:
   - "Google Colab"
   - "Machine Learning"
   - "Deep Learning"
-description: "CHOI Lab releases 8 copyright-clean open CS courses (56 web lecture notes and 56 interactive Google Colab notebooks with fill-in-the-blank exercises) connected directly to the qradiomics ecosystem."
+description: "CHOI Lab releases 8 open-source CS courses (56 web lecture notes and 56 interactive Google Colab notebooks with fill-in-the-blank exercises) connected directly to the qradiomics ecosystem."
 ---
 
 When AI can generate working code in seconds, computer science fundamentals do not become obsolete. they become the **lens for designing systems, spotting subtle bugs, and verifying results**.
 
-Today we are opening **[Open Computer Science Courses](/courses/)**, a collection of **8 standalone, copyright-clean courses (56 web lecture notes + 56 runnable Google Colab notebooks)** adapted from the CS curriculum taught by [Wookjin Choi, Ph.D.](/profile/) at Virginia State University (2019–2021) and newly authored from scratch for public release.
+Today we are opening **[Open Computer Science Courses](/courses/)**, a collection of **8 standalone, open-source courses (56 web lecture notes + 56 runnable Google Colab notebooks)** adapted from the CS curriculum taught by [Wookjin Choi, Ph.D.](/profile/) at Virginia State University (2019–2021).
 
 <div class="q-actions">
   <a class="q-btn q-btn--primary" href="/courses/">Browse All 8 Courses</a>
@@ -47,4 +47,4 @@ Rather than dumping complete code blocks that learners simply run once and forge
 
 These courses form the conceptual foundation for our lab's open-source tools. from leak-free ML pipelines and reproducible radiomics in **[`qradiomics`](/qradiomics/)**, to hands-on imaging notebooks in **[`medimage`](/medimage/)**, to concurrency, locking, and orchestration inside **[`nexus-lite`](/nexus-lite/)** and **[`loom`](/loom/)**.
 
-All materials are **100% original** (no third-party textbook text, publisher figures, vendor labs, or student records) and released under **MIT** (code) and **CC BY 4.0** (narrative).
+All materials are released under **MIT** (code) and **CC BY 4.0** (text).
