@@ -25,6 +25,8 @@ Concise, **public educational summaries** of introductory lectures on **artifici
 
 ## Lecture 1: Artificial Intelligence in Radiation Oncology
 
+*Offered annually and refreshed each year as methods and clinical guidelines evolve.*
+
 Modern clinical AI complements — rather than replaces — medical physicists and physicians by automating repetitive quantitative steps while keeping humans in the loop.
 
 ### Core Paradigms
