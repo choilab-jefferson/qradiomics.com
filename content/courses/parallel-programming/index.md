@@ -1,19 +1,18 @@
 ---
 title: "Parallel & Distributed Programming"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T12:00:00.000-05:00"
+lastmod: "2026-12-24T15:15:00.000-05:00"
 categories:
   - "open-source"
 tags:
   - "Education"
-  - "Parallel Computing"
   - "Python"
   - "Google Colab"
-description: "Open, copyright-clean Parallel & Distributed Programming guide with 6 runnable Google Colab notebooks covering threads, locks, pools, multiprocessing, asyncio, and distributed patterns."
+description: "Amdahl's Law, threads, locks, ThreadPoolExecutor, multiprocessing, asyncio, MapReduce & pipelines."
 schema: "course"
 ---
 
-**Parallel & Distributed Programming** explores concurrency vs. parallelism in Python: Amdahl's Law, threads and synchronization, concurrent I/O with pools, multi-core `multiprocessing`, and cooperative async programming with `asyncio` *(historical curriculum reference: VSU CSCI 471, Fall 2021)*.
+**Parallel &amp; Distributed Programming** — Amdahl's Law, threads, locks, ThreadPoolExecutor, multiprocessing, asyncio, MapReduce & pipelines. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 471, Fall 2021)*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/parallel-programming](https://github.com/choilab-jefferson/parallel-programming)
 
@@ -25,43 +24,49 @@ schema: "course"
 ## Modules &amp; Colab Notebooks
 
 <div class="mi-part">
-  <div class="mi-part-eyebrow">Chapters 1–6</div>
-  <h3 class="mi-part-title">Concurrency, Processes, Async &amp; Distributed Patterns</h3>
+  <div class="mi-part-eyebrow">Chapters 1–7</div>
+  <h3 class="mi-part-title">Parallel &amp; Distributed Programming</h3>
   <div class="mi-chapter-grid">
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter01_Concurrency_Foundations.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 01</span>
       <span class="mi-chapter-title">Concurrency Foundations</span>
-      <span class="mi-chapter-hook">Sequential vs concurrent vs parallel execution and Amdahl's Law plot</span>
+      <span class="mi-chapter-hook">Concurrency vs parallelism, GIL, Amdahl's Law</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter02_Threading_and_Synchronization.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 02</span>
       <span class="mi-chapter-title">Threading &amp; Locks</span>
-      <span class="mi-chapter-hook">SafeCounter with Lock and producer-consumer queue coordination</span>
+      <span class="mi-chapter-hook">SafeCounter with Lock, producer–consumer Queue</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter03_Concurrent_IO_and_Futures.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 03</span>
       <span class="mi-chapter-title">Concurrent I/O &amp; Futures</span>
-      <span class="mi-chapter-hook">ThreadPoolExecutor speedup benchmarks on simulated network requests</span>
+      <span class="mi-chapter-hook">ThreadPoolExecutor simulated I/O speedup</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter04_Multiprocessing_and_IPC.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 04</span>
       <span class="mi-chapter-title">Multiprocessing &amp; IPC</span>
-      <span class="mi-chapter-hook">CPU-bound parallel mapping across worker processes bypassing the GIL</span>
+      <span class="mi-chapter-hook">CPU-bound multiprocessing.Pool bypassing GIL</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter05_Async_Programming.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 05</span>
       <span class="mi-chapter-title">Async Programming</span>
-      <span class="mi-chapter-hook">Coroutines, async/await, and cooperative multitasking with asyncio.gather</span>
+      <span class="mi-chapter-hook">Coroutines, async/await, asyncio.gather</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter06_Distributed_Patterns_and_Deadlocks.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">CH. 06</span>
-      <span class="mi-chapter-title">Distributed Patterns &amp; Deadlocks</span>
-      <span class="mi-chapter-hook">Deadlock-free lock ordering, Semaphore throttling, and MapReduce word count</span>
+      <span class="mi-chapter-title">Deadlocks &amp; MapReduce</span>
+      <span class="mi-chapter-hook">Lock ordering, Semaphore throttling, word count</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter07_Parallel_Merge_Sort_and_Pipeline.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">CH. 07</span>
+      <span class="mi-chapter-title">Parallel Sort &amp; Pipelines</span>
+      <span class="mi-chapter-hook">Parallel merge sort &amp; bounded 2-stage queue</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
@@ -69,14 +74,15 @@ schema: "course"
 
 ## Syllabus Topic Map
 
-| Chapter | Modules | Core Topics |
-|---|---|---|
-| Chapter 1 | Mod. 0–2 | Sequential vs concurrent vs parallel execution, GIL, Amdahl's Law |
-| Chapter 2 | Mod. 3 | `threading.Thread`, race conditions, `Lock`, producer–consumer `Queue` |
-| Chapter 3 | Mod. 4 | Concurrent I/O, `ThreadPoolExecutor`, timeouts, futures |
-| Chapter 4 | Mod. 5 | `multiprocessing.Pool`, interprocess communication, CPU-bound scaling |
-| Chapter 5 | Mod. 6 | Coroutines, `async`/`await`, cooperative scheduling with `asyncio.gather` |
-| Chapter 6 | Supplement | Deadlock prevention (lock ordering), `Semaphore`, MapReduce pattern |
+| Chapter | Core Topics |
+|---|---|
+| Chapter 1 | Amdahl's Law &amp; workload types |
+| Chapter 2 | Threads, mutexes, thread-safe queues |
+| Chapter 3 | Futures, timeouts, concurrent I/O |
+| Chapter 4 | Processes, parallel map, IPC |
+| Chapter 5 | Cooperative event-loop concurrency |
+| Chapter 6 | Deadlock prevention, MapReduce |
+| Chapter 7 | Divide-and-conquer &amp; pipelines |
 
 ## Running the Notebooks
 
@@ -91,4 +97,4 @@ jupyter lab
 
 ## Copyright Notice
 
-All scripts, explanations, and plots are newly authored original works. No copyrighted textbook PDFs or code excerpts are redistributed.
+All explanations, exercises, code cells, and plots are newly authored original works. No third-party textbook text, publisher figures, vendor lab manuals, or student records are redistributed.
