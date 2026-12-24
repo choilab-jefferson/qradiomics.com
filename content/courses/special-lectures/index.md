@@ -1,5 +1,5 @@
 ---
-title: "Special Seminars: AI & Quantum Computing in Radiation Oncology"
+title: "Special Lectures: AI & Quantum Computing in Radiation Oncology"
 date: "2026-12-24T15:40:00.000-05:00"
 lastmod: "2026-12-24T15:40:00.000-05:00"
 categories:
@@ -10,7 +10,9 @@ tags:
   - "Quantum Computing"
   - "Radiation Oncology"
   - "Medical Physics"
-description: "Public, sanitized educational summaries of introductory seminars on AI in radiation oncology and hybrid AI–quantum computing for precision radiotherapy."
+description: "Public, sanitized educational summaries of introductory special lectures on AI in radiation oncology and hybrid AI–quantum computing for precision radiotherapy."
+aliases:
+  - /courses/seminars/
 schema: "course"
 math: true
 ---
@@ -21,7 +23,7 @@ Concise, **public educational summaries** of introductory lectures on **artifici
 
 ---
 
-## Seminar 1: Artificial Intelligence in Radiation Oncology
+## Lecture 1: Artificial Intelligence in Radiation Oncology
 
 Modern clinical AI complements — rather than replaces — medical physicists and physicians by automating repetitive quantitative steps while keeping humans in the loop.
 
@@ -45,7 +47,7 @@ Every clinical or research pipeline therefore depends on:
 
 ---
 
-## Seminar 2: Bridging AI &amp; Quantum Computing for Precision Radiotherapy
+## Lecture 2: Bridging AI &amp; Quantum Computing for Precision Radiotherapy
 
 Precision radiotherapy balances two competing goals: maximizing tumor control probability (TCP) while minimizing normal-tissue complication probability (NTCP). Behind the scenes, treatment planning, dose calculation, and biological modeling pose massive combinatorial and simulation challenges.
 

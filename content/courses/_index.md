@@ -110,10 +110,10 @@ This portal collects **8 open, copyright-clean Computer Science courses (65 focu
 </div>
 
 <div class="mi-part">
-  <div class="mi-part-eyebrow">Special Seminars</div>
+  <div class="mi-part-eyebrow">Special Lectures</div>
   <div class="mi-chapter-grid">
-    <a class="mi-chapter" href="/courses/seminars/">
-      <span class="mi-chapter-num">SEMINARS</span>
+    <a class="mi-chapter" href="/courses/special-lectures/">
+      <span class="mi-chapter-num">SPECIAL LECTURES</span>
       <span class="mi-chapter-title">AI &amp; Quantum Computing in Radiation Oncology</span>
       <span class="mi-chapter-hook">Public, sanitized summaries of introductory medical physics lectures on AI safety and hybrid AI–quantum workflows</span>
       <span class="mi-chapter-cta">Read Summaries</span>
