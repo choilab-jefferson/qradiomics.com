@@ -1,148 +1,153 @@
 ---
 title: "Parallel & Distributed Programming"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T15:15:00.000-05:00"
+lastmod: "2026-12-24T15:30:00.000-05:00"
 categories:
   - "open-source"
 tags:
   - "Education"
   - "Python"
   - "Google Colab"
-description: "Amdahl's Law, threads, locks, ThreadPoolExecutor, multiprocessing, asyncio, MapReduce & pipelines."
+description: "Amdahl's Law, threads, locks, multiprocessing, asyncio, deadlocks, MapReduce, and pipelines."
 schema: "course"
 math: true
 ---
 
-**Parallel &amp; Distributed Programming** — Amdahl's Law, threads, locks, ThreadPoolExecutor, multiprocessing, asyncio, MapReduce & pipelines. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 471, Fall 2021)*.
+**Parallel &amp; Distributed Programming** — Amdahl's Law, threads, locks, multiprocessing, asyncio, deadlocks, MapReduce, and pipelines. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 471 (Fall 2021))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/parallel-programming](https://github.com/choilab-jefferson/parallel-programming)
 
 <div class="q-actions">
-  <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter01_Concurrency_Foundations.ipynb" target="_blank" rel="noopener">Open Chapter 1 in Colab</a>
+  <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter01_Concurrency_Foundations.ipynb" target="_blank" rel="noopener">Start First Lab in Colab</a>
+  <a class="q-btn" href="#lecture-notes">Read Lecture Notes</a>
   <a class="q-btn" href="https://github.com/choilab-jefferson/parallel-programming" target="_blank" rel="noopener">GitHub Repo</a>
 </div>
 
-## Modules &amp; Colab Notebooks
+## Modules &amp; Colab Labs
 
 <div class="mi-part">
-  <div class="mi-part-eyebrow">Chapters 1–7</div>
-  <h3 class="mi-part-title">Parallel &amp; Distributed Programming</h3>
+  <div class="mi-part-eyebrow">Module 1</div>
+  <h3 class="mi-part-title">Concurrency &amp; Threads</h3>
   <div class="mi-chapter-grid">
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter01_Concurrency_Foundations.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">CH. 01</span>
+      <span class="mi-chapter-num">Module 1 · 1</span>
       <span class="mi-chapter-title">Concurrency Foundations</span>
       <span class="mi-chapter-hook">Concurrency vs parallelism, GIL, Amdahl's Law</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter02_Threading_and_Synchronization.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">CH. 02</span>
+      <span class="mi-chapter-num">Module 1 · 2</span>
       <span class="mi-chapter-title">Threading &amp; Locks</span>
-      <span class="mi-chapter-hook">SafeCounter with Lock, producer–consumer Queue</span>
+      <span class="mi-chapter-hook">`SafeCounter`, `Lock`, thread-safe `Queue`</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter03_Concurrent_IO_and_Futures.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">CH. 03</span>
+      <span class="mi-chapter-num">Module 1 · 3</span>
       <span class="mi-chapter-title">Concurrent I/O &amp; Futures</span>
-      <span class="mi-chapter-hook">ThreadPoolExecutor simulated I/O speedup</span>
+      <span class="mi-chapter-hook">`ThreadPoolExecutor` speedup &amp; timeouts</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter06_Deadlocks_and_Semaphores.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">Module 1 · 4</span>
+      <span class="mi-chapter-title">Deadlocks &amp; Semaphores</span>
+      <span class="mi-chapter-hook">Consistent lock ordering &amp; bounded throttling</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
+  </div>
+</div>
+<div class="mi-part">
+  <div class="mi-part-eyebrow">Module 2</div>
+  <h3 class="mi-part-title">Processes &amp; Pipelines</h3>
+  <div class="mi-chapter-grid">
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter04_Multiprocessing_and_IPC.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">CH. 04</span>
+      <span class="mi-chapter-num">Module 2 · 1</span>
       <span class="mi-chapter-title">Multiprocessing &amp; IPC</span>
-      <span class="mi-chapter-hook">CPU-bound multiprocessing.Pool bypassing GIL</span>
+      <span class="mi-chapter-hook">CPU-bound `multiprocessing.Pool` bypassing GIL</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
-    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter05_Async_Programming.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">CH. 05</span>
-      <span class="mi-chapter-title">Async Programming</span>
-      <span class="mi-chapter-hook">Coroutines, async/await, asyncio.gather</span>
-      <span class="mi-chapter-cta">Open in Colab</span>
-    </a>
-    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter06_Distributed_Patterns_and_Deadlocks.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">CH. 06</span>
-      <span class="mi-chapter-title">Deadlocks &amp; MapReduce</span>
-      <span class="mi-chapter-hook">Lock ordering, Semaphore throttling, word count</span>
-      <span class="mi-chapter-cta">Open in Colab</span>
-    </a>
-    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter07_Parallel_Merge_Sort_and_Pipeline.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">CH. 07</span>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter08_Parallel_Merge_Sort_and_Pipeline.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">Module 2 · 2</span>
       <span class="mi-chapter-title">Parallel Sort &amp; Pipelines</span>
-      <span class="mi-chapter-hook">Parallel merge sort &amp; bounded 2-stage queue</span>
+      <span class="mi-chapter-hook">Chunked merge sort &amp; bounded 2-stage queue</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
+  </div>
+</div>
+<div class="mi-part">
+  <div class="mi-part-eyebrow">Module 3</div>
+  <h3 class="mi-part-title">Async &amp; Distributed Patterns</h3>
+  <div class="mi-chapter-grid">
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter05_Async_Programming.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">Module 3 · 1</span>
+      <span class="mi-chapter-title">Async Programming (`asyncio`)</span>
+      <span class="mi-chapter-hook">Coroutines, `async`/`await`, `asyncio.gather`</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter07_MapReduce_Pattern.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">Module 3 · 2</span>
+      <span class="mi-chapter-title">MapReduce Pattern</span>
+      <span class="mi-chapter-hook">Map → shuffle → reduce word count</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
 </div>
 
-## Syllabus Topic Map
-
-| Chapter | Core Topics |
-|---|---|
-| Chapter 1 | Amdahl's Law &amp; workload types |
-| Chapter 2 | Threads, mutexes, thread-safe queues |
-| Chapter 3 | Futures, timeouts, concurrent I/O |
-| Chapter 4 | Processes, parallel map, IPC |
-| Chapter 5 | Cooperative event-loop concurrency |
-| Chapter 6 | Deadlock prevention, MapReduce |
-| Chapter 7 | Divide-and-conquer &amp; pipelines |
-
-
 ## Lecture Notes
 
-Read the concise study notes for each chapter below, then open the matching **Colab notebook** to run and modify the code interactively.
+### Module 1: Concurrency &amp; Threads
 
-### Chapter 1: Concurrency vs. Parallelism Foundations
+#### Concurrency Foundations
 
-- **Key distinction:** *Concurrency* is structuring a program to manage multiple overlapping tasks (e.g., I/O waiting); *parallelism* is physically executing multiple computations at the same instant across CPU cores.
-- **Amdahl's Law:** $S(N) = \frac{1}{(1-p) + p/N}$. Even with infinite cores, the serial fraction $1 - p$ strictly caps speedup (e.g., $p = 0.90$ caps speedup at $10\times$).
-- **Python GIL:** CPython's Global Interpreter Lock allows only one thread to run Python bytecode at a time — use **threads/asyncio for I/O-bound** work and **multiprocessing for CPU-bound** work.
+Amdahl's Law states $S(N) = \frac{1}{(1-p) + p/N}$, so the serial fraction $1-p$ caps maximum speedup. Use threads/asyncio for I/O and processes for CPU.
 
-[Open Chapter 1 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter01_Concurrency_Foundations.ipynb)
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter01_Concurrency_Foundations.ipynb)
 
-### Chapter 2: Threading, Race Conditions & Synchronization
+#### Threading &amp; Locks
 
-- **Race condition:** Non-atomic read–modify–write operations (`counter += 1`) interleave across threads and silently lose updates.
-- **Mutex (`threading.Lock`):** Wrapping critical sections in `with self._lock:` guarantees mutual exclusion so only one thread modifies shared state at a time.
-- **Producer–consumer queues:** `queue.Queue` is internally thread-safe and coordinates producers and consumers cleanly without busy-waiting.
+Wrap shared read-modify-write state in `with lock:` to stop race conditions. Use `queue.Queue` to coordinate producers and consumers safely.
 
-[Open Chapter 2 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter02_Threading_and_Synchronization.ipynb)
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter02_Threading_and_Synchronization.ipynb)
 
-### Chapter 3: Concurrent I/O with ThreadPoolExecutor
+#### Concurrent I/O &amp; Futures
 
-- **Why threads win for I/O:** Python releases the GIL during blocking I/O (network, disk, `sleep`), so 4 worker threads overlap wait times and approach $4\times$ throughput.
-- **Structured futures:** `ThreadPoolExecutor` handles thread lifecycle, bounded worker counts, timeouts (`f.result(timeout=...)`), and exception propagation automatically.
+Blocking I/O releases CPython's GIL, letting worker threads overlap waits and scale near linearly with pool size.
 
-[Open Chapter 3 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter03_Concurrent_IO_and_Futures.ipynb)
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter03_Concurrent_IO_and_Futures.ipynb)
 
-### Chapter 4: Multiprocessing & IPC
+#### Deadlocks &amp; Semaphores
 
-- **True CPU parallelism:** Each process has its own Python interpreter and memory space, completely bypassing the GIL.
-- **Process overhead:** Spawning processes and pickling arguments cost time — multiprocessing pays off only when each task is substantial (CPU-heavy).
-- **Portability note:** On Linux/Colab the default start method is `fork`; on macOS/Windows it is `spawn`, so worker functions should live in an importable module (or top level under `if __name__ == "__main__":`).
+Acquiring locks in a global order (`min(id) → max(id)`) eliminates circular-wait deadlocks. `Semaphore(k)` caps concurrent resource access.
 
-[Open Chapter 4 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter04_Multiprocessing_and_IPC.ipynb)
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter06_Deadlocks_and_Semaphores.ipynb)
 
-### Chapter 5: Asynchronous Programming with asyncio
+### Module 2: Processes &amp; Pipelines
 
-- **Cooperative multitasking:** `async def` coroutines run on a **single-threaded event loop** and voluntarily yield control at every `await`.
-- **When to choose `asyncio`:** Ideal for thousands of lightweight concurrent network connections with minimal memory overhead and no shared-memory thread races.
-- **Common pitfall:** Calling blocking code (`time.sleep`, heavy CPU loops) inside a coroutine freezes the entire event loop.
+#### Multiprocessing &amp; IPC
 
-[Open Chapter 5 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter05_Async_Programming.ipynb)
+Separate processes run Python bytecode truly in parallel across CPU cores. Keep workers in importable modules for macOS/Windows `spawn` safety.
 
-### Chapter 6: Deadlock Prevention, Semaphore & MapReduce
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter04_Multiprocessing_and_IPC.ipynb)
 
-- **Deadlock prevention:** If Thread A locks `X` then `Y` while Thread B locks `Y` then `X`, both hang forever. Acquiring locks in a **global consistent order** (`min(id) → max(id)`) eliminates circular wait.
-- **Bounded concurrency (`Semaphore`):** Caps simultaneous access to a scarce resource (e.g., database connections or API rate limits).
-- **MapReduce:** Decomposes batch analytics into parallel **map** (emit `(key, val)`), **shuffle** (group by key), and **reduce** (aggregate per key) stages.
+#### Parallel Sort &amp; Pipelines
 
-[Open Chapter 6 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter06_Distributed_Patterns_and_Deadlocks.ipynb)
+Chunk sorting amortizes thread overhead; bounded queues (`maxsize`) apply backpressure so fast producers cannot exhaust memory.
 
-### Chapter 7: Parallel Divide-and-Conquer & Pipelines
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter08_Parallel_Merge_Sort_and_Pipeline.ipynb)
 
-- **Chunking tradeoff:** Splitting arrays into $k$ chunks matching core count amortizes scheduling overhead before merging sorted subarrays hierarchically.
-- **Bounded pipelines:** Connecting stages with `queue.Queue(maxsize=N)` enforces **backpressure** so fast producers never exhaust memory when downstream workers are slower.
+### Module 3: Async &amp; Distributed Patterns
 
-[Open Chapter 7 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter07_Parallel_Merge_Sort_and_Pipeline.ipynb)
+#### Async Programming (`asyncio`)
+
+Single-threaded cooperative multitasking handles thousands of lightweight network waits. Avoid blocking calls inside coroutines.
+
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter05_Async_Programming.ipynb)
+
+#### MapReduce Pattern
+
+Separating stateless `map` from grouped `reduce` makes batch analytics easy to distribute across threads, processes, or cluster nodes.
+
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter07_MapReduce_Pattern.ipynb)
+
 
 ## Running the Notebooks
 
