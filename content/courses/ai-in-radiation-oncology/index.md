@@ -69,6 +69,24 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI
 | **Motion Modeling &amp; Online ART** | Respiratory motion tracking and rapid daily adaptive planning |
 | **Radiopharmaceutical Dosimetry** | Emerging AI applications for patient-specific absorbed-dose estimation |
 | **Digital Twins &amp; In-Silico Trials** | Virtual cohorts and uncertainty-aware treatment personalization |
+| **TG-263 Nomenclature Standardization** | Harmonizing inconsistent clinical structure names across centers |
+| **LLM Clinical EHR Extraction** | Automated, open-source extraction of structured clinical events (e.g., TRACER) |
+| **Privacy-Preserving &amp; Federated AI** | Training models without moving raw patient data |
+| **Multimodal Fusion &amp; XAI** | Combining imaging, dose, and clinical text with explainable reasoning |
+
+## Standards, Regulation &amp; Risk Management
+
+Safe clinical AI requires clear technical standards, governance, and continuous risk control.
+
+| Pillar | Key Examples &amp; Practices |
+|---|---|
+| **Technical Standards** | **AAPM TG-263** (structure naming), **IBSI-1 / IBSI-SUV** (feature &amp; PET standardization), **TG-53 / MPPG.5a** (dosimetric QA), **DICOM** de-identification |
+| **Regulation &amp; Governance** | Intended-use definition, external multi-site validation, version control, audit trails, privacy-preserving / federated data access |
+| **Risk Management** | Calibration and uncertainty checks, silent failure detection, data-leakage prevention, drift monitoring, human-in-the-loop review |
+
+- **Standards prevent silent errors:** Unstandardized names or preprocessing break models across institutions.
+- **Governance enables trust:** Reproducible pipelines and audit logs support clinical review and regulatory readiness.
+- **Risk management is ongoing:** Post-deployment monitoring catches scanner shifts, population drift, and overconfident outliers.
 
 ## The Core Safety Problem
 
