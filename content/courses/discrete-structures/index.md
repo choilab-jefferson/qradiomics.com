@@ -10,6 +10,7 @@ tags:
   - "Google Colab"
 description: "Python basics, logic, proofs, sets, number theory, induction, regex, relations, FSMs & combinatorics."
 schema: "course"
+math: true
 ---
 
 **Discrete Structures** — Python basics, logic, proofs, sets, number theory, induction, regex, relations, FSMs & combinatorics. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 281, Spring 2020 &amp; Spring 2021)*.
@@ -99,9 +100,7 @@ Read the concise study notes for each chapter below, then open the matching **Co
 
 ### Chapter 2: Propositional Logic, Proofs & Predicate Calculus
 
-- **Implication truth value:** $p \to q$ is equivalent to $\neg p \lor q$. It is `False` **only** when $p$ is `True` and $q$ is `False`. Its **contrapositive** ($
-eg q 	o 
-eg p$) is logically identical, whereas its converse ($q 	o p$) is *not*.
+- **Implication truth value:** $p \to q$ is equivalent to $\neg p \lor q$. It is `False` **only** when $p$ is `True` and $q$ is `False`. Its **contrapositive** ($\neg q \to \neg p$) is logically identical, whereas its converse ($q \to p$) is *not*.
 - **De Morgan's Laws:** $\neg(p \land q) \equiv \neg p \lor \neg q$ and $\neg(p \lor q) \equiv \neg p \land \neg q$.
 - **Rules of inference:** Modus Ponens ($(p \to q) \land p \vdash q$), Modus Tollens ($(p \to q) \land \neg q \vdash \neg p$), and Hypothetical Syllogism chain statements validly.
 - **Quantifiers:** Universal ($\forall x, P(x)$) corresponds to `all(...)` (one counterexample disproves it); existential ($\exists x, P(x)$) corresponds to `any(...)` (one witness proves it).

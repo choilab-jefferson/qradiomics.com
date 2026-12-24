@@ -10,6 +10,7 @@ tags:
   - "Google Colab"
 description: "Layered architecture, IPv4 CIDR subnetting, TCP/UDP, sockets, Bellman–Ford routing, HTTP/DNS & AIMD."
 schema: "course"
+math: true
 ---
 
 **Computer Networks** — Layered architecture, IPv4 CIDR subnetting, TCP/UDP, sockets, Bellman–Ford routing, HTTP/DNS & AIMD. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 445 / 545, Fall 2020)*.

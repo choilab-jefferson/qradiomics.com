@@ -10,6 +10,7 @@ tags:
   - "Google Colab"
 description: "Amdahl's Law, threads, locks, ThreadPoolExecutor, multiprocessing, asyncio, MapReduce & pipelines."
 schema: "course"
+math: true
 ---
 
 **Parallel &amp; Distributed Programming** — Amdahl's Law, threads, locks, ThreadPoolExecutor, multiprocessing, asyncio, MapReduce & pipelines. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 471, Fall 2021)*.

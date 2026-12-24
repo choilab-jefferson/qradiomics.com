@@ -10,6 +10,7 @@ tags:
   - "Google Colab"
 description: "Variables, conditionals, loops, functions, collections, file I/O, OOP & plotting with Python."
 schema: "course"
+math: true
 ---
 
 **Introduction to Programming** — Variables, conditionals, loops, functions, collections, file I/O, OOP & plotting with Python. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 150, Fall 2020)*.

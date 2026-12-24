@@ -10,6 +10,7 @@ tags:
   - "Google Colab"
 description: "Generics, recursion, Big-O, linear structures, sorting, hashing, BSTs, heaps, graphs, greedy & P vs NP."
 schema: "course"
+math: true
 ---
 
 **Algorithms &amp; Advanced Data Structures** — Generics, recursion, Big-O, linear structures, sorting, hashing, BSTs, heaps, graphs, greedy & P vs NP. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 392 / 592, Fall 2019, Spring 2020 &amp; Spring 2021)*.

@@ -10,6 +10,7 @@ tags:
   - "Google Colab"
 description: "NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning & regularization."
 schema: "course"
+math: true
 ---
 
 **Introduction to Deep Learning** — NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning & regularization. Authored by **Wookjin Choi, Ph.D.** as a 100% original, copyright-clean open course *(historical curriculum reference: VSU CSCI 640, Fall 2021)*.
