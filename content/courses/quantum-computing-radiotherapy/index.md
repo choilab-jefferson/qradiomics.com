@@ -1,5 +1,5 @@
 ---
-title: "Quantum Computing in Radiation Oncology"
+title: "Bridging AI and Quantum Computing for Precision Radiotherapy"
 date: "2026-12-24T15:40:00.000-05:00"
 lastmod: "2026-12-24T15:50:00.000-05:00"
 categories:
