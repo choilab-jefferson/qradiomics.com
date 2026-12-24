@@ -1,7 +1,7 @@
 ---
 title: "Why We Open-Sourced Our CS and Medical AI Courseware for the AI Era"
 date: "2026-12-24T15:30:00.000-05:00"
-lastmod: "2026-12-24T16:10:00.000-05:00"
+lastmod: "2026-12-24T16:15:00.000-05:00"
 categories:
   - "news"
   - "open-source"
@@ -62,6 +62,19 @@ Each topic pairs two connected layers so learners grasp the structure first and 
 | [Parallel &amp; Distributed Programming](/courses/parallel-programming/) | 3 modules / 8 labs | VSU CSCI 471 (Fall 2021) |
 | [Introduction to Machine Learning](/courses/machine-learning/) | 3 modules / 8 labs | VSU CSCI 643 (Spring 2021) |
 | [Introduction to Deep Learning](/courses/deep-learning/) | 3 modules / 8 labs (incl. Transformers, GPT &amp; LLMs) | VSU CSCI 640 (Fall 2021) |
+
+## Beyond These 8 Courses: Other Essential CS Foundations
+
+This portal covers the courses I taught directly. Several other core CS subjects are just as important for medical AI research and working effectively with AI:
+
+| Core CS Subject | Why It Matters for Medical AI &amp; Working with AI |
+|---|---|
+| **Computer Architecture** | GPU/CPU memory hierarchy, caches, and VRAM bandwidth explain why deep learning models train fast or hit memory bottlenecks. |
+| **Operating Systems** | Processes, virtual memory, file I/O, and containers underpin HPC clusters and large-scale medical imaging pipelines. |
+| **Database Systems** | Schemas, indexing, and SQL queries are essential for managing clinical cohorts, EHR tables, and DICOM/PACS metadata. |
+| **Programming Languages &amp; Compilers** | Less about memorizing syntax today, and more about type systems, memory semantics, formal schemas, and AI compilers (MLIR, Triton, `torch.compile`) that verify and accelerate AI-generated code. |
+| **Software Engineering &amp; Testing** | Version control, automated testing, and modular design keep research code reproducible and ready for clinical translation. |
+| **Security &amp; Privacy** | Encryption, access control, and de-identification protect sensitive clinical data in every AI workflow. |
 
 ## Connected to the Qualia Ecosystem
 
