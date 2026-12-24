@@ -32,12 +32,12 @@ This portal collects **8 open, copyright-clean Computer Science courses (65 focu
     <a class="mi-chapter" href="/courses/ai-in-radiation-oncology/">
       <span class="mi-chapter-num">SPECIAL LECTURE</span>
       <span class="mi-chapter-title">AI in Radiation Oncology</span>
-      <span class="mi-chapter-hook">Annual lecture on AI paradigms, clinical safety, calibration, and a Colab lab</span>
+      <span class="mi-chapter-hook">Multi-year series (2019 to 2026) on AI paradigms, clinical safety, calibration, and a Colab lab</span>
       <span class="mi-chapter-cta">View Lecture</span>
     </a>
     <a class="mi-chapter" href="/courses/quantum-computing-radiotherapy/">
       <span class="mi-chapter-num">SPECIAL LECTURE</span>
-      <span class="mi-chapter-title">Quantum Computing in Radiation Oncology</span>
+      <span class="mi-chapter-title">Bridging AI &amp; Quantum Computing for Precision Radiotherapy</span>
       <span class="mi-chapter-hook">Qubits, interference, hybrid AI-quantum workflows, and a pure-NumPy QUBO Colab lab</span>
       <span class="mi-chapter-cta">View Lecture</span>
     </a>

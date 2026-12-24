@@ -18,7 +18,7 @@ schema: "course"
 math: true
 ---
 
-*Offered annually and refreshed each year as methods and clinical guidelines evolve.*
+*Ongoing lecture series with multiple editions updated from 2019 through 2026 (from classical radiomics and deep learning to foundation models and workflow choreography).*
 
 Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI lectures.
 
@@ -81,4 +81,4 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI
 
 - **[`qradiomics`](/qradiomics/):** Standardized IBSI-1 extraction and honest cross-validation.
 - **[`medimage`](/medimage/):** Teaches failure modes alongside every technique (data leaks, registration errors, preprocessing drift).
-- **Related lecture:** [Quantum Computing in Radiation Oncology](/courses/quantum-computing-radiotherapy/).
+- **Related lecture:** [Bridging AI and Quantum Computing for Precision Radiotherapy](/courses/quantum-computing-radiotherapy/).
