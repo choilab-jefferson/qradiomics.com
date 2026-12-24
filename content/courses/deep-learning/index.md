@@ -8,12 +8,12 @@ tags:
   - "Education"
   - "Python"
   - "Google Colab"
-description: "NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, and regularization."
+description: "NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, regularization, and Transformers, GPT & LLMs."
 schema: "course"
 math: true
 ---
 
-**Introduction to Deep Learning**. NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, and regularization. Organized into **3 modules (7 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 640 (Fall 2021))*.
+**Introduction to Deep Learning**. NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, regularization, and Transformers, GPT &amp; LLMs. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 640 (Fall 2021))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/intro-deep-learning](https://github.com/choilab-jefferson/intro-deep-learning)
 
@@ -83,6 +83,12 @@ math: true
       <span class="mi-chapter-hook">BatchNorm, Dropout, weight decay, `state_dict`</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter08_Transformers_GPT_and_LLMs.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">Module 3 · 3</span>
+      <span class="mi-chapter-title">Transformers, GPT &amp; LLMs</span>
+      <span class="mi-chapter-hook">Tokens, self-attention, causal masking, next-token prediction</span>
+      <span class="mi-chapter-cta">Open in Colab</span>
+    </a>
   </div>
 </div>
 
@@ -144,6 +150,17 @@ Freeze pretrained backbone weights (`requires_grad=False`) when data is small an
 Switch `model.eval()` before validation so BatchNorm uses running stats and Dropout disables. Reload safely with `weights_only=True`.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter07_Regularization_and_Checkpointing.ipynb)
+
+#### Transformers, GPT &amp; LLMs
+
+![Decoder-only Transformer (GPT) pipeline](images/transformer-gpt.svg)
+
+- **Tokens &amp; Embeddings:** NLP splits text into tokens, maps them to IDs, and adds positional information.
+- **Scaled Dot-Product Self-Attention:** $\text{softmax}(QK^T / \sqrt{d_k})V$ lets each token weigh relevant context across the sequence.
+- **Causal Masking (GPT):** Masking future tokens ensures each position predicts only the next token.
+- **From GPT to LLMs:** Pretraining learns broad patterns, instruction tuning aligns responses, and verification catches hallucinations.
+
+[Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter08_Transformers_GPT_and_LLMs.ipynb)
 
 
 ## Running the Notebooks

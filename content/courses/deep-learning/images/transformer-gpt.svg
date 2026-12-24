@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 130" role="img" aria-label="Decoder-only Transformer (GPT) pipeline">
+  <style>
+    .b { fill: #f9fafb; stroke: #82817d; stroke-width: 1.5; rx: 6; }
+    .bo { fill: #fff6e6; stroke: #f39800; stroke-width: 2; rx: 6; }
+    .t { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1e1e1e; text-anchor: middle; }
+    .s { font: 400 10.5px ui-monospace, Menlo, monospace; fill: #555; text-anchor: middle; }
+    .arr { stroke: #f39800; stroke-width: 2; fill: none; marker-end: url(#t); }
+  </style>
+  <defs><marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f39800"/></marker></defs>
+  <rect class="b" x="10" y="26" width="122" height="74"/><text class="t" x="71" y="58">Input Text</text><text class="s" x="71" y="78">sequence</text>
+  <line class="arr" x1="134" y1="63" x2="154" y2="63"/>
+  <rect class="b" x="156" y="26" width="132" height="74"/><text class="t" x="222" y="58">Tokens &amp; Emb</text><text class="s" x="222" y="78">IDs + pos. vec</text>
+  <line class="arr" x1="290" y1="63" x2="310" y2="63"/>
+  <rect class="bo" x="312" y="26" width="142" height="74"/><text class="t" x="383" y="58">Causal Self-Attn</text><text class="s" x="383" y="78">mask future</text>
+  <line class="arr" x1="456" y1="63" x2="476" y2="63"/>
+  <rect class="b" x="478" y="26" width="124" height="74"/><text class="t" x="540" y="58">Feed-Forward</text><text class="s" x="540" y="78">MLP + Norm</text>
+  <line class="arr" x1="604" y1="63" x2="624" y2="63"/>
+  <rect class="bo" x="626" y="26" width="124" height="74"/><text class="t" x="688" y="58">Next-Token</text><text class="s" x="688" y="78">Softmax</text>
+</svg>
