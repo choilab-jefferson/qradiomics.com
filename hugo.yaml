@@ -143,38 +143,26 @@ menu:
       name: QRadiomics
       url: /qradiomics/
       weight: 10
-    - identifier: course
-      name: medimage
-      url: /medimage/
-      weight: 15
     - identifier: courses
-      name: CS Courses
+      name: Courses
       url: /courses/
-      weight: 16
+      weight: 20
     - identifier: projects
       name: Projects
       url: /projects/
-      weight: 20
+      weight: 30
     - identifier: posts
-      name: Blog & News
+      name: News
       url: /posts/
-      weight: 25
+      weight: 40
     - identifier: about
       name: About
       url: /about/
-      weight: 30
-    - identifier: people
-      name: People
-      url: /people/
-      weight: 35
-    - identifier: profile
-      name: Director
-      url: /profile/
-      weight: 40
+      weight: 50
     - identifier: search
       name: Search
       url: /search/
-      weight: 50
+      weight: 60
 
 outputFormats:
   LLMS:

@@ -104,6 +104,17 @@ math: true
   </div>
 </div>
 
+## Quick Reference: FSM State Diagram &amp; Logic Laws
+
+![4-state parity DFA](images/fsm-parity.svg)
+
+| Law | Equivalence |
+|---|---|
+| Contrapositive | $p \to q \equiv \neg q \to \neg p$ |
+| De Morgan (AND) | $\neg(p \land q) \equiv \neg p \lor \neg q$ |
+| De Morgan (OR) | $\neg(p \lor q) \equiv \neg p \land \neg q$ |
+| Distributive | $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ |
+
 ## Lecture Notes
 
 ### Module 1: Foundations

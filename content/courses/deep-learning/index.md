@@ -86,6 +86,15 @@ math: true
   </div>
 </div>
 
+## Quick Reference: CNN Architecture &amp; Training Modes
+
+![CNN classification pipeline](images/cnn-pipeline.svg)
+
+| Mode | `BatchNorm` Behavior | `Dropout` Behavior | When to Use |
+|---|---|---|---|
+| `model.train()` | Uses batch stats &amp; updates running stats | Randomly drops units | Training loop only |
+| `model.eval()` | Uses saved running stats | Disabled (identity) | Validation &amp; inference |
+
 ## Lecture Notes
 
 ### Module 1: Tensors &amp; Optimization

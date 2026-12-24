@@ -104,6 +104,17 @@ math: true
   </div>
 </div>
 
+## Quick Reference: Sorting &amp; Graph Algorithms
+
+| Algorithm | Time (Avg) | Time (Worst) | Space | Key Requirement / Note |
+|---|---|---|---|---|
+| Binary Search | $O(\log n)$ | $O(\log n)$ | $O(1)$ | Sorted input required |
+| Merge Sort | $O(n \log n)$ | $O(n \log n)$ | $O(n)$ | Stable divide-and-conquer |
+| Quick Sort | $O(n \log n)$ | $O(n^2)$ | $O(\log n)$ | Fast in practice; pivot sensitive |
+| BFS | $O(V + E)$ | $O(V + E)$ | $O(V)$ | Unweighted shortest path |
+| Dijkstra (min-heap) | $O((V+E)\log V)$ | $O((V+E)\log V)$ | $O(V)$ | Non-negative edge weights only |
+| Kruskal MST | $O(E \log E)$ | $O(E \log E)$ | $O(V)$ | Uses Union-Find |
+
 ## Lecture Notes
 
 ### Module 1: Analysis &amp; Recursion
