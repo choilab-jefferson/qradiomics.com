@@ -1,7 +1,7 @@
 ---
 title: "Bridging AI and Quantum Computing for Precision Radiotherapy"
 date: "2026-12-24T15:40:00.000-05:00"
-lastmod: "2026-12-24T15:50:00.000-05:00"
+lastmod: "2026-12-24T17:30:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -10,7 +10,7 @@ tags:
   - "Radiation Oncology"
   - "Medical Physics"
   - "Google Colab"
-description: "Special lecture on bridging AI and quantum computing for precision radiotherapy: four target areas, hybrid AI-QC workflows, Quantum Heart, NISQ realities, and a pure-NumPy QUBO lab."
+description: "Special lecture on bridging AI and quantum computing for precision radiotherapy: four target areas, hybrid AI-QC workflows, Quantum Heart, NISQ realities, and an interactive pure-NumPy QUBO lab."
 schema: "course"
 math: true
 ---
@@ -81,8 +81,8 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s lecture *Bridging AI 
   <div class="mi-chapter-grid">
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Quantum_Superposition_and_QUBO.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">COLAB LAB</span>
-      <span class="mi-chapter-title">Qubits, Interference &amp; Toy QUBO</span>
-      <span class="mi-chapter-hook">Simulate Hadamard superposition ($H^2 = I$) and a 4-beam radiotherapy QUBO toy problem</span>
+      <span class="mi-chapter-title">Phase Interference, NISQ Noise &amp; 8-Beam QUBO</span>
+      <span class="mi-chapter-hook">Interactive sliders for $H R_z(\phi) H$ depolarizing noise and an 8-beam radiotherapy QUBO comparing Exact, Simulated Annealing, and Greedy solvers</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
