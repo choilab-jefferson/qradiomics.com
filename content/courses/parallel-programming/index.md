@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Parallel &amp; Distributed Programming** — Amdahl's Law, threads, locks, multiprocessing, asyncio, deadlocks, MapReduce, and pipelines. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 471 (Fall 2021))*.
+**Parallel &amp; Distributed Programming**. Amdahl's Law, threads, locks, multiprocessing, asyncio, deadlocks, MapReduce, and pipelines. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 471 (Fall 2021))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/parallel-programming](https://github.com/choilab-jefferson/parallel-programming)
 

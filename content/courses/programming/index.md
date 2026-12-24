@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Introduction to Programming** — Variables, conditionals, loops, functions, collections, file I/O, OOP, and plotting with Python. Organized into **4 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 150 (Fall 2020))*.
+**Introduction to Programming**. Variables, conditionals, loops, functions, collections, file I/O, OOP, and plotting with Python. Organized into **4 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 150 (Fall 2020))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/intro-programming](https://github.com/choilab-jefferson/intro-programming)
 

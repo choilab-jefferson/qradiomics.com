@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Discrete Structures** — Logic, proofs, sets, number theory, induction, recursion, regex, relations, FSMs, and combinatorics. Organized into **4 modules (9 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 281 (Spring 2020, Spring 2021))*.
+**Discrete Structures**. Logic, proofs, sets, number theory, induction, recursion, regex, relations, FSMs, and combinatorics. Organized into **4 modules (9 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 281 (Spring 2020, Spring 2021))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/discrete-structures](https://github.com/choilab-jefferson/discrete-structures)
 

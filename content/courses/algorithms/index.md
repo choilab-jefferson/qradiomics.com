@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Algorithms &amp; Advanced Data Structures** — Generics, recursion, Big-O, sorting, hashing, BSTs, heaps, graphs, MST, greedy, D&C, and P vs NP. Organized into **4 modules (9 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 392 / 592 (Fall 2019, Spring 2020, Spring 2021))*.
+**Algorithms &amp; Advanced Data Structures**. Generics, recursion, Big-O, sorting, hashing, BSTs, heaps, graphs, MST, greedy, D&C, and P vs NP. Organized into **4 modules (9 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 392 / 592 (Fall 2019, Spring 2020, Spring 2021))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/algorithms](https://github.com/choilab-jefferson/algorithms)
 

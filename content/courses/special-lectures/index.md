@@ -27,13 +27,13 @@ Concise, **public educational summaries** of introductory lectures on **artifici
 
 *Offered annually and refreshed each year as methods and clinical guidelines evolve.*
 
-Modern clinical AI complements — rather than replaces — medical physicists and physicians by automating repetitive quantitative steps while keeping humans in the loop.
+Modern clinical AI complements. rather than replaces. medical physicists and physicians by automating repetitive quantitative steps while keeping humans in the loop.
 
 ### Core Paradigms
 
 | Stage | Primary Method | Typical Clinical / Research Role |
 |---|---|---|
-| **1. Radiomics** | Hand-crafted, standardized image features (e.g., IBSI-1) | Interpretable biomarkers for outcome &amp; toxicity modeling |
+| **1. Radiomics** | Hand-crafted, standardized image features (e.g. IBSI-1) | Interpretable biomarkers for outcome &amp; toxicity modeling |
 | **2. Deep Learning** | CNNs and U-Net encoder–decoder architectures | Rapid auto-segmentation of organs-at-risk (OARs) and targets |
 | **3. Automation &amp; QA** | Predictive modeling on treatment-plan parameters | Plan-check automation, dose prediction, gamma pass-rate estimation |
 | **4. Foundation &amp; Multimodal AI** | Self-supervised vision and language encoders | Cross-modality representation and structured knowledge synthesis |
@@ -60,8 +60,8 @@ Precision radiotherapy balances two competing goals: maximizing tumor control pr
 - **Qubit &amp; Superposition:** Unlike a classical bit ($0$ or $1$), a qubit exists in a coherent superposition $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ with $|\alpha|^2 + |\beta|^2 = 1$.
 - **Entanglement &amp; Interference:** Quantum algorithms amplify amplitudes of desirable solutions while canceling undesirable ones through constructive and destructive interference.
 - **Computing Models:**
-  - *Gate-based quantum computing* — universal circuits executing quantum gates.
-  - *Quantum annealing / optimization* — specialized hardware targeting QUBO (Quadratic Unconstrained Binary Optimization) problems.
+  - *Gate-based quantum computing*. universal circuits executing quantum gates.
+  - *Quantum annealing / optimization*. specialized hardware targeting QUBO (Quadratic Unconstrained Binary Optimization) problems.
 
 ### Realistic Expectations: Today vs. Long-Term
 
