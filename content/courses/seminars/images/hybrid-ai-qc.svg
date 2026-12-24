@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" role="img" aria-label="Hybrid Classical AI and Quantum Computing Workflow">
+  <style>
+    .b { fill: #f9fafb; stroke: #82817d; stroke-width: 1.5; rx: 8; }
+    .bo { fill: #fff6e6; stroke: #f39800; stroke-width: 2; rx: 8; }
+    .t { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1e1e1e; text-anchor: middle; }
+    .s { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #555; text-anchor: middle; }
+    .arr { stroke: #f39800; stroke-width: 2.2; fill: none; marker-end: url(#q); }
+  </style>
+  <defs><marker id="q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f39800"/></marker></defs>
+  <rect class="b" x="16" y="30" width="150" height="90"/>
+  <text class="t" x="91" y="64">Imaging &amp; Clinical</text>
+  <text class="s" x="91" y="84">Standardized inputs</text>
+  <text class="s" x="91" y="102">(de-identified)</text>
+  <line class="arr" x1="168" y1="75" x2="196" y2="75"/>
+  <rect class="b" x="198" y="30" width="150" height="90"/>
+  <text class="t" x="273" y="64">Classical AI</text>
+  <text class="s" x="273" y="84">Segmentation, QA,</text>
+  <text class="s" x="273" y="102">feature extraction</text>
+  <line class="arr" x1="350" y1="75" x2="378" y2="75"/>
+  <rect class="bo" x="380" y="30" width="150" height="90"/>
+  <text class="t" x="455" y="64">Quantum / QUBO</text>
+  <text class="s" x="455" y="84">Combinatorial search</text>
+  <text class="s" x="455" y="102">&amp; simulation kernels</text>
+  <line class="arr" x1="532" y1="75" x2="560" y2="75"/>
+  <rect class="bo" x="562" y="30" width="142" height="90"/>
+  <text class="t" x="633" y="64">Human Review</text>
+  <text class="s" x="633" y="84">Validation, calibration,</text>
+  <text class="s" x="633" y="102">clinical oversight</text>
+</svg>
