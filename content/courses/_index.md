@@ -1,7 +1,7 @@
 ---
 title: "Open Computer Science Courses"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T16:20:00.000-05:00"
+lastmod: "2026-12-24T17:25:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -37,7 +37,7 @@ These courses provide a **conceptual map** rather than every low-level detail:
     <a class="mi-chapter" href="/courses/ai-in-radiation-oncology/">
       <span class="mi-chapter-num">SPECIAL LECTURE</span>
       <span class="mi-chapter-title">AI in Radiation Oncology</span>
-      <span class="mi-chapter-hook">Multi-year series (2019 to 2026) on AI paradigms, clinical safety, calibration, and a Colab lab</span>
+      <span class="mi-chapter-hook">Multi-year series (2019 to 2026) on AI paradigms, clinical safety, calibration, and 3 interactive Colab labs</span>
       <span class="mi-chapter-cta">View Lecture</span>
     </a>
     <a class="mi-chapter" href="/courses/quantum-computing-radiotherapy/">
