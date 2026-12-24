@@ -27,8 +27,14 @@ This portal collects **8 open, copyright-clean Computer Science courses (65 focu
 ![Open CS Curriculum Roadmap](images/courses-roadmap.svg)
 
 <div class="mi-part">
-  <div class="mi-part-eyebrow">Featured Applied Course</div>
+  <div class="mi-part-eyebrow">Featured Courses &amp; Lectures</div>
   <div class="mi-chapter-grid">
+    <a class="mi-chapter" href="/courses/special-lectures/">
+      <span class="mi-chapter-num">SPECIAL LECTURES</span>
+      <span class="mi-chapter-title">AI &amp; Quantum Computing in Radiation Oncology</span>
+      <span class="mi-chapter-hook">Annual AI lecture and introductory AI, quantum computing overview for precision radiotherapy</span>
+      <span class="mi-chapter-cta">Read Summaries</span>
+    </a>
     <a class="mi-chapter" href="/medimage/">
       <span class="mi-chapter-num">MEDICAL IMAGING</span>
       <span class="mi-chapter-title">medimage: Quantitative Medical Image Analysis</span>
@@ -105,18 +111,6 @@ This portal collects **8 open, copyright-clean Computer Science courses (65 focu
       <span class="mi-chapter-title">Introduction to Deep Learning</span>
       <span class="mi-chapter-hook">NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, and regularization. (3 modules · 7 labs)</span>
       <span class="mi-chapter-cta">View Course</span>
-    </a>
-  </div>
-</div>
-
-<div class="mi-part">
-  <div class="mi-part-eyebrow">Special Lectures</div>
-  <div class="mi-chapter-grid">
-    <a class="mi-chapter" href="/courses/special-lectures/">
-      <span class="mi-chapter-num">SPECIAL LECTURES</span>
-      <span class="mi-chapter-title">AI &amp; Quantum Computing in Radiation Oncology</span>
-      <span class="mi-chapter-hook">Public, sanitized summaries of introductory medical physics lectures on AI safety and hybrid AI–quantum workflows</span>
-      <span class="mi-chapter-cta">Read Summaries</span>
     </a>
   </div>
 </div>
