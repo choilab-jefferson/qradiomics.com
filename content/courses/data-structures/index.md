@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Data Structures** — Dynamic arrays, linked lists, stacks, circular queues, sets/maps, trees, heaps, tries, and graphs. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 287 (Fall 2019, Fall 2020))*.
+**Data Structures**. Dynamic arrays, linked lists, stacks, circular queues, sets/maps, trees, heaps, tries, and graphs. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 287 (Fall 2019, Fall 2020))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/data-structures](https://github.com/choilab-jefferson/data-structures)
 
@@ -98,9 +98,9 @@ math: true
 |---|---|---|---|---|
 | Dynamic Array | $O(1)$ | $O(n)$ | $O(n)$ / $O(1)$ amort. | $O(n)$ |
 | Doubly Linked List | $O(n)$ | $O(n)$ | $O(1)$ / $O(1)$ | $O(n)$ |
-| Hash Table (`dict`/`set`) | — | $O(1)$ avg | $O(1)$ avg | $O(n)$ |
+| Hash Table (`dict`/`set`) | - | $O(1)$ avg | $O(1)$ avg | $O(n)$ |
 | Binary Min-Heap | $O(1)$ min | $O(n)$ | $O(\log n)$ | $O(n)$ |
-| Trie (length $L$) | — | $O(L)$ | $O(L)$ | $O(\text{chars})$ |
+| Trie (length $L$) | - | $O(L)$ | $O(L)$ | $O(\text{chars})$ |
 
 ## Lecture Notes
 

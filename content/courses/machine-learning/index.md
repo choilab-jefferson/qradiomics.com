@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Introduction to Machine Learning** — scikit-learn, regression, CV, ROC-AUC, clustering, image features, regularization, and ensembles. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 643 (Spring 2021))*.
+**Introduction to Machine Learning**. scikit-learn, regression, CV, ROC-AUC, clustering, image features, regularization, and ensembles. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 643 (Spring 2021))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/intro-machine-learning](https://github.com/choilab-jefferson/intro-machine-learning)
 

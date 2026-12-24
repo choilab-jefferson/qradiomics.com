@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Introduction to Deep Learning** — NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, and regularization. Organized into **3 modules (7 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 640 (Fall 2021))*.
+**Introduction to Deep Learning**. NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, and regularization. Organized into **3 modules (7 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 640 (Fall 2021))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/intro-deep-learning](https://github.com/choilab-jefferson/intro-deep-learning)
 

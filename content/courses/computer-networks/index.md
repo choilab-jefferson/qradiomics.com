@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Computer Networks** — Layered architecture, IPv4 CIDR subnetting, TCP/UDP, sockets, routing, HTTP/DNS, AIMD, and HMAC. Organized into **4 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 445 / 545 (Fall 2020))*.
+**Computer Networks**. Layered architecture, IPv4 CIDR subnetting, TCP/UDP, sockets, routing, HTTP/DNS, AIMD, and HMAC. Organized into **4 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 445 / 545 (Fall 2020))*.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/computer-networks](https://github.com/choilab-jefferson/computer-networks)
 
