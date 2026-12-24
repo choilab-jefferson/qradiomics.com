@@ -92,6 +92,16 @@ math: true
   </div>
 </div>
 
+## Quick Reference: Regression, Classification &amp; Regularization
+
+| Task / Method | Key Metric / Behavior | Watch Out For |
+|---|---|---|
+| Linear Regression | RMSE, $R^2$ | Curvature &amp; outliers in residuals |
+| Imbalanced Classification | Precision, Recall, F1, ROC-AUC | Accuracy paradox |
+| Cross-Validation | Stratified $k$-fold + `Pipeline` | Fit scalers inside folds only |
+| Ridge (L2) vs. Lasso (L1) | Shrinkage vs. exact sparsity | Feature scaling matters |
+| Decision Tree vs. Random Forest | High variance vs. averaged ensemble | Single trees overfit easily |
+
 ## Lecture Notes
 
 ### Module 1: Supervised Foundations &amp; Validation

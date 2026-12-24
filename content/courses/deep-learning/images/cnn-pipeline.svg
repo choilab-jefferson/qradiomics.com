@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 130" role="img" aria-label="CNN classification pipeline">
+  <style>
+    .b { fill: #f9fafb; stroke: #82817d; stroke-width: 1.5; rx: 6; }
+    .bo { fill: #fff6e6; stroke: #f39800; stroke-width: 2; rx: 6; }
+    .t { font: 700 12px -apple-system, sans-serif; fill: #1e1e1e; text-anchor: middle; }
+    .s { font: 400 10.5px ui-monospace, Menlo, monospace; fill: #555; text-anchor: middle; }
+    .arr { stroke: #f39800; stroke-width: 2; fill: none; marker-end: url(#c); }
+  </style>
+  <defs><marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f39800"/></marker></defs>
+  <rect class="b" x="10" y="26" width="96" height="74"/><text class="t" x="58" y="58">Input Image</text><text class="s" x="58" y="78">1 × 28 × 28</text>
+  <line class="arr" x1="108" y1="63" x2="128" y2="63"/>
+  <rect class="bo" x="130" y="26" width="110" height="74"/><text class="t" x="185" y="58">Conv2d + ReLU</text><text class="s" x="185" y="78">16 × 28 × 28</text>
+  <line class="arr" x1="242" y1="63" x2="262" y2="63"/>
+  <rect class="b" x="264" y="26" width="92" height="74"/><text class="t" x="310" y="58">MaxPool2d</text><text class="s" x="310" y="78">16 × 14 × 14</text>
+  <line class="arr" x1="358" y1="63" x2="378" y2="63"/>
+  <rect class="bo" x="380" y="26" width="110" height="74"/><text class="t" x="435" y="58">Conv2d + Pool</text><text class="s" x="435" y="78">32 × 7 × 7</text>
+  <line class="arr" x1="492" y1="63" x2="512" y2="63"/>
+  <rect class="b" x="514" y="26" width="96" height="74"/><text class="t" x="562" y="58">Flatten + FC</text><text class="s" x="562" y="78">1568 → 64</text>
+  <line class="arr" x1="612" y1="63" x2="632" y2="63"/>
+  <rect class="bo" x="634" y="26" width="114" height="74"/><text class="t" x="691" y="58">Output Logits</text><text class="s" x="691" y="78">10 classes</text>
+</svg>

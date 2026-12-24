@@ -98,6 +98,15 @@ math: true
   </div>
 </div>
 
+## Quick Reference: Python Core Containers
+
+| Container | Ordered | Mutable | Duplicates | Typical Use |
+|---|---|---|---|---|
+| `list` | Yes | Yes | Yes | Sequences, stacks |
+| `tuple` | Yes | No | Yes | Fixed records, dict keys |
+| `set` | No | Yes | No | Membership checks, deduplication |
+| `dict` | Insertion order | Yes | Keys unique | Key–value lookups, JSON data |
+
 ## Lecture Notes
 
 ### Module 1: Core Syntax &amp; Control Flow

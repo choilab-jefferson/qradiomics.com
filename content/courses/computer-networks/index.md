@@ -98,6 +98,17 @@ math: true
   </div>
 </div>
 
+## Quick Reference: TCP 3-Way Handshake &amp; Transport Comparison
+
+![TCP 3-way handshake](images/tcp-handshake.svg)
+
+| Property | TCP | UDP |
+|---|---|---|
+| Connection | Connection-oriented (3-way handshake) | Connectionless |
+| Reliability | Ordered, retransmitted delivery | Best effort |
+| Header Size | 20 bytes (min) | 8 bytes |
+| Typical Uses | HTTP, SSH, file transfer | DNS, streaming, VoIP |
+
 ## Lecture Notes
 
 ### Module 1: Architecture &amp; Addressing

@@ -92,6 +92,16 @@ math: true
   </div>
 </div>
 
+## Quick Reference: Time Complexity Summary
+
+| Data Structure | Access | Search | Insert (front / end) | Space |
+|---|---|---|---|---|
+| Dynamic Array | $O(1)$ | $O(n)$ | $O(n)$ / $O(1)$ amort. | $O(n)$ |
+| Doubly Linked List | $O(n)$ | $O(n)$ | $O(1)$ / $O(1)$ | $O(n)$ |
+| Hash Table (`dict`/`set`) | — | $O(1)$ avg | $O(1)$ avg | $O(n)$ |
+| Binary Min-Heap | $O(1)$ min | $O(n)$ | $O(\log n)$ | $O(n)$ |
+| Trie (length $L$) | — | $O(L)$ | $O(L)$ | $O(\text{chars})$ |
+
 ## Lecture Notes
 
 ### Module 1: Linear &amp; Associative Structures

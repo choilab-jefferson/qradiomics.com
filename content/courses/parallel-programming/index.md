@@ -92,6 +92,14 @@ math: true
   </div>
 </div>
 
+## Quick Reference: Choosing a Concurrency Model in Python
+
+| Model | Best For | Bypasses GIL? | Overhead |
+|---|---|---|---|
+| `threading` / `ThreadPoolExecutor` | Blocking I/O (HTTP, disk) | No (released on I/O) | Low |
+| `asyncio` | Many lightweight network waits | No (1 thread) | Very low |
+| `multiprocessing` | CPU-bound computation | **Yes** | Higher (spawn + pickle) |
+
 ## Lecture Notes
 
 ### Module 1: Concurrency &amp; Threads

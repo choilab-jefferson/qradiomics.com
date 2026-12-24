@@ -24,7 +24,21 @@ This portal collects **8 open, copyright-clean Computer Science courses (65 focu
   <a class="q-btn" href="/medimage/">See medimage Course</a>
 </div>
 
-## Courses
+![Open CS Curriculum Roadmap](images/courses-roadmap.svg)
+
+<div class="mi-part">
+  <div class="mi-part-eyebrow">Featured Applied Course</div>
+  <div class="mi-chapter-grid">
+    <a class="mi-chapter" href="/medimage/">
+      <span class="mi-chapter-num">MEDICAL IMAGING</span>
+      <span class="mi-chapter-title">medimage: Quantitative Medical Image Analysis</span>
+      <span class="mi-chapter-hook">Free 13-chapter Colab course covering DICOM, CT/MR body composition, PET SUV &amp; reproducible radiomics</span>
+      <span class="mi-chapter-cta">View Course</span>
+    </a>
+  </div>
+</div>
+
+## Computer Science Courses
 
 <div class="mi-part">
   <div class="mi-part-eyebrow">Foundations</div>

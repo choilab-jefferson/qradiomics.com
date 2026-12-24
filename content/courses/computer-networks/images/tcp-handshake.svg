@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-label="TCP 3-way handshake sequence diagram">
+  <style>
+    .hdr { font: 700 14px -apple-system, sans-serif; fill: #1e1e1e; text-anchor: middle; }
+    .life { stroke: #82817d; stroke-width: 2; stroke-dasharray: 5 4; }
+    .msg { stroke: #f39800; stroke-width: 2.2; fill: none; marker-end: url(#h); }
+    .lbl { font: 700 12px ui-monospace, Menlo, monospace; fill: #a85a00; text-anchor: middle; }
+    .st { font: 400 11px ui-monospace, Menlo, monospace; fill: #555; }
+  </style>
+  <defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f39800"/></marker></defs>
+  <text class="hdr" x="120" y="26">Client</text>
+  <text class="hdr" x="440" y="26">Server</text>
+  <line class="life" x1="120" y1="36" x2="120" y2="205"/>
+  <line class="life" x1="440" y1="36" x2="440" y2="205"/>
+  <line class="msg" x1="122" y1="62" x2="436" y2="92"/>
+  <text class="lbl" x="280" y="66">1. SYN (seq = x)</text>
+  <text class="st" x="24" y="66">SYN_SENT</text>
+  <line class="msg" x1="438" y1="112" x2="124" y2="142"/>
+  <text class="lbl" x="280" y="116">2. SYN-ACK (seq = y, ack = x+1)</text>
+  <text class="st" x="454" y="116">SYN_RCVD</text>
+  <line class="msg" x1="122" y1="162" x2="436" y2="192"/>
+  <text class="lbl" x="280" y="166">3. ACK (ack = y+1)</text>
+  <text class="st" x="14" y="196">ESTABLISHED</text>
+  <text class="st" x="454" y="196">ESTABLISHED</text>
+</svg>
