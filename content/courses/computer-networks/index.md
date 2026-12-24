@@ -143,7 +143,7 @@ Binding to ephemeral port `0` avoids port collisions. TCP is a byte stream, so l
 
 #### Bellman–Ford Routing
 
-Routers relax paths with neighbors via $D_u(d) = \min_v (c(u,v) + D_v(d))$. Link-state routing (OSPF) instead floods topology and runs Dijkstra.
+Routers relax paths with neighbors via $D\_u(d) = \min\_v (c(u,v) + D\_v(d))$. Link-state routing (OSPF) instead floods topology and runs Dijkstra.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/computer-networks/blob/main/Chapter05_Routing_and_Distance_Vector.ipynb)
 

@@ -26,7 +26,7 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI
 > **Code:** MIT License. **Text:** CC BY 4.0.
 
 <div class="q-actions">
-  <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Lab01_AI_Calibration_and_Safety.ipynb" target="_blank" rel="noopener">Open Colab Lab</a>
+  <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/AI_Calibration_and_Safety.ipynb" target="_blank" rel="noopener">Open Colab Lab</a>
   <a class="q-btn" href="https://github.com/choilab-jefferson/special-lectures" target="_blank" rel="noopener">GitHub Repo</a>
   <a class="q-btn" href="/courses/">All Courses</a>
 </div>
@@ -59,18 +59,19 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI
 
 | Topic | Core Focus |
 |---|---|
-| **Lung Cancer Screening Radiomics** | Low-dose CT pulmonary nodule analysis using public cohorts (LIDC-IDRI) |
-| **Interpretable Nodule Spiculation** | Quantitative shape features aligned with Lung-RADS criteria |
-| **Lung ADC Subtyping** | FDG-PET/CT radiomics for aggressive (solid / micropapillary) components |
-| **PathCNN (Interpretable DL)** | Pathway-guided CNNs for survival prediction and biological interpretation |
-| **Delineation &amp; Dosimetric Variability** | Quantifying how organ-at-risk contouring differences affect plan dose |
+| [**Lung Cancer Screening Radiomics**](/posts/2017-08-03-radiomics-analysis-of-pulmonary-nodules-in-low-dose-ct-for-early-detection-of-lung-cancer/) | Low-dose CT pulmonary nodule analysis using public cohorts (LIDC-IDRI) |
+| [**Interpretable Nodule Spiculation**](/posts/2020-11-17-reproducible-and-interpretable-spiculation-quantification-for-lung-cancer-screening/) | Quantitative shape features aligned with Lung-RADS criteria |
+| [**Lung ADC Subtyping**](/posts/2017-08-01-aggressive-lung-adenocarcinoma-subtype-prediction-using-fdg-petct-radiomics/) | FDG-PET/CT radiomics for aggressive (solid / micropapillary) components |
+| [**PathCNN (Interpretable DL)**](/posts/2021-07-22-pathcnn-interpretable-convolutional-neural-networks-for-survival-prediction-and-pathway-analysis-applied-to-glioblastoma/) | Pathway-guided CNNs for survival prediction and biological interpretation |
+| [**Delineation &amp; Dosimetric Variability**](/posts/2020-07-17-assessing-the-dosimetric-links-between-organ-at-risk-delineation-variability-and-treatment-planning-variability/) | Quantifying how organ-at-risk contouring differences affect plan dose |
 | **Functional Lung Imaging** | Repurposing 4DCT scans to estimate lung ventilation |
-| **Cardiotoxicity &amp; RTOG 0617** | Routine CT calcium scoring and cardiac FDG-PET uptake analysis |
+| [**Cardiotoxicity &amp; RTOG 0617**](/posts/2023-09-11-novel-functional-delta-radiomics-for-predicting-overall-survival-in-lung-cancer-radiotherapy-using-cardiac-fdg-pet-uptake/) | Routine CT calcium scoring and cardiac FDG-PET uptake analysis |
 | **Motion Modeling &amp; Online ART** | Respiratory motion tracking and rapid daily adaptive planning |
 | **Radiopharmaceutical Dosimetry** | Emerging AI applications for patient-specific absorbed-dose estimation |
 | **Digital Twins &amp; In-Silico Trials** | Virtual cohorts and uncertainty-aware treatment personalization |
 | **TG-263 Nomenclature Standardization** | Harmonizing inconsistent clinical structure names across centers |
-| **LLM Clinical EHR Extraction** | Automated, open-source extraction of structured clinical events (e.g., TRACER) |
+| [**LLM Clinical EHR Extraction**](/posts/2026-07-01-tracer-open-source-llms-cardiac-event-extraction/) | Automated, open-source extraction of structured clinical events (e.g., TRACER) |
+| [**Liver Auto-Segmentation (Y-90)**](/posts/2025-04-08-ai-powered-auto-segmentation-in-liver-cancer-therapy/) | AI-powered liver volume segmentation for selective internal radiation therapy |
 | **Privacy-Preserving &amp; Federated AI** | Training models without moving raw patient data |
 | **Multimodal Fusion &amp; XAI** | Combining imaging, dose, and clinical text with explainable reasoning |
 
@@ -101,8 +102,8 @@ Safe clinical AI requires clear technical standards, governance, and continuous 
 <div class="mi-part">
   <div class="mi-part-eyebrow">Interactive Companion</div>
   <div class="mi-chapter-grid">
-    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Lab01_AI_Calibration_and_Safety.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">LAB 01</span>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/AI_Calibration_and_Safety.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">COLAB LAB</span>
       <span class="mi-chapter-title">AI Calibration &amp; Safety</span>
       <span class="mi-chapter-hook">Compare ROC-AUC, Brier score, and reliability diagrams on synthetic data with a fill-in-the-blank check</span>
       <span class="mi-chapter-cta">Open in Colab</span>

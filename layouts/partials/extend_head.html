@@ -74,7 +74,7 @@
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "online",
-    "courseWorkload": "Self-paced Google Colab notebooks (13 chapters)"
+    "courseWorkload": {{ (.Params.courseWorkload | default "Self-paced Google Colab notebooks") }}
   }
 }
 </script>
