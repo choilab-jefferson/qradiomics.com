@@ -21,7 +21,7 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s lecture *Bridging AI 
 > **Code:** MIT License. **Text &amp; diagrams:** CC BY 4.0.
 
 <div class="q-actions">
-  <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Lab02_Quantum_Superposition_and_QUBO.ipynb" target="_blank" rel="noopener">Open Colab Lab</a>
+  <a class="q-btn q-btn--primary" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Quantum_Superposition_and_QUBO.ipynb" target="_blank" rel="noopener">Open Colab Lab</a>
   <a class="q-btn" href="https://github.com/choilab-jefferson/special-lectures" target="_blank" rel="noopener">GitHub Repo</a>
   <a class="q-btn" href="/courses/">All Courses</a>
 </div>
@@ -45,18 +45,18 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s lecture *Bridging AI 
 1. **Treatment Planning Optimization:** Beam angles and fluences form NP-hard search spaces with local minima.
 2. **Monte Carlo Dose Calculations:** Highly accurate but slow. Quantum sampling could accelerate transport calculations long-term.
 3. **First-Principles Biological Modeling:** Modeling DNA damage, repair, inflammation, fibrosis, and organ mechanics.
-   - *Public example:* Our NIH Biomedical Quantum Computation Challenge winning team (**Quantum Heart**) explores solving forward and inverse PDEs for *in vivo* heart tissue properties from medical images.
+   - *Public example:* Our NIH Biomedical Quantum Computation Challenge winning team ([**Quantum Heart**](/posts/2025-08-20-team-quantum-heart-wins-nih-prize-for-innovation/)) explores solving forward and inverse PDEs for *in vivo* heart tissue properties from medical images.
 4. **High-Dimensional Multi-Omics Analysis:** Integrating genomics, proteomics, and metabolomics via quantum machine learning (QML).
 
 ## The AI-QC Bridge: Three Hybrid Workflows
 
 ![Hybrid Classical AI and Quantum Computing Workflow](images/hybrid-ai-qc.svg)
 
-| Workflow | Step 1 (AI) | Step 2 (Quantum) | Step 3 (AI) |
-|---|---|---|---|
-| **Treatment Planning** | Segments anatomy | Optimizes beam/fluence | Verifies plan &amp; QA |
-| **Biological Modeling (e.g., Quantum Heart)** | Segments heart | Solves tissue PDEs | Integrates with risk models |
-| **Synthetic Data** | Uses simulated data | Generates physics samples | Trains robust models |
+| Workflow | Hybrid Pipeline |
+|---|---|
+| **Treatment Planning** | AI segments anatomy → Quantum optimizes beam/fluence → AI verifies plan &amp; QA |
+| **Biological Modeling (Quantum Heart)** | AI segments heart → Quantum solves tissue PDEs → AI integrates with risk models |
+| **Synthetic Data** | Quantum simulates physics samples → AI trains robust models |
 
 - **Bidirectional synergy:** Quantum methods can enhance ML feature maps, while classical AI can optimize quantum circuits and error mitigation.
 
@@ -80,8 +80,8 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s lecture *Bridging AI 
 <div class="mi-part">
   <div class="mi-part-eyebrow">Interactive Companion</div>
   <div class="mi-chapter-grid">
-    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Lab02_Quantum_Superposition_and_QUBO.ipynb" target="_blank" rel="noopener">
-      <span class="mi-chapter-num">LAB 02</span>
+    <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Quantum_Superposition_and_QUBO.ipynb" target="_blank" rel="noopener">
+      <span class="mi-chapter-num">COLAB LAB</span>
       <span class="mi-chapter-title">Qubits, Interference &amp; Toy QUBO</span>
       <span class="mi-chapter-hook">Simulate Hadamard superposition ($H^2 = I$) and a 4-beam radiotherapy QUBO toy problem</span>
       <span class="mi-chapter-cta">Open in Colab</span>

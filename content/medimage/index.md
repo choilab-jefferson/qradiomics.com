@@ -17,6 +17,7 @@ tags:
   - "PET"
 description: "medimage is a free, hands-on Google Colab course from CHOI Lab with 13 chapters covering DICOM, CT/MR body composition, PET SUV, and reproducible radiomics."
 schema: "course"
+courseWorkload: "Self-paced Google Colab notebooks (13 chapters)"
 doi: "https://doi.org/10.5281/zenodo.24732586"
 cover:
   image: "images/medimage-overview.svg"

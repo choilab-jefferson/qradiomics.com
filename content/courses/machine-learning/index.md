@@ -114,7 +114,7 @@ Every estimator follows `.fit()`, `.predict()`, `.score()`. Hold out a stratifie
 
 #### Linear Regression
 
-OLS minimizes squared error $\sum(y_i - \hat{y}_i)^2$. RMSE reports error in target units; $R^2$ measures fraction of variance explained.
+OLS minimizes squared error $\sum(y\_i - \hat{y}\_i)^2$. RMSE reports error in target units; $R^2$ measures fraction of variance explained.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter02_Linear_Regression_and_Modeling.ipynb)
 
@@ -140,7 +140,7 @@ Pick $k$ by pairing the inertia elbow curve with silhouette score (higher means 
 
 #### Image Processing for ML
 
-Sliding small kernels across padded pixels extracts edges via gradient magnitude $\sqrt{G_x^2 + G_y^2}$.
+Sliding small kernels across padded pixels extracts edges via gradient magnitude $\sqrt{G\_x^2 + G\_y^2}$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter06_Digital_Image_Processing_for_ML.ipynb)
 
