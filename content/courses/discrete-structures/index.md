@@ -84,6 +84,77 @@ schema: "course"
 | Chapter 6 | Deterministic finite state machines |
 | Chapter 7 | Counting, Pigeonhole Principle, probability |
 
+
+## Lecture Notes
+
+Read the concise study notes for each chapter below, then open the matching **Colab notebook** to run and modify the code interactively.
+
+### Chapter 1: Python Basics for Discrete Structures
+
+- **Bridge from math to code:** Discrete structures objects map naturally onto Python built-ins — sequences as `list`/`tuple`, mathematical sets as `set`, mappings/functions as `dict`, and modular arithmetic as `%`.
+- **Comprehensions as set-builder notation:** `[k for k in range(n) if k % 2 == 0]` mirrors mathematical notation $\{k \in \{0, \dots, n-1\} : 2 \mid k\}$.
+- **Iterative sequence generation:** Updating `(a, b) = (b, a + b)` computes Fibonacci terms in $O(n)$ time and $O(1)$ space.
+
+[Open Chapter 1 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter01_Python_Basics.ipynb)
+
+### Chapter 2: Propositional Logic, Proofs & Predicate Calculus
+
+- **Implication truth value:** $p \to q$ is equivalent to $\neg p \lor q$. It is `False` **only** when $p$ is `True` and $q$ is `False`. Its **contrapositive** ($
+eg q 	o 
+eg p$) is logically identical, whereas its converse ($q 	o p$) is *not*.
+- **De Morgan's Laws:** $\neg(p \land q) \equiv \neg p \lor \neg q$ and $\neg(p \lor q) \equiv \neg p \land \neg q$.
+- **Rules of inference:** Modus Ponens ($(p \to q) \land p \vdash q$), Modus Tollens ($(p \to q) \land \neg q \vdash \neg p$), and Hypothetical Syllogism chain statements validly.
+- **Quantifiers:** Universal ($\forall x, P(x)$) corresponds to `all(...)` (one counterexample disproves it); existential ($\exists x, P(x)$) corresponds to `any(...)` (one witness proves it).
+
+[Open Chapter 2 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter02_Logic_and_Proofs.ipynb)
+
+### Chapter 3: Set Theory & Number Theory
+
+- **Set algebra & cardinality:** Union (`|`), intersection (`&`), difference (`-`), symmetric difference (`^`). A set of size $n$ has power set $|\mathcal{P}(S)| = 2^n$.
+- **Euclidean Algorithm & Bézout's Identity:** Repeatedly replacing $(a, b) \leftarrow (b, a \bmod b)$ finds $\gcd(a, b)$ in $O(\log(\min(a,b)))$ steps. The extended algorithm finds integers $x, y$ with $ax + by = \gcd(a, b)$, yielding modular inverses when $\gcd(a, m) = 1$.
+- **Primality & Sieve of Eratosthenes:** Checking divisors up to $\sqrt{n}$ tests one number; the sieve finds all primes $\le N$ in $O(N \log \log N)$ time.
+- **Why it matters:** Fast modular exponentiation (`base^exp mod n`) plus hard integer factorization underpin RSA public-key cryptography.
+
+[Open Chapter 3 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter03_Sets_and_Number_Theory.ipynb)
+
+### Chapter 4: Induction, Recursion, Structural Induction & Regex
+
+- **Weak vs. strong induction:** Weak induction assumes $P(k)$ to prove $P(k+1)$; strong induction assumes *all* $P(b), \dots, P(k)$ (essential for coin/stamp decompositions and recursive definitions).
+- **Structural induction on trees:** Prove a property for the base shape (leaf / empty tree) and show that combining subtrees preserves it — e.g., every full binary tree satisfies $L = I + 1$.
+- **Tower of Hanoi recurrence:** $T(n) = 2T(n-1) + 1$ with $T(1)=1$ solves to $2^n - 1$ moves.
+- **Regular expressions:** Describe regular languages with character classes (`[a-e]`, `\d`, `\w`), alternation (`|`), and quantifiers (`*`, `+`, `?`). Prefer raw strings `r"..."` in Python.
+
+[Open Chapter 4 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter04_Induction_Recursion_Regex.ipynb)
+
+### Chapter 5: Relations & Directed Graphs
+
+- **Binary relations:** A relation $R \subseteq A \times A$ maps directly to a boolean adjacency matrix $M$ or a directed graph $G = (A, R)$.
+- **Key properties:**
+  - *Reflexive:* diagonal is all `1`s ($\forall a, (a,a) \in R$).
+  - *Symmetric:* $M = M^T$.
+  - *Antisymmetric:* never both $(a,b)$ and $(b,a)$ for $a \ne b$.
+  - *Transitive:* whenever $(a,b)$ and $(b,c)$ exist, $(a,c)$ also exists.
+- **Warshall's algorithm:** Computes the transitive closure $R^+$ in $O(n^3)$ by checking whether any path passes through intermediate node $k$. Setting the diagonal to `1` yields the reflexive–transitive closure $R^*$.
+
+[Open Chapter 5 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter05_Relations_and_Directed_Graphs.ipynb)
+
+### Chapter 6: Finite State Machines (DFA)
+
+- **Formal 5-tuple:** A deterministic finite automaton (DFA) is $(Q, \Sigma, \delta, q_0, F)$ — finite states $Q$, alphabet $\Sigma$, transition function $\delta: Q \times \Sigma \to Q$, start state $q_0$, and accepting states $F$.
+- **Key property:** Every state has **exactly one** outgoing transition per input symbol, so processing a string of length $n$ takes strictly $O(n)$ time and $O(1)$ memory.
+- **Design recipe:** Make each state represent the *minimal summary* of what has been seen so far (e.g., parity of 0s and 1s, or the longest suffix matching `"01"`).
+
+[Open Chapter 6 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter06_Finite_State_Machines.ipynb)
+
+### Chapter 7: Combinatorics, Pigeonhole Principle & Probability
+
+- **Order matters vs. doesn't:** Permutations $P(n, k) = \frac{n!}{(n-k)!}$ count ordered arrangements; combinations $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ count unordered subsets.
+- **Inclusion–Exclusion:** $|A \cup B| = |A| + |B| - |A \cap B|$ prevents double counting overlapping categories.
+- **Pigeonhole Principle:** Placing $n+1$ items into $n$ boxes guarantees at least one box holds $\ge 2$ items.
+- **Birthday Paradox:** Because pairs grow quadratically ($\binom{k}{2}$), just $k = 23$ people exceed a 50% collision probability across 365 days.
+
+[Open Chapter 7 in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter07_Combinatorics_and_Probability.ipynb)
+
 ## Running the Notebooks
 
 All notebooks run directly in **Google Colab** with zero local setup. For local execution:
