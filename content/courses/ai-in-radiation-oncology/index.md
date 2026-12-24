@@ -55,6 +55,21 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI
 - **Functional Imaging (4DCT Ventilation):** Repurposes routine scans to map lung function without an extra procedure.
 - **Cardiotoxicity (RTOG 0617 lesson):** Routine CT calcium scoring and cardiac FDG-PET uptake help study why higher dose escalation can worsen outcomes.
 
+## Research Topics Covered Across Editions (2018 to 2026)
+
+| Topic | Core Focus |
+|---|---|
+| **Lung Cancer Screening Radiomics** | Low-dose CT pulmonary nodule analysis using public cohorts (LIDC-IDRI) |
+| **Interpretable Nodule Spiculation** | Quantitative shape features aligned with Lung-RADS criteria |
+| **Lung ADC Subtyping** | FDG-PET/CT radiomics for aggressive (solid / micropapillary) components |
+| **PathCNN (Interpretable DL)** | Pathway-guided CNNs for survival prediction and biological interpretation |
+| **Delineation &amp; Dosimetric Variability** | Quantifying how organ-at-risk contouring differences affect plan dose |
+| **Functional Lung Imaging** | Repurposing 4DCT scans to estimate lung ventilation |
+| **Cardiotoxicity &amp; RTOG 0617** | Routine CT calcium scoring and cardiac FDG-PET uptake analysis |
+| **Motion Modeling &amp; Online ART** | Respiratory motion tracking and rapid daily adaptive planning |
+| **Radiopharmaceutical Dosimetry** | Emerging AI applications for patient-specific absorbed-dose estimation |
+| **Digital Twins &amp; In-Silico Trials** | Virtual cohorts and uncertainty-aware treatment personalization |
+
 ## The Core Safety Problem
 
 > An AI that is 99% correct and silently overconfident on the last 1% is more dangerous than one that is 80% correct and says "I don't know."
