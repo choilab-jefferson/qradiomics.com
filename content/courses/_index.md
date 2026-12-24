@@ -94,6 +94,20 @@ This portal collects **8 open, copyright-clean Computer Science courses (56 runn
   </div>
 </div>
 
+## How These Courses Connect to the Qualia Ecosystem
+
+These fundamentals are not isolated textbook exercises — they are the exact building blocks behind our lab's open-source research and agentic systems:
+
+| Course(s) | Where It Shows Up in the Ecosystem |
+|---|---|
+| **Programming &amp; Data Structures** | [`qradiomics`](/qradiomics/) CLI (`qr`), structured DICOM/CSV parsing, clean modular APIs |
+| **Discrete Structures** | Workflow state machines (FSM), formal invariants, regex/log parsing |
+| **Algorithms** | DAG-based orchestration, dependency traversal, scalable feature pipelines |
+| **Computer Networks** | Remote Colab/HPC tunnel dispatch, loopback/API messaging |
+| **Parallel &amp; Distributed Programming** | [`nexus-lite`](/nexus-lite/) file bus &amp; locking, [`loom`](/loom/) background jobs, multiprocessing |
+| **Machine Learning** | Leak-free `Pipeline`, cross-validation, and ROC-AUC in [`qradiomics`](/qradiomics/) survival/ML analysis |
+| **Deep Learning** | PyTorch tensors, CNNs, transfer learning, and reproducible checkpoints in [`medimage`](/medimage/) &amp; imaging AI |
+
 ## Curriculum Reference
 
 | Course | Historical VSU Reference | Status |
