@@ -1,7 +1,7 @@
 ---
 title: "AI in Radiation Oncology"
 date: "2026-12-24T15:40:00.000-05:00"
-lastmod: "2026-12-24T15:48:00.000-05:00"
+lastmod: "2026-12-24T15:50:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -10,7 +10,7 @@ tags:
   - "Radiation Oncology"
   - "Medical Physics"
   - "Google Colab"
-description: "Annual special lecture on AI in radiation oncology: paradigms, clinical safety, calibration, and a runnable Google Colab lab."
+description: "Annual special lecture on AI in radiation oncology: the four paradigms, clinical QA, cardiotoxicity and functional imaging examples, uncertainty, and a Colab calibration lab."
 aliases:
   - /courses/special-lectures/
   - /courses/seminars/
@@ -20,9 +20,9 @@ math: true
 
 *Offered annually and refreshed each year as methods and clinical guidelines evolve.*
 
-Public lecture notes and a runnable **Google Colab lab** by **Wookjin Choi, Ph.D.**
+Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI lectures.
 
-> **Sanitization &amp; Copyright Notice:** Only newly written public concepts and synthetic examples are included. No unpublished data, internal project details, grant budgets, patient images, or third-party graphics are redistributed.  
+> **Sanitization &amp; Copyright Notice:** Written fresh from high-level educational topics only. Internal projects, grant budgets, unpublished results, collaborator slides, patient images, and third-party graphics are excluded.  
 > **Code:** MIT License. **Text:** CC BY 4.0.
 
 <div class="q-actions">
@@ -31,10 +31,42 @@ Public lecture notes and a runnable **Google Colab lab** by **Wookjin Choi, Ph.D
   <a class="q-btn" href="/courses/">All Courses</a>
 </div>
 
-## Interactive Colab Lab
+## The Four Paradigms of AI in Radiation Oncology
+
+| Paradigm | Era | Core Methods | Typical Role |
+|---|---|---|---|
+| **1. Radiomics** | 2010s | Standardized statistical features from pixels | Outcome and toxicity biomarker discovery |
+| **2. Deep Learning** | 2016 to 2022 | CNNs and U-Net architectures | Auto-segmentation and dose prediction |
+| **3. Foundation &amp; Multimodal AI** | 2023 onward | Self-supervised vision and language encoders | Cross-modal risk prediction and reasoning |
+| **4. Workflow Choreography** | Emerging | Coordinated, audited multi-step pipelines | Connecting isolated tasks across patient care |
+
+## Deep Learning Building Blocks
+
+- **ANNs:** Interconnected layers mapping inputs to predictions by adjusting weights.
+- **CNNs:** Local convolution filters exploit spatial pixel structure.
+- **U-Net:** Encoder-decoder design with skip connections for pixel-level segmentation ("what" and "where").
+- **Training requirements:** Large labeled datasets, careful validation, and monitoring for overfitting.
+
+## Clinical Applications Highlighted
+
+- **The "Quiet Workhorse" era:** Auto-segmentation and daily adaptive QA are moving from novelty to baseline expectations.
+- **AI-Automated Treatment Planning (AI-ATP):** Reduces inter-institutional variability in multi-center clinical trials.
+- **AI Quality Assurance:** Automates checks on complex treatment machines and plan parameters.
+- **Functional Imaging (4DCT Ventilation):** Repurposes routine scans to map lung function without an extra procedure.
+- **Cardiotoxicity (RTOG 0617 lesson):** Routine CT calcium scoring and cardiac FDG-PET uptake help study why higher dose escalation can worsen outcomes.
+
+## The Core Safety Problem
+
+> An AI that is 99% correct and silently overconfident on the last 1% is more dangerous than one that is 80% correct and says "I don't know."
+
+- **Calibration matters:** Predicted probabilities must match observed outcomes.
+- **Standardization matters:** Scanner and preprocessing drift breaks reproducibility.
+- **Auditing matters:** The future human role shifts from manual coding toward strategic design, validation, and auditing.
+
+## Hands-On Colab Lab
 
 <div class="mi-part">
-  <div class="mi-part-eyebrow">Hands-On Companion</div>
+  <div class="mi-part-eyebrow">Interactive Companion</div>
   <div class="mi-chapter-grid">
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/special-lectures/blob/main/Lab01_AI_Calibration_and_Safety.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">LAB 01</span>
@@ -45,24 +77,8 @@ Public lecture notes and a runnable **Google Colab lab** by **Wookjin Choi, Ph.D
   </div>
 </div>
 
-## Core Paradigms
-
-| Stage | Primary Method | Typical Role |
-|---|---|---|
-| **1. Radiomics** | Standardized image features (e.g., IBSI-1) | Interpretable biomarkers for outcome and toxicity modeling |
-| **2. Deep Learning** | CNNs and U-Net architectures | Fast auto-segmentation of organs-at-risk and targets |
-| **3. Automation &amp; QA** | Predictive checks on plan parameters | Plan verification, dose prediction, gamma pass-rate checks |
-| **4. Foundation Models** | Self-supervised vision and language encoders | Cross-modality representation and structured synthesis |
-
-## Safety Principles
-
-- **Calibration matters:** A 99% accurate model that is silently wrong on the last 1% carries higher risk than a model that flags uncertainty.
-- **Standardization first:** Preprocessing drift across scanners can break downstream features.
-- **External validation:** Never trust a single internal split alone.
-- **Human-in-the-loop:** Review edge cases and failure modes explicitly.
-
 ## Connection to Our Open-Source Ecosystem
 
-- **[`qradiomics`](/qradiomics/):** Standardized IBSI-1 extraction and honest cross-validation workflows.
-- **[`medimage`](/medimage/):** Teaches failure modes alongside each technique (data leaks, registration errors, preprocessing drift).
+- **[`qradiomics`](/qradiomics/):** Standardized IBSI-1 extraction and honest cross-validation.
+- **[`medimage`](/medimage/):** Teaches failure modes alongside every technique (data leaks, registration errors, preprocessing drift).
 - **Related lecture:** [Quantum Computing in Radiation Oncology](/courses/quantum-computing-radiotherapy/).
