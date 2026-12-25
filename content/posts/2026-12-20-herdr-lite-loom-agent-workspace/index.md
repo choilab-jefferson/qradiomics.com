@@ -12,7 +12,7 @@ tags:
   - "Multi-Agent"
   - "Coding Agents"
   - "Ollama"
-description: "How we run several CLI coding agents side by side with herdr (terminal workspace), nexus-lite v0.7.0 (file bus) and loom v0.7.0 (bounded worker), plus a small bridge that wakes idle agents and a Colab notebook to try it."
+description: "How we run several CLI coding agents side by side in the herdr TUI (terminal workspace), nexus-lite v0.7.0 (file bus) and loom v0.7.0 (bounded worker), plus a small bridge that wakes idle agents and a Colab notebook to try it."
 ---
 
 Running one coding agent in one terminal is easy. Running a small team of them, such as a builder, a reviewer from a
@@ -71,9 +71,57 @@ delivery = "system"     # desktop notification when an agent finishes or needs a
 Any terminal works as the outer window. We use [Ghostty](https://ghostty.org) with `initial-command = herdr`, so the
 first window attaches straight to the workspace.
 
-## 2. Lay out the team
+## 2. Lay out the team in the TUI
 
-Run `herdr` once to start its background server, then build the workspace from another shell:
+Go to your project folder and run `herdr`. The first run shows a welcome screen: press `Enter`, then `Esc`.
+
+![An empty herdr session: one workspace, one shell](images/01-empty.png)
+
+Keys start with the prefix `ctrl+b`. Make a workspace with `shift+n`, rename it with `shift+w` (`ctrl+c` clears the
+field, `Enter` saves) to `my-team`, and split the pane with `v`. Move with `h` and `l`, and name each pane with
+`shift+p`: `builder` and `reviewer`. Then type the agent command in each pane, for example `claude` and `agy`, and
+tell each one the bus commands of [section 3](#3-let-them-talk-over-the-bus). The screens here use two small stand-in
+agents from the Colab notebook, not models: they only pass the messages on and do not edit the file.
+
+![Two named panes with stand-in agents waiting](images/02-named-panes.png)
+
+Open a tab with `c` (type a name such as `control`, then `Enter`) and start the bridge of
+[section 4](#4-wake-idle-agents-a-small-bridge) in it. Start every pane in the same folder, or they use different buses.
+
+```bash
+python3 herdr_bus_bridge.py --workspace my-team --map builder=builder --map reviewer=reviewer --grace 5 --poll 2
+```
+
+Without the last two options each hop waits 20 to 25 seconds. Split the tab with `-` and send the task from the lower
+pane. This one is the example of the Colab notebook; use any small task of your own:
+
+```bash
+nexus-lite bus send builder "demo/slugify.py breaks on punctuation and repeated spaces (see its docstring). Fix it, then ask reviewer over the bus to review demo/slugify.py. When reviewer answers, send the verdict to lead." --sender lead --kind dm
+nexus-lite bus wait --target lead --timeout 600
+```
+
+Go back with `p` to watch the agents work. The sidebar dot shows each agent: green ring idle, yellow working, red
+blocked (it waits for your answer), teal done while its tab was hidden.
+
+![Stand-ins: builder working, reviewer idle](images/03-builder-working.png)
+
+![Stand-ins: the bridge's line arrives in the idle reviewer pane](images/04-bridge-line.png)
+
+Press `n`: when the agents are done, the verdict is in the lower pane.
+
+![Stand-ins: the verdict reaches lead, builder shows done](images/05-done.png)
+
+Also useful: `z` zooms a pane, `w` lists workspaces, `g` lists every pane with its state in words. `q` detaches. Run
+`herdr` again and the agents and bridge are still running.
+
+![Stand-ins after re-attach: same processes; the sidebar no longer shows the done mark](images/06-reattached.png)
+
+[The whole run, animated](images/run.webp) (stand-ins, 90 seconds).
+
+### The same from a script
+
+Use this instead of the keys, not after them: two workspaces called `my-team` would confuse the bridge. herdr must be
+running: use a second terminal, or detach with `q` first.
 
 ```bash
 ws=$(herdr workspace create --cwd "$PWD" --label my-team --no-focus)
@@ -92,12 +140,12 @@ herdr agent start builder --kind claude --pane "$builder"
 herdr agent start reviewer --kind agy --pane "$reviewer"
 ```
 
-herdr shows their state in the sidebar; `herdr agent list` gives the same view as JSON. Closing the window does not
-stop them: run `herdr` again to reattach.
+`herdr agent list` gives the sidebar's view as JSON.
 
 ## 3. Let them talk over the bus
 
-Every agent uses the same three commands, so the instructions you give them are short:
+Every agent uses the same three commands, so the instructions you give them are short. An agent does not know them by
+itself: put them in its first prompt or its instruction file, together with its own name on the bus.
 
 ```bash
 nexus-lite bus send reviewer "Please review the diff in review/patch.diff" --sender builder --kind dm
@@ -105,8 +153,9 @@ nexus-lite bus read --target reviewer --unacked      # [dm] seq=1 <id> builder -
 nexus-lite bus ack reviewer 1                        # handled up to seq 1
 ```
 
-The bus is a directory of message files (`nexus-lite bus where` prints it), so a container, a VM or a notebook joins by
-sharing that directory. There is no broker or database to run.
+The bus is a directory of message files (`nexus-lite bus where` prints it). It belongs to the current folder, so start
+every pane in the same one. A container, a VM or a notebook joins by sharing that directory. There is no broker or
+database to run.
 
 An agent that can keep a background job (Claude Code can) runs `nexus-lite bus wait --target <name> --timeout 10800`
 in the background: it exits the moment a message arrives, which wakes the agent.
@@ -127,6 +176,8 @@ between the two closes the gap:
 ```bash
 python3 herdr_bus_bridge.py --workspace my-team --map reviewer=reviewer --map builder=builder
 ```
+
+The default grace period is 20 seconds for each message. For a first try add `--grace 5 --poll 2`, as in section 2.
 
 The full script: [herdr_bus_bridge.py](herdr_bus_bridge.py) (also in the nexus-lite repo as
 `examples/herdr_bus_bridge.py`). Run it under launchd or systemd so it survives reboots.
@@ -165,8 +216,12 @@ The notebook [`herdr_agent_team_colab.ipynb`](https://github.com/choilab-jeffers
 runs the whole setup in a Colab VM. Colab ships the Antigravity CLI (`agy`), so the notebook starts two `agy` agents,
 builder and reviewer, in herdr panes. You send builder one message; builder fixes a bug, asks reviewer for a review
 over the bus, and reports the verdict back to you. The bridge wakes each agent when its turn comes, and a loom worker
-joins the same bus at the end. Without an `agy` login, two small stand-in agents run the same flow. Open **Terminal**
-in Colab and run `herdr` to watch the panes live.
+joins the same bus at the end. Without an `agy` login, two small stand-in agents run the same flow. To watch the panes live,
+open **Terminal** in Colab before you run the clean-up cell:
+
+```bash
+cd /content/agent-team && ~/.local/bin/herdr
+```
 
 ## What runs where
 
