@@ -1,7 +1,7 @@
 ---
 title: "loom: Sandboxed Go Leaf-Agent CLI"
 date: "2026-11-01T12:00:00.000-05:00"
-lastmod: "2026-12-01T21:00:00.000-05:00"
+lastmod: "2026-12-24T23:00:00.000-05:00"
 math: true
 categories:
   - "news"
@@ -31,7 +31,7 @@ aliases:
   - /2026/11/01/introducing-loom/
   - /projects/loom/
   - /posts/2026-11-01-introducing-loom/
-description: "loom v0.7.0 is a zero-dependency Go CLI that runs one budgeted, sandboxed, traced coding agent per task with PHI-safe local model enforcement."
+description: "loom v0.7.0 is a zero-dependency Go CLI that runs one budgeted, sandboxed, traced AI agent per task with PHI-safe local model enforcement."
 schema: "software"
 doi: "https://doi.org/10.5281/zenodo.24734832"
 schemaCategory: "DeveloperApplication"
@@ -109,7 +109,7 @@ project:
       d: "Similar projects and a three-runtime comparison."
 ---
 
-**[loom](https://github.com/choilab-jefferson/nexus.loom)** (`v0.7.0`, MIT) is a small single-agent CLI written in Go (standard library only, no third-party modules). One call runs one bounded task for an unattended worker: it talks to a model, runs the tools the model asks for inside a workspace, stops on hard budgets, and reports a JSON result, a trace and an exit code. It can run one-shot or stay alive as a worker on a shared file bus (`loom serve`).
+**[loom](https://github.com/choilab-jefferson/nexus.loom)** (`v0.7.0`, MIT) is a small single-agent CLI written in Go (standard library only, no third-party modules). One call runs one bounded task for an unattended worker: it talks to a model (a hosted API or a local one), runs the tools the model asks for inside a workspace, stops on hard budgets, and reports a JSON result, a trace and an exit code. It can run one-shot or stay alive as a worker on a shared file bus (`loom serve`).
 
 loom is deliberately **not** an orchestrator. In our stack each layer has one job:
 
@@ -129,7 +129,7 @@ One loom call is one user turn. The caller owns the prompt loop and the history.
 ![A frozen prefix and the prompt go to the model, loom runs tool calls in the workspace, compaction runs before each send, and the run ends in a result, trace and context file](loom-run-loop.svg)
 
 1. **Frozen prefix.** The system prompt, the sorted tool schemas, `AGENTS.md` (if found) and an optional context pack are hashed once. The hash must not change during the run, so provider prompt caches stay valid.
-2. **Tool loop.** The model answers or asks for tools. loom runs each call and feeds the observation back. The 13 built-in tools are `read_file`, `list_dir`, `search`, `edit_file`, `write_file`, `run_command`, `run_readonly`, `job_start`, `job_status`, `job_log`, `job_wait`, `job_kill` and `escalate`. Which of them the model sees is decided by your flags, not by the prompt.
+2. **Tool loop.** The model answers or asks for tools. loom runs each call and feeds the observation back. The 15 built-in tools are `read_file`, `list_dir`, `search`, `edit_file`, `write_file`, `run_command`, `run_script`, `run_readonly`, `fetch_url`, `job_start`, `job_status`, `job_log`, `job_wait`, `job_kill` and `escalate`. Which of them the model sees is decided by your flags, not by the prompt.
 3. **Compaction.** Before every send, old tool results are folded when the context nears the budget. One provider overflow triggers one compact-and-retry.
 4. **Stop.** The run ends on `end_turn` (exit `0`), a budget limit (`4`), the model calling `escalate` (`3`), a failure (`1`), a harness or policy error (`2`) or an interrupt (`130`). loom writes a `TaskResult`, a JSONL trace and, if asked, an updated `loom.context.v1` file.
 
@@ -139,7 +139,7 @@ Be precise about the boundary. loom confines its **file tools**: they resolve sy
 
 That is not a container. **The globs and the workspace do not confine children started by `run_command` or `job_start`**, which run with your user's file permissions and can read or write anything you can. Since `v0.5.0`, a file-tool path escape is a recoverable tool error, and the operating-system sandbox around loom (container, VM, restricted user) is the hard boundary. The exception is `--phi`, where an escape is fatal (exit `2`). With an empty `--allow-cmd` list, `run_command` and the job tools are not exposed to the model at all.
 
-What loom reads on its own is also small but not zero. No configuration file is required, and loom reads no Nexus memory state. Optional inputs are `AGENTS.md` auto-loading (walks up from the workspace to the git root; `--no-agents-md` turns it off), a `~/.config/nexus/tokens.env` key fallback if that file exists, the `NEXUS_SENSITIVITY=phi` environment variable (which turns on PHI mode), and `LOOM_*` variables.
+What loom reads on its own is also small but not zero. No configuration file is required, and loom reads no Nexus memory state. Optional inputs are `AGENTS.md` auto-loading (walks up from the workspace to the git root; `--no-agents-md` turns it off), a key file you name with `--token-file` (no key file is read without that flag), the `NEXUS_SENSITIVITY=phi` environment variable (which turns on PHI mode), and `LOOM_*` variables.
 
 ## Why loom
 
