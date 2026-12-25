@@ -223,10 +223,9 @@ See the [CHANGELOG](https://github.com/choilab-jefferson/nexus.lite/blob/main/CH
 
 ## What's new in v0.5.3
 
-`v0.5.3` adds the persistent workspace Python kernel (`pyexec`), direct owner-hub HTTPS client with meeting rooms, macOS detached `job` support, and a conservative default `phi_scan` profile.
+`v0.5.3` adds the persistent workspace Python kernel (`pyexec`), macOS detached `job` support and a conservative default `phi_scan` profile.
 
 - **`nexus-lite pyexec`:** persistent per-workspace Python kernel (detached Unix socket under `.nexus/pyexec/`) with workspace-confined `open`, audit-hook guard rails, memory/CPU/wall limits, and PHI-scanned output.
-- **`nexus-lite owner`:** direct HTTPS client (`send`, `pull --watch`, `presence`, meeting rooms) with per-hub-URL cursor and queue isolation.
 - **macOS & loom wake-up:** `nexus-lite job` no longer depends on `/proc` (uses `ps`/`sysctl` on macOS), and `loom serve` inherits `XDG_RUNTIME_DIR` / `NEXUS_BUS_RUN_DIR` for immediate wake-up.
 - **Citation metadata:** added `CITATION.cff` and Zenodo Concept DOI [10.5281/zenodo.24735437](https://doi.org/10.5281/zenodo.24735437).
 

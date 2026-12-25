@@ -33,6 +33,9 @@ We answer them with three small open-source pieces, each doing one job. This pos
 public releases: **[herdr](https://github.com/herdrdev/herdr) 0.9.5**,
 **[nexus-lite](/nexus-lite/) v0.7.0** and **[loom](/loom/) v0.7.0**.
 
+In short: herdr is the screen a person watches, nexus-lite is the mailbox and the record between agents, and loom is the
+autonomous agent that works without a screen, on a local model if you want.
+
 To try it without installing anything, open the notebook in Colab. It runs two Antigravity CLI agents as a small
 builder/reviewer team in herdr panes:
 
@@ -51,9 +54,18 @@ keep it out of the tools on purpose: the same primitives serve a two-agent revie
 
 ## More than a coding setup
 
-The walkthrough below uses a code review because it is short to show. nexus-lite and loom were built for research
-workflows, where the harder questions are whether a long run can be resumed, who checked the result, and where the data
-went. These parts matter most there:
+The walkthrough below uses a code review because it is short to show. If you run two or three agents on one computer
+and watch them yourself, herdr alone may be enough. nexus-lite and loom matter more as the work gets longer, involves
+more agents, or runs with nobody watching:
+
+- **Messages wait.** Text typed into a terminal is easy to miss. A bus message is a file: a worker that is switched off
+  finds it when it starts, and a worker that dies in the middle of a task gets the same message again.
+- **A shared folder is enough.** A container, a virtual machine or a Colab notebook joins the same bus without a server.
+- **Agents can run on their own.** A loom worker needs no terminal. It takes work from the bus, uses a local model
+  through Ollama, stops at its limits and sends back a result.
+
+Research workflows add their own questions: whether a long run can be resumed, who checked the result, and where the
+data went.
 
 | Research need | nexus-lite | loom |
 | :--- | :--- | :--- |
@@ -218,10 +230,10 @@ The full script: [herdr_bus_bridge.py](herdr_bus_bridge.py) (also in the nexus-l
 We keep one rule around it: **the bridge is the only thing that types into an agent's pane.** Agents never drive each
 other's terminals; they talk on the bus.
 
-## 5. Add unattended workers with loom
+## 5. Autonomous agents without a terminal: loom on a local model
 
-For work that needs no human watching (a test fix, a feature-extraction run, a literature summary), start a loom worker
-on the same bus instead of another interactive agent:
+Not every agent needs a pane. For work that nobody has to watch (a test fix, a feature-extraction run, a literature
+summary), start a loom worker on the same bus:
 
 ```bash
 loom serve --bus-dir "$(nexus-lite bus where 2>/dev/null)" --name worker1 --workspace "$PWD" \
@@ -239,8 +251,16 @@ with LoomAdapter().serve("/abs/path/to/bus", "worker1", provider="ollama", max_t
     loop.stop("done")
 ```
 
-loom needs no terminal at all: it reads its inbox, runs one turn within its budgets, answers with a `loom.result` and
-leaves a trace. A local model through Ollama keeps the data on the machine; `--phi` refuses any non-local provider.
+The worker reads its inbox, runs one turn within its budgets, answers with a `loom.result` and leaves a trace. With
+Ollama on the same machine, the model runs there too; add `--phi` and loom refuses any non-local provider.
+
+Start a second worker under another name and the two can share the work, for example one fixes and one reviews. loom
+does not decide who does what: each worker handles its own messages, and a short script of yours passes the result of
+one to the other. Judge the outcome with a real check such as a test run, not with the model's own report. A small
+local model will not solve every task.
+
+A person can still join in. Interactive agents in herdr panes and loom workers use the same bus, so an agent you are
+watching can hand a task to a worker and read its answer later.
 
 ## Try it on Colab
 
@@ -259,9 +279,10 @@ cd /content/agent-team && ~/.local/bin/herdr
 
 ## What runs where
 
-- **herdr** holds the agents a person watches: builder, reviewer, anything that may ask for approval.
-- **loom** workers run headless on the bus, as many as the machine allows.
-- **nexus-lite** carries every message between them, and the bridge turns a waiting message into a nudge for an idle agent.
+- **herdr** is for the agents a person watches: builder, reviewer, anything that may ask for approval.
+- **loom** is for the agents nobody watches: headless workers on local or hosted models, as many as the machine allows.
+- **nexus-lite** carries the messages between all of them and keeps the record. The bridge turns a waiting message into a
+  nudge for an idle agent.
 
 The pieces stay replaceable. A different terminal workspace only needs its own small bridge, and a different worker
 only needs to read and write bus files. None of the three needs a server, account or cloud service of its own.
