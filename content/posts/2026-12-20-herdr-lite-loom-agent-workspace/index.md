@@ -34,7 +34,7 @@ public releases: **[herdr](https://github.com/herdrdev/herdr) 0.9.5**,
 **[nexus-lite](/nexus-lite/) v0.7.0** and **[loom](/loom/) v0.7.0**.
 
 In short: herdr is the screen a person watches, nexus-lite is the mailbox and the record between agents, and loom is the
-autonomous agent that works without a screen, on a local model if you want.
+autonomous agent that works without a screen, on a local model or a hosted model API.
 
 To try it without installing anything, open the notebook in Colab. It runs two Antigravity CLI agents as a small
 builder/reviewer team in herdr panes:
@@ -59,10 +59,11 @@ and watch them yourself, herdr alone may be enough. nexus-lite and loom matter m
 more agents, or runs with nobody watching:
 
 - **Messages wait.** Text typed into a terminal is easy to miss. A bus message is a file: a worker that is switched off
-  finds it when it starts, and a worker that dies in the middle of a task gets the same message again.
+  finds it when it starts. If a command run by `nexus-lite agent run` is killed in the middle of a task, the next run
+  gets the same message again.
 - **A shared folder is enough.** A container, a virtual machine or a Colab notebook joins the same bus without a server.
 - **Agents can run on their own.** A loom worker needs no terminal. It takes work from the bus, uses a local model
-  through Ollama, stops at its limits and sends back a result.
+  through Ollama or a hosted API (Anthropic, OpenAI, Gemini), stops at its limits and sends back a result.
 
 Research workflows add their own questions: whether a long run can be resumed, who checked the result, and where the
 data went.
@@ -230,7 +231,7 @@ The full script: [herdr_bus_bridge.py](herdr_bus_bridge.py) (also in the nexus-l
 We keep one rule around it: **the bridge is the only thing that types into an agent's pane.** Agents never drive each
 other's terminals; they talk on the bus.
 
-## 5. Autonomous agents without a terminal: loom on a local model
+## 5. Autonomous agents without a terminal: loom workers
 
 Not every agent needs a pane. For work that nobody has to watch (a test fix, a feature-extraction run, a literature
 summary), start a loom worker on the same bus:
@@ -251,8 +252,14 @@ with LoomAdapter().serve("/abs/path/to/bus", "worker1", provider="ollama", max_t
     loop.stop("done")
 ```
 
-The worker reads its inbox, runs one turn within its budgets, answers with a `loom.result` and leaves a trace. With
-Ollama on the same machine, the model runs there too; add `--phi` and loom refuses any non-local provider.
+The worker reads its inbox, runs one turn within its budgets, answers with a `loom.result` and leaves a trace.
+
+The model is your choice per worker. The commands above use Ollama; `--provider anthropic`, `openai` or `gemini` with the
+matching API key uses a hosted model instead, and nothing else in the setup changes. The `openai` provider also works
+with any OpenAI-compatible server, such as your own vLLM. One team can mix them, for example a
+local model for many small tasks and a hosted one for the review. `--fallback-model PROVIDER:MODEL` names a model to
+switch to when the first provider is down. For sensitive data, run Ollama on the same machine and add `--phi`: loom
+then refuses any non-local provider.
 
 Start a second worker under another name and the two can share the work, for example one fixes and one reviews. loom
 does not decide who does what: each worker handles its own messages, and a short script of yours passes the result of
