@@ -1,6 +1,7 @@
 ---
-title: "A Terminal Workspace for a Team of Coding Agents: herdr + nexus-lite + loom"
+title: "A Terminal Workspace for a Team of AI Agents: herdr + nexus-lite + loom"
 date: "2026-12-20T21:00:00.000-05:00"
+lastmod: "2026-12-24T23:00:00.000-05:00"
 categories:
   - "open-source"
   - "ai"
@@ -10,12 +11,12 @@ tags:
   - "Loom"
   - "herdr"
   - "Multi-Agent"
-  - "Coding Agents"
+  - "AI Agents"
   - "Ollama"
-description: "How we run several CLI coding agents side by side in the herdr TUI (terminal workspace), nexus-lite v0.7.0 (file bus) and loom v0.7.0 (bounded worker), plus a small bridge that wakes idle agents and a Colab notebook to try it."
+description: "How to run a team of CLI AI agents, for research work as well as code, with the herdr TUI (terminal workspace), nexus-lite v0.7.0 (file bus) and loom v0.7.0 (bounded worker), plus a small bridge that wakes idle agents and a Colab notebook to try it."
 ---
 
-Running one coding agent in one terminal is easy. Running a small team of them, such as a builder, a reviewer from a
+Running one AI agent in one terminal is easy. Running a small team of them, such as a builder, a reviewer from a
 different model family and a few unattended workers, raises three practical questions:
 
 1. **Where do the agents live?** A terminal window that closes takes its agent with it.
@@ -24,7 +25,11 @@ different model family and a few unattended workers, raises three practical ques
 3. **Who wakes an idle agent?** A message can wait in an inbox for hours if the agent that should read it is sitting at
    its prompt.
 
-We answer these with three small open-source pieces, each doing one job. This post shows the setup with the current
+These questions are the same whether the team is fixing a bug, extracting radiomics features or checking a manuscript.
+Command-line agents such as Claude Code are often introduced as coding tools, but what they do is read files, run
+commands and write results, and much of research work has that shape.
+
+We answer them with three small open-source pieces, each doing one job. This post shows the setup with the current
 public releases: **[herdr](https://github.com/herdrdev/herdr) 0.9.5**,
 **[nexus-lite](/nexus-lite/) v0.7.0** and **[loom](/loom/) v0.7.0**.
 
@@ -43,6 +48,21 @@ builder/reviewer team in herdr panes:
 
 The **policy** (who works on what, who reviews whom, when to stop) sits above all three, and it is yours to write. We
 keep it out of the tools on purpose: the same primitives serve a two-agent review loop and a large unattended sweep.
+
+## Not only for code
+
+Nothing in the three layers is specific to software development. A bus message is text plus pointers to files, a loom
+task is a prompt with a budget and an allowed command list, and a herdr pane holds any terminal agent. The setup below
+uses a code review because it is short to show. The same roles carry over to other work:
+
+| Work | Builder | Reviewer | Unattended loom workers |
+| :--- | :--- | :--- | :--- |
+| Software | Writes the patch | Reviews the diff | Run and fix tests |
+| Radiomics study | Writes the extraction and analysis plan | Checks cohort, parameters and data leakage | Run extraction case by case |
+| Literature review | Drafts the synthesis | Checks each claim against its source | Summarize one paper each |
+| Manuscript | Revises the text | Checks numbers against the result tables | Check references and formatting |
+
+These are role sketches, not benchmarks. A person still approves the plan and reads the result.
 
 ## 1. Install
 

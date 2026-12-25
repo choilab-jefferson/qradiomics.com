@@ -31,7 +31,7 @@ aliases:
   - /2026/11/01/introducing-loom/
   - /projects/loom/
   - /posts/2026-11-01-introducing-loom/
-description: "loom v0.7.0 is a zero-dependency Go CLI that runs one budgeted, sandboxed, traced coding agent per task with PHI-safe local model enforcement."
+description: "loom v0.7.0 is a zero-dependency Go CLI that runs one budgeted, sandboxed, traced AI agent per task with PHI-safe local model enforcement."
 schema: "software"
 doi: "https://doi.org/10.5281/zenodo.24734832"
 schemaCategory: "DeveloperApplication"
