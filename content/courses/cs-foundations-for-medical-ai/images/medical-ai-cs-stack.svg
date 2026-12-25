@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" aria-label="CS Foundations Stack for Medical AI">
+  <style>
+    .bg { fill: #0f172a; rx: 12; }
+    .layer-top { fill: #1e293b; stroke: #f39800; stroke-width: 1.8; rx: 9; }
+    .layer { fill: #1e293b; stroke: #334155; stroke-width: 1.4; rx: 9; }
+    .chip { fill: #0f172a; stroke: #475569; stroke-width: 1.1; rx: 6; }
+    .chip-accent { fill: #332106; stroke: #f39800; stroke-width: 1.5; rx: 6; }
+    .eyebrow { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f59e0b; letter-spacing: 0.08em; }
+    .eyebrow-dim { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; letter-spacing: 0.08em; }
+    .title { font: 700 11.2px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; text-anchor: middle; }
+    .title-accent { font: 700 11.2px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #fde68a; text-anchor: middle; }
+    .sub { font: 400 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; text-anchor: middle; }
+    .arrow { stroke: #64748b; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="820" height="340"/>
+
+  <!-- Top Layer: Clinical AI & Research -->
+  <rect class="layer-top" x="24" y="18" width="772" height="66"/>
+  <text class="eyebrow" x="40" y="37">CLINICAL AI &amp; RESEARCH</text>
+  <rect class="chip" x="40" y="45" width="234" height="30"/>
+  <text class="title" x="157" y="64">Medical Imaging (medimage)</text>
+  <rect class="chip" x="293" y="45" width="234" height="30"/>
+  <text class="title" x="410" y="64">Radiomics (qradiomics)</text>
+  <rect class="chip" x="546" y="45" width="234" height="30"/>
+  <text class="title" x="663" y="64">AI in Radiation Oncology</text>
+
+  <line class="arrow" x1="410" y1="98" x2="410" y2="86"/>
+
+  <!-- Layer 3: Domain Bridges -->
+  <rect class="layer" x="24" y="100" width="772" height="66"/>
+  <text class="eyebrow-dim" x="40" y="119">LAYER 3: DOMAIN BRIDGES</text>
+  <rect class="chip-accent" x="40" y="127" width="252" height="30"/>
+  <text class="title-accent" x="166" y="146">Image Processing &amp; Computer Vision</text>
+  <rect class="chip" x="304" y="127" width="124" height="30"/>
+  <text class="title" x="366" y="146">3D Geometry</text>
+  <rect class="chip" x="440" y="127" width="188" height="30"/>
+  <text class="title" x="534" y="146">Optimization &amp; Statistics</text>
+  <rect class="chip" x="640" y="127" width="140" height="30"/>
+  <text class="title" x="710" y="146">Clinical HCI</text>
+
+  <line class="arrow" x1="410" y1="180" x2="410" y2="168"/>
+
+  <!-- Layer 2: Data, Languages & Engineering -->
+  <rect class="layer" x="24" y="182" width="772" height="66"/>
+  <text class="eyebrow-dim" x="40" y="201">LAYER 2: DATA, LANGUAGES &amp; ENGINEERING</text>
+  <rect class="chip" x="40" y="209" width="152" height="30"/>
+  <text class="title" x="116" y="228">Database Systems</text>
+  <rect class="chip" x="204" y="209" width="252" height="30"/>
+  <text class="title" x="330" y="228">Programming Languages &amp; Compilers</text>
+  <rect class="chip" x="468" y="209" width="166" height="30"/>
+  <text class="title" x="551" y="228">Software Engineering</text>
+  <rect class="chip" x="646" y="209" width="134" height="30"/>
+  <text class="title" x="713" y="228">Security &amp; Privacy</text>
+
+  <line class="arrow" x1="410" y1="262" x2="410" y2="250"/>
+
+  <!-- Layer 1: Hardware & OS -->
+  <rect class="layer" x="24" y="264" width="772" height="62"/>
+  <text class="eyebrow-dim" x="40" y="283">LAYER 1: HARDWARE &amp; OPERATING SYSTEMS</text>
+  <rect class="chip" x="40" y="290" width="290" height="28"/>
+  <text class="title" x="185" y="308">Computer Architecture (CPU / GPU / VRAM)</text>
+  <rect class="chip" x="344" y="290" width="296" height="28"/>
+  <text class="title" x="492" y="308">Operating Systems (VM, I/O, Containers)</text>
+  <rect class="chip" x="654" y="290" width="126" height="28"/>
+  <text class="sub" x="717" y="308">+ Concurrency (C06)</text>
+</svg>

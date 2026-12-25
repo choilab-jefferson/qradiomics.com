@@ -1,7 +1,7 @@
 ---
 title: "Open Computer Science Courses"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T17:25:00.000-05:00"
+lastmod: "2026-12-25T18:20:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -122,6 +122,17 @@ These courses provide a **conceptual map** rather than every low-level detail:
       <span class="mi-chapter-title">Introduction to Deep Learning</span>
       <span class="mi-chapter-hook">NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, regularization, and Transformers, GPT &amp; LLMs. (3 modules · 8 labs)</span>
       <span class="mi-chapter-cta">View Course</span>
+    </a>
+  </div>
+</div>
+<div class="mi-part">
+  <div class="mi-part-eyebrow">Companion Guide</div>
+  <div class="mi-chapter-grid">
+    <a class="mi-chapter" href="/courses/cs-foundations-for-medical-ai/">
+      <span class="mi-chapter-num">COMPANION</span>
+      <span class="mi-chapter-title">CS Foundations Companion for Medical AI</span>
+      <span class="mi-chapter-hook">Conceptual map of Image Processing &amp; CV, Architecture, OS, Databases, Programming Languages, Software Engineering, Security, and Clinical HCI.</span>
+      <span class="mi-chapter-cta">View Guide</span>
     </a>
   </div>
 </div>
