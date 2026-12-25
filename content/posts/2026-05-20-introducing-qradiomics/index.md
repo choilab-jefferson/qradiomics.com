@@ -92,7 +92,7 @@ The LUNGx external validation result (AUC 0.756) matches the published number ex
 - **`qr workflow plan / show / run`**: declarative JSON/YAML workflow plans executed via **`inline`** (default), packaged **Nextflow** (`qr workflow run plan.json --executor nextflow`, `QR_PRE -> QR_CASE -> QR_PAIR -> QR_POST` with `-resume` and `--profile local|slurm`), or Prefect
 - **`qr anonymize`**: strip PHI from DICOM trees (PS3.15 Annex E)
 - **`qradiomics.shape` & `qradiomics.deep`**: Python re-implementations of the Choi 2014 AHSN nodule detector, Choi 2021 conformal cMCF spiculation quantifier (`spic_a`, `spic_b`, `roundness`, `Na`/`Nl`/`s1`/`s2`), 3D solid-core remodeling (`solid_remodeling`), longitudinal contour-set geometry (`contour_set`), and CT-FM small-ROI compartment pooling & subspace denoising (`qradiomics.deep`, `qradiomics.atomic.denoise_subspace`)
-- **Agent-Ready Ecosystem**: Ships with a first-class Antigravity / Claude Code skill (`.claude/skills/qradiomics/`) and integrates directly with **[nexus-lite](/nexus-lite/)** (`v0.6.0` on [PyPI](https://pypi.org/project/nexus-lite/), with 7 Google Colab notebooks) and **[loom](/loom/)** (`v0.7.0` sandboxed single-agent & `loom serve` loop-mode leaf CLI)
+- **Agent-Ready Ecosystem**: Ships with a first-class Antigravity / Claude Code skill (`.claude/skills/qradiomics/`) and integrates directly with **[nexus-lite](/nexus-lite/)** (`v0.7.0` on [PyPI](https://pypi.org/project/nexus-lite/), with 7 Google Colab notebooks) and **[loom](/loom/)** (`v0.7.0` sandboxed single-agent & `loom serve` loop-mode leaf CLI)
 
 ## Validated on four public cohorts
 

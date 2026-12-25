@@ -54,7 +54,7 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s radiation oncology AI
 - **Functional Imaging (4DCT Ventilation):** Repurposes routine scans to map lung function without an extra procedure.
 - **Cardiotoxicity (RTOG 0617 lesson):** Routine CT calcium scoring and cardiac FDG-PET uptake help study why higher dose escalation can worsen outcomes.
 
-## Research Topics Covered Across Editions (2018 to 2026)
+## Research Topics Covered Across Editions
 
 | Topic | Core Focus |
 |---|---|

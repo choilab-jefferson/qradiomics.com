@@ -38,7 +38,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter02_Tensors_and_Autograd.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 2</span>
       <span class="mi-chapter-title">PyTorch Tensors &amp; Autograd</span>
-      <span class="mi-chapter-hook">GPU detection &amp; `.backward()`</span>
+      <span class="mi-chapter-hook">GPU detection &amp; <code>.backward()</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter03_Linear_Regression_GD.ipynb" target="_blank" rel="noopener">
@@ -62,7 +62,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter05_CNN_Image_Classification.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 2 · 2</span>
       <span class="mi-chapter-title">CNNs &amp; Training Loop</span>
-      <span class="mi-chapter-hook">`nn.Module` CNN &amp; 15-epoch synthetic fit</span>
+      <span class="mi-chapter-hook"><code>nn.Module</code> CNN &amp; 15-epoch synthetic fit</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
@@ -80,7 +80,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter07_Regularization_and_Checkpointing.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 3 · 2</span>
       <span class="mi-chapter-title">Regularization &amp; Checkpointing</span>
-      <span class="mi-chapter-hook">BatchNorm, Dropout, weight decay, `state_dict`</span>
+      <span class="mi-chapter-hook">BatchNorm, Dropout, weight decay, <code>state_dict</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter08_Transformers_GPT_and_LLMs.ipynb" target="_blank" rel="noopener">
@@ -157,7 +157,7 @@ Switch `model.eval()` before validation so BatchNorm uses running stats and Drop
 
 - **Tokens &amp; Embeddings:** NLP splits text into tokens, maps them to IDs, and adds positional information.
 - **Scaled Dot-Product Self-Attention:** $\text{softmax}(QK^T / \sqrt{d_k})V$ lets each token weigh relevant context across the sequence.
-- **Causal Masking (GPT):** Masking future tokens ensures each position predicts only the next token.
+- **Causal Masking (GPT):** Masking future tokens means each position attends only to itself and earlier tokens, so the model learns to predict the next one.
 - **From GPT to LLMs:** Pretraining learns broad patterns, instruction tuning aligns responses, and verification catches hallucinations.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter08_Transformers_GPT_and_LLMs.ipynb)

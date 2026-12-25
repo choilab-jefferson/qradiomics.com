@@ -18,7 +18,7 @@ Image processing tools and [ruffus](http://www.ruffus.org.uk/) based pipeline fo
 - First release 0.1 with OSX binary  
     [https://github.com/taznux/radiomics-tools/releases/tag/release/0.1](https://github.com/taznux/radiomics-tools/releases/tag/release/0.1)
 - Test dataset - 
-    [https://wiki.cancerimagingarchive.net/display/Public/SPIE-AAPM+Lung+CT+Challenge](https://wiki.cancerimagingarchive.net/display/Public/SPIE-AAPM+Lung+CT+Challenge)
+    [https://www.cancerimagingarchive.net/collection/spie-aapm-lung-ct-challenge/](https://www.cancerimagingarchive.net/collection/spie-aapm-lung-ct-challenge/)
 
 Publications
 

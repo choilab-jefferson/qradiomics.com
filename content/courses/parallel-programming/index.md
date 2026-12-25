@@ -38,13 +38,13 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter02_Threading_and_Synchronization.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 2</span>
       <span class="mi-chapter-title">Threading &amp; Locks</span>
-      <span class="mi-chapter-hook">`SafeCounter`, `Lock`, thread-safe `Queue`</span>
+      <span class="mi-chapter-hook"><code>SafeCounter</code>, <code>Lock</code>, thread-safe <code>Queue</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter03_Concurrent_IO_and_Futures.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 3</span>
       <span class="mi-chapter-title">Concurrent I/O &amp; Futures</span>
-      <span class="mi-chapter-hook">`ThreadPoolExecutor` speedup &amp; timeouts</span>
+      <span class="mi-chapter-hook"><code>ThreadPoolExecutor</code> speedup &amp; timeouts</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter06_Deadlocks_and_Semaphores.ipynb" target="_blank" rel="noopener">
@@ -62,7 +62,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter04_Multiprocessing_and_IPC.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 2 · 1</span>
       <span class="mi-chapter-title">Multiprocessing &amp; IPC</span>
-      <span class="mi-chapter-hook">CPU-bound `multiprocessing.Pool` bypassing GIL</span>
+      <span class="mi-chapter-hook">CPU-bound <code>multiprocessing.Pool</code> bypassing GIL</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter08_Parallel_Merge_Sort_and_Pipeline.ipynb" target="_blank" rel="noopener">
@@ -79,8 +79,8 @@ math: true
   <div class="mi-chapter-grid">
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter05_Async_Programming.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 3 · 1</span>
-      <span class="mi-chapter-title">Async Programming (`asyncio`)</span>
-      <span class="mi-chapter-hook">Coroutines, `async`/`await`, `asyncio.gather`</span>
+      <span class="mi-chapter-title">Async Programming (<code>asyncio</code>)</span>
+      <span class="mi-chapter-hook">Coroutines, <code>async</code>/<code>await</code>, <code>asyncio.gather</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter07_MapReduce_Pattern.ipynb" target="_blank" rel="noopener">

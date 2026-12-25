@@ -50,7 +50,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter04_Sets_and_Maps.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 4</span>
       <span class="mi-chapter-title">Sets, Maps &amp; Frequency Tables</span>
-      <span class="mi-chapter-hook">`Counter`, hash lookup, $O(n)$ Two-Sum</span>
+      <span class="mi-chapter-hook"><code>Counter</code>, hash lookup, $O(n)$ Two-Sum</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>

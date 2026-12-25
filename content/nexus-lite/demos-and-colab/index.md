@@ -1,7 +1,7 @@
 ---
 title: "nexus-lite Demos, the loom IBSI Benchmark and the Seven Colab Notebooks"
 date: "2026-11-28T08:15:00.000-05:00"
-lastmod: "2026-11-28T08:15:00.000-05:00"
+lastmod: "2026-12-24T21:00:00.000-05:00"
 categories:
   - "news"
   - "research"
@@ -21,7 +21,7 @@ aliases:
   - /posts/2026-11-28-nexus-lite-demos-and-colab/
 ---
 
-Part of the **[nexus-lite](/nexus-lite/)** documentation. It collects the imaging demos that ship with the project, the loom IBSI benchmark with its caveats, and the seven Google Colab notebooks with the local-swarm and remote-compute examples.
+Part of the **[nexus-lite](/nexus-lite/)** documentation. It collects the imaging demos that ship with the project, the loom IBSI benchmark with its caveats, and the eight Google Colab notebooks with the local-swarm and remote-compute examples.
 
 ## What exists today
 
@@ -69,7 +69,7 @@ The Lung1 audit contrasts a leaked survival column (AUC 1.000) with leak-free cr
 `nexus_lite.demos.loom_multi_agent` compares an orchestrator, workers and a reviewer against a single-agent baseline on three IBSI-style tasks with 93 hidden tests. The task tables are in the [loom post](/loom/reference/#three-ibsi-radiomics-verification-suites). Two honest notes:
 
 - `python examples/loom_radiomics.py --providers mock` is an **offline scripted run**. loom's mock provider cannot call tools, so scripted in-process agents write the files and loom is never called. It checks the harness, not a model.
-- The **live-provider path is currently broken** with loom v0.5.0: `loom_multi_agent.py` line 230 passes `--no-stm`, a flag loom removed in v0.2.3 (loom answers `flag provided but not defined: -no-stm`; present in the 0.5.0 wheel too). The documented real runs used loom v0.2.0. Do not rely on it until upstream fixes it.
+- The **live-provider path** failed in releases before `v0.5.2`, because the demo passed a `--no-stm` flag that loom had removed. `v0.5.2` dropped the flag and added a test against the real `loom run --help`. The documented real runs used loom v0.2.0 and have not been repeated on a current release.
 
 ## Colab, local LLM swarms and remote compute
 
@@ -80,7 +80,7 @@ Eight notebooks ship in [`notebooks/`](https://github.com/choilab-jefferson/nexu
 | [1. Core primitives](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/nexus_lite_colab_demo.ipynb) | Free Colab | PTYs, Drive credential sync, bus pointers, swarms, pipelines, `interact`, `cooperate`, loom cell |
 | [2. QRadiomics + MedImage](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/qradiomics_medimage_colab_demo.ipynb) | Free Colab | The imaging demos above |
 | [3. Kernel primitives](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/kernel_primitives_colab.ipynb) | Free Colab | Memory tiers, bus cursors, ballots, ledgers, PHI redaction, remote compute |
-| [4. loom + IBSI suite](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/loom_multi_agent_colab.ipynb) | Free Colab | Installer, team vs baseline, failure injection (see the live-path caveat above) |
+| [4. loom + IBSI suite](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/loom_multi_agent_colab.ipynb) | Free Colab | Installer, team vs baseline, failure injection (see the live-provider note above) |
 | [5. Local swarm, T4](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_t4.ipynb) | T4 GPU | One 4-bit `gemma4:12b`, a 3-agent swarm and a 3-stage pipeline |
 | [6. Local swarm, A100](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_a100_pro.ipynb) | A100 (Pro) | `qwen3.8:27b` and `gemma4:12b` resident together for cross-family review |
 | [7. Tiny 6-agent swarm](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/local_llm_swarm_colab_tiny.ipynb) | T4 or CPU | `lfm3:1.7b` and `gemma4:e2b`, six specialists in parallel |

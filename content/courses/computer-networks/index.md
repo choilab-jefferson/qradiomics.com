@@ -38,7 +38,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/computer-networks/blob/main/Chapter02_IP_Addressing_and_Subnetting.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 2</span>
       <span class="mi-chapter-title">IPv4 &amp; CIDR Subnetting</span>
-      <span class="mi-chapter-hook">`ipaddress` module, splitting `/24` into `/26`</span>
+      <span class="mi-chapter-hook"><code>ipaddress</code> module, splitting <code>/24</code> into <code>/26</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
@@ -56,7 +56,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/computer-networks/blob/main/Chapter04_Socket_Programming_Loopback.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 2 · 2</span>
       <span class="mi-chapter-title">Loopback Socket Echo</span>
-      <span class="mi-chapter-hook">Real offline TCP server/client on `127.0.0.1`</span>
+      <span class="mi-chapter-hook">Real offline TCP server/client on <code>127.0.0.1</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
@@ -86,7 +86,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/computer-networks/blob/main/Chapter07_Congestion_Control_AIMD.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 4 · 1</span>
       <span class="mi-chapter-title">Congestion Control (AIMD)</span>
-      <span class="mi-chapter-hook">TCP slow start &amp; sawtooth `cwnd` plot</span>
+      <span class="mi-chapter-hook">TCP slow start &amp; sawtooth <code>cwnd</code> plot</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/computer-networks/blob/main/Chapter08_Message_Authentication_HMAC.ipynb" target="_blank" rel="noopener">

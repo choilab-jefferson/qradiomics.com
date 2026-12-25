@@ -19,6 +19,6 @@ QuaLIA (Quantitative Lung Image Analysis)
 
 ![QuaLIA CAD](images/untitled.png)
 
-**[QuaLIA CAD](https://github.com/QuaLIACAD/qualia)** [Download Source code](https://github.com/QuaLIACAD/qualia/archive/master.zip)   [Download Binary](https://docs.google.com/uc?export=download&confirm=5MsF&id=0BwUtEL5FMGdzOGtDeU9nWGVGQVU)
+**[QuaLIA CAD](https://github.com/QuaLIACAD/qualia)** [Download Source code](https://github.com/QuaLIACAD/qualia/archive/master.zip)
 
 {{< youtube uEPYpfTG5uw >}}
