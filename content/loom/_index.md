@@ -209,6 +209,7 @@ The code for making loom a bus member from nexus-lite (an adapter and a command 
 - **[Building a harness on loom](/loom/harness-integration/):** task JSON, `TaskResult`, exit codes, trace events, capabilities, the file-bus host and a complete Python loop.
 - **[loom v0.7.0 reference](/loom/reference/):** provider and flag tables, what changed in `v0.5.0–v0.7.0`, and the three IBSI verification suites (93 hidden tests).
 - **[nexus-lite and loom in context](/nexus-lite/in-context/):** similar projects and a three-runtime comparison (loom, pi, mini-swe-agent).
+- **[Terminal workspace walkthrough (`herdr + nexus-lite + loom`)](/posts/2026-12-20-herdr-lite-loom-agent-workspace/):** end-to-end setup with `herdr` panes, a wake-up bridge, `loom serve` workers, and a live Colab notebook.
 
 For full PET SUV standardization see **[qradiomics](/qradiomics/)** `v0.9.11` (`qradiomics.io.dicom.pet_suv`).
 

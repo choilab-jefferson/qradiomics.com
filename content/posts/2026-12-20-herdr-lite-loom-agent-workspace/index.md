@@ -12,8 +12,15 @@ tags:
   - "herdr"
   - "Multi-Agent"
   - "AI Agents"
+  - "CLI Agents"
   - "Ollama"
-description: "How to run a team of CLI AI agents, for research work as well as code, with the herdr TUI (terminal workspace), nexus-lite v0.7.0 (file bus) and loom v0.7.0 (bounded worker), plus a small bridge that wakes idle agents and a Colab notebook to try it."
+  - "Google Colab"
+cover:
+  image: "images/05-done.png"
+  alt: "herdr terminal workspace running builder and reviewer AI agents communicating over the nexus-lite file bus"
+  relative: true
+  hiddenInSingle: true
+description: "Run a team of CLI AI agents for code and research with herdr (TUI), nexus-lite v0.7.0 (file bus), loom v0.7.0 (worker), a wake bridge and Colab."
 ---
 
 Running one AI agent in one terminal is easy. Running a small team of them, such as a builder, a reviewer from a
