@@ -32,7 +32,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter01_Foundations_and_Generics.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 1</span>
       <span class="mi-chapter-title">Foundations &amp; Generics</span>
-      <span class="mi-chapter-hook">ADTs, `Generic[T]`, custom iterators</span>
+      <span class="mi-chapter-hook">ADTs, <code>Generic[T]</code>, custom iterators</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter02_Recursion_and_Complexity.ipynb" target="_blank" rel="noopener">
@@ -50,13 +50,13 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter03_Linear_Data_Structures.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 2 · 1</span>
       <span class="mi-chapter-title">Linear Data Structures</span>
-      <span class="mi-chapter-hook">Singly linked list, bracket stack, FIFO `deque`</span>
+      <span class="mi-chapter-hook">Singly linked list, bracket stack, FIFO <code>deque</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter05_HashTables_BST_Heaps.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 2 · 2</span>
       <span class="mi-chapter-title">Hash Tables, BST &amp; Heaps</span>
-      <span class="mi-chapter-hook">Separate chaining, BST in-order, `heapq`</span>
+      <span class="mi-chapter-hook">Separate chaining, BST in-order, <code>heapq</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
@@ -175,7 +175,7 @@ Sorting edges and merging distinct components via Union-Find (path compression +
 
 #### Complexity Classes (P vs. NP)
 
-Problems in P are solvable in polynomial time; NP solutions are verifiable in polynomial time. Exact TSP explores $(n-1)!$ tours, motivating polynomial heuristics.
+Problems in P are solvable in polynomial time; NP solutions are verifiable in polynomial time. Brute-force TSP checks $(n-1)!$ tours, motivating polynomial heuristics.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter09_Complexity_Classes.ipynb)
 

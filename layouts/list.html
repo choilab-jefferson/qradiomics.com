@@ -51,6 +51,8 @@
 </div>
 {{- end }}
 
+{{- /* hideChildList: the section page links its children itself (e.g. /courses/). */ -}}
+{{- if not .Params.hideChildList }}
 {{- $pages := union .RegularPages .Sections }}
 
 {{- if .IsHome }}
@@ -127,6 +129,8 @@
   </nav>
 </footer>
 {{- end }}
+
+{{- end }}{{/* end hideChildList */}}
 
 {{- end }}{{/* end profileMode */}}
 

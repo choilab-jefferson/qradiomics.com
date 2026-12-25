@@ -38,7 +38,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter02_Logic_and_Proofs.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 2</span>
       <span class="mi-chapter-title">Logic &amp; Proofs</span>
-      <span class="mi-chapter-hook">Truth tables, De Morgan, inference rules, quantifiers, `sympy`</span>
+      <span class="mi-chapter-hook">Truth tables, De Morgan, inference rules, quantifiers, <code>sympy</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter03_Set_Theory.ipynb" target="_blank" rel="noopener">
@@ -86,7 +86,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter06_Regular_Expressions.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 4 · 1</span>
       <span class="mi-chapter-title">Regular Expressions</span>
-      <span class="mi-chapter-hook">Character classes, digits/words, quantifiers with `re`</span>
+      <span class="mi-chapter-hook">Character classes, digits/words, quantifiers with <code>re</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter07_Relations_and_Directed_Graphs.ipynb" target="_blank" rel="noopener">
@@ -147,7 +147,7 @@ The Euclidean algorithm computes $\gcd(a,b)$ in $O(\log(\min(a,b)))$ steps. Exte
 
 #### Combinatorics &amp; Probability
 
-Permutations count ordered picks $P(n,k) = \frac{n!}{(n-k)!}$; combinations count unordered subsets $\binom{n}{k} = \frac{n!}{k!(n-k)!}$. Inclusion–Exclusion satisfies $|A \cup B| = |A| + |B| - |A \cap B|$. By $k = 23$, shared-birthday probability exceeds $50\%$.
+Permutations count ordered picks $P(n,k) = \frac{n!}{(n-k)!}$; combinations count unordered subsets $\binom{n}{k} = \frac{n!}{k!(n-k)!}$. Inclusion–Exclusion satisfies $|A \cup B| = |A| + |B| - |A \cap B|$. By $k = 23$, shared-birthday probability exceeds 50%.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter09_Combinatorics_and_Probability.ipynb)
 

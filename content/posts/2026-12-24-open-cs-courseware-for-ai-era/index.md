@@ -17,6 +17,8 @@ tags:
 description: "CHOI Lab opens 8 CS courses (66 Colab labs), 2 Special Lectures on AI and Quantum Computing in radiation oncology, and web lecture notes as a conceptual foundation for medical AI research and working with AI."
 ---
 
+Today we are sharing **[Open Computer Science Courses](/courses/)**, which brings together **8 CS courses (66 Google Colab labs)**, **2 Special Lectures (4 Colab labs)** on AI and Quantum Computing in radiation oncology, and matching web lecture notes maintained by [Wookjin Choi, Ph.D.](/profile/).
+
 These materials are **not** designed to cover every low-level detail of computer science.
 
 Instead, they provide a **conceptual and structural map** across core CS topics. The goal is to build a foundation for **medical AI research** and help learners **work effectively alongside AI**.
@@ -24,8 +26,6 @@ Instead, they provide a **conceptual and structural map** across core CS topics.
 - **Big-picture map over exhaustive detail:** Understand what core building blocks exist and how they fit together.
 - **Foundation for medical AI research:** Connect programming, data structures, algorithms, systems, and ML/DL directly to imaging and clinical workflows.
 - **Working effectively with AI:** Frame problems clearly, audit AI-generated code, spot subtle failure modes, and verify research outputs.
-
-Today we are sharing **[Open Computer Science Courses](/courses/)**, which brings together **8 CS courses (66 Google Colab labs)**, **2 Special Lectures (4 Colab labs)** on AI and Quantum Computing in radiation oncology, and matching web lecture notes maintained by [Wookjin Choi, Ph.D.](/profile/).
 
 <div class="q-actions">
   <a class="q-btn q-btn--primary" href="/courses/">Browse All Courses</a>

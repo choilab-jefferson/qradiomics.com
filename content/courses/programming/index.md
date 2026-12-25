@@ -32,19 +32,19 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter01_Variables_and_Expressions.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 1</span>
       <span class="mi-chapter-title">Variables &amp; Expressions</span>
-      <span class="mi-chapter-hook">Types (`int`/`float`/`str`/`bool`), arithmetic, f-strings, unit conversion</span>
+      <span class="mi-chapter-hook">Types (<code>int</code>/<code>float</code>/<code>str</code>/<code>bool</code>), arithmetic, f-strings, unit conversion</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter02_Conditionals_and_Boolean_Logic.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 2</span>
       <span class="mi-chapter-title">Conditionals &amp; Boolean Logic</span>
-      <span class="mi-chapter-hook">`if`/`elif`/`else`, boolean operators, leap-year &amp; grade rules</span>
+      <span class="mi-chapter-hook"><code>if</code>/<code>elif</code>/<code>else</code>, boolean operators, leap-year &amp; grade rules</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter03_Loops_and_Iteration.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 3</span>
       <span class="mi-chapter-title">Loops &amp; Iteration</span>
-      <span class="mi-chapter-hook">`for`/`while`, accumulators, FizzBuzz, Collatz sequence</span>
+      <span class="mi-chapter-hook"><code>for</code>/<code>while</code>, accumulators, FizzBuzz, Collatz sequence</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>
@@ -74,13 +74,13 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter06_File_IO_and_Exceptions.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 3 · 1</span>
       <span class="mi-chapter-title">File I/O &amp; Exceptions</span>
-      <span class="mi-chapter-hook">`with open()`, `csv.DictReader`, `try`/`except`</span>
+      <span class="mi-chapter-hook"><code>with open()</code>, <code>csv.DictReader</code>, <code>try</code>/<code>except</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter07_Intro_OOP.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 3 · 2</span>
       <span class="mi-chapter-title">Introduction to OOP</span>
-      <span class="mi-chapter-hook">Classes, `__init__`, instance attributes, methods</span>
+      <span class="mi-chapter-hook">Classes, <code>__init__</code>, instance attributes, methods</span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
   </div>

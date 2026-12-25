@@ -1,7 +1,7 @@
 ---
 title: "nexus-lite: Colab-Ready Multi-Agent Orchestration"
 date: "2026-10-28T19:00:00.000-04:00"
-lastmod: "2026-12-01T21:00:00.000-05:00"
+lastmod: "2026-12-24T21:00:00.000-05:00"
 math: true
 categories:
   - "news"
@@ -27,7 +27,7 @@ cover:
 aliases:
   - /2026/10/28/introducing-nexus-lite/
   - /posts/2026-10-28-introducing-nexus-lite/
-description: "nexus-lite v0.6.0 is a zero-dependency Python kernel for multi-agent CLI workflows on a file bus, with Colab notebooks for qradiomics and medimage."
+description: "nexus-lite v0.7.0 is a zero-dependency Python kernel for multi-agent CLI workflows on a file bus, with Colab notebooks for qradiomics and medimage."
 schema: "software"
 doi: "https://doi.org/10.5281/zenodo.24735437"
 schemaOS: "Linux, macOS"
@@ -36,7 +36,7 @@ schemaFeatures: "Standard-library Python kernel with zero dependencies, file-bas
 layout: "project"
 project:
   name: "nexus-lite"
-  version: "0.6.0"
+  version: "0.7.0"
   source: "pypi"
   live_id: "nexus-lite"
   tagline: "A standard-library Python kernel that lets command-line AI agents share one message bus made of plain files."
@@ -102,7 +102,7 @@ project:
       d: "A sourced comparison with similar projects, and what nexus-lite does not do."
 ---
 
-**[nexus-lite](https://github.com/choilab-jefferson/nexus.lite)** (`v0.6.0`, MIT, [PyPI](https://pypi.org/project/nexus-lite/)) is a Python standard-library kernel (`dependencies = []`) that coordinates CLI agents as processes. It gives them a shared message bus made of plain files, wake-up signals, detached jobs with a step ledger, voting done by code, and a wiki. The agents it drives are the ones you already use: Antigravity (`agy`), OpenCode, Claude Code, local Ollama models, and our sandboxed single-agent CLI **[loom](/loom/)**. It is built for labs that run imaging workflows with **[qradiomics](/qradiomics/)** (`qr`) and **[medimage](/medimage/)** in notebooks, on workstations and on HPC nodes. It is Alpha software (PyPI classifier `Development Status :: 3 - Alpha`, Linux and macOS).
+**[nexus-lite](https://github.com/choilab-jefferson/nexus.lite)** (`v0.7.0`, MIT, [PyPI](https://pypi.org/project/nexus-lite/)) is a Python standard-library kernel (`dependencies = []`) that coordinates CLI agents as processes. It gives them a shared message bus made of plain files, wake-up signals, detached jobs with a step ledger, voting done by code, and a wiki. The agents it drives are the ones you already use: Antigravity (`agy`), OpenCode, Claude Code, local Ollama models, and our sandboxed single-agent CLI **[loom](/loom/)**. It is built for labs that run imaging workflows with **[qradiomics](/qradiomics/)** (`qr`) and **[medimage](/medimage/)** in notebooks, on workstations and on HPC nodes. It is Alpha software (PyPI classifier `Development Status :: 3 - Alpha`, Linux and macOS).
 
 - **Repository:** [github.com/choilab-jefferson/nexus.lite](https://github.com/choilab-jefferson/nexus.lite) · **Install:** `pip install -U nexus-lite` (or `"nexus-lite[demos]"`) · **Short alias:** `nxl` · **DOI:** [10.5281/zenodo.24735437](https://doi.org/10.5281/zenodo.24735437)
 - **File-bus spec:** [`docs/specs/file-bus.md`](https://github.com/choilab-jefferson/nexus.lite/blob/main/docs/specs/file-bus.md) · **Skills:** [`skills/`](https://github.com/choilab-jefferson/nexus.lite/tree/main/skills)
@@ -183,8 +183,18 @@ loom's `--workspace`, `--read-glob` and `--write-glob` confine its file tools. T
 ## Details
 
 - **[Team roles, loom workers on the bus and a `qr` extraction sketch](/nexus-lite/multi-agent-team-and-imaging/):** the lead, planner, builder and runner protocol, a persistent `loom serve` worker, and an illustrative plan for fanning out `qr extract` with detached jobs.
-- **[Demos, the loom IBSI benchmark and the seven Colab notebooks](/nexus-lite/demos-and-colab/):** recorded imaging demos, the benchmark caveats, local LLM swarms and zero-preinstall remote compute.
+- **[Demos, the loom IBSI benchmark and the eight Colab notebooks](/nexus-lite/demos-and-colab/):** recorded imaging demos, the benchmark caveats, local LLM swarms and zero-preinstall remote compute.
 - **[nexus-lite and loom in context](/nexus-lite/in-context/):** a sourced comparison with similar projects, and what nexus-lite does not do.
+
+## What's new in v0.7.0
+
+`v0.7.0` adds a [herdr](https://github.com/herdrdev/herdr) team notebook and removes three unused features.
+
+- **Agent team notebook:** [`herdr_agent_team_colab.ipynb`](https://colab.research.google.com/github/choilab-jefferson/nexus.lite/blob/main/notebooks/herdr_agent_team_colab.ipynb) runs two Antigravity CLI agents in herdr panes that talk only over the file bus, with a loom worker on the same bus.
+- **Wake-up bridge:** `examples/herdr_bus_bridge.py` wakes an idle herdr agent that has unread messages. The [workspace post](/posts/2026-12-20-herdr-lite-loom-agent-workspace/) walks through the setup.
+- **Removed:** the lead protocol (`nexus_lite.loom_lead` and the `nexus-lite loom workers|send|inject|steer|followup|wait|collect` commands), the optional MLflow adapter (`nexus_lite.tracking` and the `mlflow` extra), and `run_multi_tier_swarm`. The loom adapter, `loom serve` on the file bus and `nexus-lite loom install` stay.
+
+See the [CHANGELOG](https://github.com/choilab-jefferson/nexus.lite/blob/main/CHANGELOG.md) for the full list.
 
 ## What's new in v0.6.0
 
@@ -202,7 +212,7 @@ See the [CHANGELOG](https://github.com/choilab-jefferson/nexus.lite/blob/main/CH
 
 `v0.5.4` adds a lead protocol for `loom serve` workers, batch runs, USD budgets and OS-level sandboxing, and makes loom `v0.6.2` the default binary.
 
-- **Lead protocol for loom workers:** `nexus-lite loom workers start|ls|stop` and `loom send|steer|followup|inject|wait|collect` drive `loom serve` workers over the file bus with no daemon. Per-class caps, USD limits, retries and sealed egress live in `loom-policy.json`.
+- **Lead protocol for loom workers (removed in `v0.7.0`):** `nexus-lite loom workers start|ls|stop` and `loom send|steer|followup|inject|wait|collect` drive `loom serve` workers over the file bus with no daemon. Per-class caps, USD limits, retries and sealed egress live in `loom-policy.json`.
 - **`nexus-lite batch run|status|collect`:** runs a JSONL task set N-wide as detached jobs, each with a ledger step and a validated `result.json` sentinel, so a rerun only runs the missing tasks.
 - **`nexus-lite usage prices|record|summary|budget`:** a user-editable USD price table, usage rollups per agent, run, day and model, and `usage budget` checks that can feed `--max-total-tokens`.
 - **`nexus-lite sandbox run`:** bubblewrap (Linux) or `sandbox-exec` (macOS) confinement with the network cut and secret directories hidden by default; a missing backend exits 78 and never runs the command unsandboxed.
@@ -252,13 +262,13 @@ See the [CHANGELOG](https://github.com/choilab-jefferson/nexus.lite/blob/main/CH
 
 **Breaking changes.** `nexus_lite.ptyd`, the `nexus_lite.stm` shim, the deprecated `nexus_lite.core` re-exports and the `viz`, `loom_multi_agent`, `loom_multi_task` and `loom_radiomics_tasks` shims are gone; `run_swarm(live_viz=)`, `NEXUS_ARTIFACT_DIR`, `NEXUS_ALLOW_NESTED_MININEXUS`, `meta.sender_verified` and `agent run --env` / `pass_env=` are removed. `agent run` children now inherit the parent environment (plus `NEXUS_AGENT` and `NEXUS_LITE_DIR`), so start an agent under `env -i ...` if it must not see the parent's variables. See the [CHANGELOG](https://github.com/choilab-jefferson/nexus.lite/blob/main/CHANGELOG.md) for the full list.
 
-**Companion version.** `nexus-lite v0.6.0` still installs **[loom](/loom/) `v0.6.2`** by default with `nexus-lite loom install` (since `v0.5.4`; it was `0.5.0` before), checksum-verified. To use the latest loom `v0.7.0`, run `nexus-lite loom install --version 0.7.0` or download the prebuilt binary. The lead-protocol `steer`/`followup` verbs need loom `v0.6.1` or newer; loop mode needs `v0.4.0` or newer.
+**Companion version.** `nexus-lite v0.7.0` still installs **[loom](/loom/) `v0.6.2`** by default with `nexus-lite loom install` (since `v0.5.4`; it was `0.5.0` before), checksum-verified. To use the latest loom `v0.7.0`, run `nexus-lite loom install --version 0.7.0` or download the prebuilt binary. Loop mode needs `v0.4.0` or newer.
 
 ## Citing
 
 If you use `nexus-lite` in research or reproducible workflows, please cite the software ([`CITATION.cff`](https://github.com/choilab-jefferson/nexus.lite/blob/main/CITATION.cff)):
 
-- Choi W. *nexus-lite: Zero-Server Colab-Ready Multi-Agent Orchestration Primitives* (v0.6.0, 2026). [doi:10.5281/zenodo.24735437](https://doi.org/10.5281/zenodo.24735437) · [github.com/choilab-jefferson/nexus.lite](https://github.com/choilab-jefferson/nexus.lite)
+- Choi W. *nexus-lite: Zero-Server Colab-Ready Multi-Agent Orchestration Primitives* (v0.7.0, 2026). [doi:10.5281/zenodo.24735437](https://doi.org/10.5281/zenodo.24735437) · [github.com/choilab-jefferson/nexus.lite](https://github.com/choilab-jefferson/nexus.lite)
 
 ---
 

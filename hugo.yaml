@@ -69,6 +69,8 @@ params:
     Links:
       - name: "Ecosystem overview"
         url: "/ecosystem/"
+      - name: "Courses"
+        url: "/courses/"
       - name: "About the lab"
         url: "/about/"
       - name: "People"

@@ -12,7 +12,7 @@ description: "> ⚠️ This project is no longer maintained. It has been superse
 
 A basic framework for pulmonary nodule detection and characterization in CT [https://github.com/taznux/lung-image-analysis](https://github.com/taznux/lung-image-analysis)
 
-Tested on LIDC-IDRI dataset ([https://wiki.cancerimagingarchive.net/display/Public/LIDC-IDRI](https://wiki.cancerimagingarchive.net/display/Public/LIDC-IDRI))
+Tested on LIDC-IDRI dataset ([https://www.cancerimagingarchive.net/collection/lidc-idri/](https://www.cancerimagingarchive.net/collection/lidc-idri/))
 
 - LIDC XML parsing
 - Simple lung segmentation, nodule detection, and feature extraction algorithms

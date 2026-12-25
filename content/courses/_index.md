@@ -10,7 +10,7 @@ tags:
   - "Google Colab"
 description: "8 open Computer Science courses (66 single-topic Google Colab notebooks) organized into natural Modules and Chapters."
 schema: "course"
-math: true
+hideChildList: true
 ---
 
 This collection brings together **8 open Computer Science courses (66 focused single-topic Google Colab labs + web Lecture Notes)** authored by **Wookjin Choi, Ph.D.** Every course is organized into **natural Modules → Chapters** inside the **[`choilab-jefferson/courses`](https://github.com/choilab-jefferson/courses)** meta-repository, following the same notebook-first philosophy as **[medimage](/medimage/)**.

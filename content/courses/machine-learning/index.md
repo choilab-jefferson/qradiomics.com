@@ -44,7 +44,7 @@ math: true
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter03_Cross_Validation_and_Grid_Search.ipynb" target="_blank" rel="noopener">
       <span class="mi-chapter-num">Module 1 · 3</span>
       <span class="mi-chapter-title">CV &amp; Grid Search</span>
-      <span class="mi-chapter-hook">`StratifiedKFold`, leak-free `Pipeline`, `GridSearchCV`</span>
+      <span class="mi-chapter-hook"><code>StratifiedKFold</code>, leak-free <code>Pipeline</code>, <code>GridSearchCV</code></span>
       <span class="mi-chapter-cta">Open in Colab</span>
     </a>
     <a class="mi-chapter" href="https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter04_Evaluation_Metrics.ipynb" target="_blank" rel="noopener">
