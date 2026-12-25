@@ -34,7 +34,7 @@ public releases: **[herdr](https://github.com/herdrdev/herdr) 0.9.5**,
 **[nexus-lite](/nexus-lite/) v0.7.0** and **[loom](/loom/) v0.7.0**.
 
 In short: herdr is the screen a person watches, nexus-lite is the mailbox and the record between agents, and loom is the
-autonomous agent that works without a screen, on a local model or a hosted model API.
+autonomous agent that works without a screen, with any model: local or API.
 
 To try it without installing anything, open the notebook in Colab. It runs two Antigravity CLI agents as a small
 builder/reviewer team in herdr panes:
@@ -62,8 +62,8 @@ more agents, or runs with nobody watching:
   finds it when it starts. If a command run by `nexus-lite agent run` is killed in the middle of a task, the next run
   gets the same message again.
 - **A shared folder is enough.** A container, a virtual machine or a Colab notebook joins the same bus without a server.
-- **Agents can run on their own.** A loom worker needs no terminal. It takes work from the bus, uses a local model
-  through Ollama or a hosted API (Anthropic, OpenAI, Gemini), stops at its limits and sends back a result.
+- **Agents can run on their own.** A loom worker needs no terminal. It takes work from the bus, runs on a model API or a
+  local model, stops at its limits and sends back a result.
 
 Research workflows add their own questions: whether a long run can be resumed, who checked the result, and where the
 data went.
@@ -254,17 +254,14 @@ with LoomAdapter().serve("/abs/path/to/bus", "worker1", provider="ollama", max_t
 
 The worker reads its inbox, runs one turn within its budgets, answers with a `loom.result` and leaves a trace.
 
-The model is your choice per worker. The commands above use Ollama; `--provider anthropic`, `openai` or `gemini` with the
-matching API key uses a hosted model instead, and nothing else in the setup changes. The `openai` provider also works
-with any OpenAI-compatible server, such as your own vLLM. One team can mix them, for example a
-local model for many small tasks and a hosted one for the review. `--fallback-model PROVIDER:MODEL` names a model to
-switch to when the first provider is down. For sensitive data, run Ollama on the same machine and add `--phi`: loom
-then refuses any non-local provider.
+loom works with model APIs and local models alike: Anthropic, OpenAI, Gemini, Google Agent Platform, any
+OpenAI-compatible server, and Ollama. Change `--provider` and the rest of the setup stays the same, so one team can mix
+them. For sensitive data, `--phi` allows local models only.
 
 Start a second worker under another name and the two can share the work, for example one fixes and one reviews. loom
 does not decide who does what: each worker handles its own messages, and a short script of yours passes the result of
-one to the other. Judge the outcome with a real check such as a test run, not with the model's own report. A small
-local model will not solve every task.
+one to the other. Judge the outcome with a real check such as a test run, not with the model's own report. No model
+solves every task.
 
 A person can still join in. Interactive agents in herdr panes and loom workers use the same bus, so an agent you are
 watching can hand a task to a worker and read its answer later.
@@ -287,7 +284,7 @@ cd /content/agent-team && ~/.local/bin/herdr
 ## What runs where
 
 - **herdr** is for the agents a person watches: builder, reviewer, anything that may ask for approval.
-- **loom** is for the agents nobody watches: headless workers on local or hosted models, as many as the machine allows.
+- **loom** is for the agents nobody watches: headless workers on any API or local model, as many as the machine allows.
 - **nexus-lite** carries the messages between all of them and keeps the record. The bridge turns a waiting message into a
   nudge for an idle agent.
 
