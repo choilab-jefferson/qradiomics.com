@@ -1,5 +1,5 @@
 ---
-title: "nexus-lite Demos, the loom IBSI Benchmark and the Seven Colab Notebooks"
+title: "nexus-lite Demos, the loom IBSI Benchmark and the Eight Colab Notebooks"
 date: "2026-11-28T08:15:00.000-05:00"
 lastmod: "2026-12-24T21:00:00.000-05:00"
 categories:
@@ -16,7 +16,7 @@ tags:
   - "medimage"
   - "Radiomics"
   - "Reproducibility"
-description: "Four recorded qradiomics and medimage demos, the loom IBSI benchmark, and seven nexus-lite Google Colab notebooks with local Ollama swarms."
+description: "Four recorded qradiomics and medimage demos, the loom IBSI benchmark, and eight nexus-lite Google Colab notebooks with local Ollama swarms."
 aliases:
   - /posts/2026-11-28-nexus-lite-demos-and-colab/
 ---

@@ -49,20 +49,34 @@ builder/reviewer team in herdr panes:
 The **policy** (who works on what, who reviews whom, when to stop) sits above all three, and it is yours to write. We
 keep it out of the tools on purpose: the same primitives serve a two-agent review loop and a large unattended sweep.
 
-## Not only for code
+## More than a coding setup
 
-Nothing in the three layers is specific to software development. A bus message is text plus pointers to files, a loom
-task is a prompt with a budget and an allowed command list, and a herdr pane holds any terminal agent. The setup below
-uses a code review because it is short to show. The same roles carry over to other work:
+The walkthrough below uses a code review because it is short to show. nexus-lite and loom were built for research
+workflows, where the harder questions are whether a long run can be resumed, who checked the result, and where the data
+went. These parts matter most there:
 
-| Work | Builder | Reviewer | Unattended loom workers |
-| :--- | :--- | :--- | :--- |
-| Software | Writes the patch | Reviews the diff | Run and fix tests |
-| Radiomics study | Writes the extraction and analysis plan | Checks cohort, parameters and data leakage | Run extraction case by case |
-| Literature review | Drafts the synthesis | Checks each claim against its source | Summarize one paper each |
-| Manuscript | Revises the text | Checks numbers against the result tables | Check references and formatting |
+| Research need | nexus-lite | loom |
+| :--- | :--- | :--- |
+| Long runs over many cases | Detached jobs, step ledgers and `batch run`, so a rerun does only the missing cases | Hard turn, token and time limits; `loom resume` continues an interrupted run |
+| Results that can be checked | Content-addressed artifacts with `verify` | A JSONL trace per run; `--output-schema` validates the final answer |
+| Agreement between reviewers | Ballots counted by code, not by a model | Can move one conversation to another provider as a context file |
+| Data that must stay local | With the PHI setting on, only local runners may be dispatched | `--phi` refuses any non-local model endpoint |
+| Compute somewhere else | Ships itself and a workload to Colab or a local sandbox | One static binary, no daemon |
 
-These are role sketches, not benchmarks. A person still approves the plan and reads the result.
+The agents do not have to be coding agents, or even language models: `nexus-lite agent run NAME -- COMMAND` turns any
+command into a bus member that answers messages.
+
+We already use the same kernel for imaging work. The [recorded demos](/nexus-lite/demos-and-colab/#what-exists-today)
+run agent teams on [qradiomics](/qradiomics/) and [medimage](/medimage/) tasks:
+
+- **Survival model audit:** a driver, a navigator and a verifier check a Lung1 analysis. The audit contrasts a leaked
+  survival column (AUC 1.000) with leak-free cross-validation.
+- **DICOM de-identification:** a driver, a verifier and a refiner remove 24 planted PHI tag instances and confirm that
+  none remain.
+- **Multi-modality measurements:** three parallel workers handle CT body composition, MRI fat fraction and PET SUV.
+
+Those demos were recorded with an earlier nexus-lite release and without herdr. They show what the kernel coordinates;
+the sections below add the workspace around it.
 
 ## 1. Install
 
