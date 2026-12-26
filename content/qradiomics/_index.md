@@ -28,7 +28,7 @@ aliases:
 description: "QRadiomics (v0.9.11): open-source pure-Python CLI for reproducible IBSI-1 and IBSI-SUV v3.1 radiomics, DICOM conversion, Nextflow pipelines, and survival ML."
 schema: "software"
 doi: "https://doi.org/10.5281/zenodo.24734701"
-schemaFeatures: "DICOM and Enhanced PET conversion, pair manifests (qr select validate), self-contained pure-Python IBSI-1 (rtools) and IBSI-SUV v3.1 PET standardization with zero mandatory PyRadiomics/C++ dependencies, simultaneous IBSI-1 and legacy feature extraction with optional PyRadiomics/PySERA cross-comparison, deformable registration (SimpleITK, Plastimatch, Elastix), longitudinal contour QC, conformal cMCF 3D shape descriptors (AHSN, spic6, solid-core remodeling), packaged Nextflow and inline workflow orchestration, survival analysis and multi-model ML benchmarking"
+schemaFeatures: "DICOM and Enhanced PET conversion, pair manifests (qr select validate), self-contained pure-Python IBSI-1 (rtools) and IBSI-SUV v3.1 PET standardization with zero mandatory PyRadiomics/C++ dependencies, simultaneous IBSI-1 and legacy feature extraction with optional PyRadiomics/PySERA cross-comparison, deformable registration (SimpleITK, Plastimatch, Elastix), conformal cMCF 3D shape descriptors (AHSN, spic6, solid-core remodeling), packaged Nextflow and inline workflow orchestration, survival analysis and multi-model ML benchmarking"
 layout: "project"
 project:
   name: "qradiomics"
@@ -148,7 +148,7 @@ Key capabilities:
 - **Reproducible extraction:** IBSI-1 `270/270` phantom parity plus `97/97` C++-exact legacy features, and IBSI-SUV v3.1 PET normalization (`58/58` DROs, `16/16` ACRIN 6668 series).
 - **Reproduced papers:** 8 benchmarks (6 paper reproductions, 2 Aerts 2014 method re-implementations) run out of the box from shipped pipeline bundles.
 - **Shape biomarkers:** `qradiomics.shape` with `AHSN` descriptors and cMCF `spic6` spiculation features.
-- **Data handling:** TCIA download, DICOM and RTSTRUCT conversion, pair manifests, deformable registration and longitudinal contour QC.
+- **Data handling:** TCIA download, DICOM and RTSTRUCT conversion, pair manifests and deformable registration.
 - **Modeling:** Cox PH and survival analysis, classification, and an ML benchmark suite.
 
 ## IBSI compliance in short

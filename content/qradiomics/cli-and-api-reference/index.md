@@ -46,7 +46,6 @@ The AHSN shape descriptor pipeline (CMPB 2014) and the spiculation quantificatio
 | `qr preprocess` | image | bbox crop + isotropic resample per (image, mask) row |
 | `qr register` | image | Rigid / affine / deformable registration (`--backend {sitk,plastimatch,elastix}`, `--stages`) and Scenario C mask transfer |
 | `qr hu-correct` | image | Histogram-match CBCT to a reference CT |
-| `qr longitudinal` | image/QC | Longitudinal RTSTRUCT session pairing, contour trajectory, outlier flags, validity checks, surface displacement & noise (`{sessions,trajectory,flags,validity,surface,noise,run}`) |
 | `qr select validate` | data | Validate 13-col `.parquet`/`.csv` image-label pair manifest (`--check-paths`) |
 | `qr extract` | features | Multi-engine feature extraction → `features.csv` (pure-Python `rtools` IBSI-1 + legacy default everywhere since `v0.9.9`; `--case` fan-out; `--engine pyradiomics`/`pysera` opt-in comparison) |
 | `qr shape extract` | features | AHSN + spiculation (`v0.9.8+` cMCF defaults) + 3D solid-core remodeling & contour-set descriptors |
@@ -197,7 +196,7 @@ qradiomics/
 ├── cli/                     # Click CLI (qr / qradiomics / qrdx)
 │   ├── main.py
 │   ├── config_io.py
-│   ├── commands/            # extract, results, analyze, config_cmd, register, longitudinal, bench, ...
+│   ├── commands/            # extract, results, analyze, config_cmd, register, bench, ...
 │   └── pattern/             # list, match
 ├── pattern_loader.py        # YAML pattern templates → Pydantic models
 ├── extractor.py             # PyRadiomics / PySERA / rtools multi-engine wrapper
