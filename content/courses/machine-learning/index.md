@@ -1,7 +1,7 @@
 ---
 title: "Introduction to Machine Learning"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T15:30:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Introduction to Machine Learning**. scikit-learn, regression, CV, ROC-AUC, clustering, image features, regularization, and ensembles. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 643 (Spring 2021))*.
+**Introduction to Machine Learning**. scikit-learn, regression, CV, ROC-AUC, clustering, image features, regularization, and ensembles. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/intro-machine-learning](https://github.com/choilab-jefferson/intro-machine-learning)
 
@@ -112,11 +112,15 @@ Every estimator follows `.fit()`, `.predict()`, `.score()`. Hold out a stratifie
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter01_Scientific_Python_and_Sklearn.ipynb)
 
+**Go deeper:** [scikit-learn: Getting Started](https://scikit-learn.org/stable/getting_started.html) · [scikit-learn MOOC (Inria)](https://inria.github.io/scikit-learn-mooc/)
+
 #### Linear Regression
 
 OLS minimizes squared error $\sum(y\_i - \hat{y}\_i)^2$. RMSE reports error in target units; $R^2$ measures fraction of variance explained.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter02_Linear_Regression_and_Modeling.ipynb)
+
+**Go deeper:** [scikit-learn: Linear Models](https://scikit-learn.org/stable/modules/linear_model.html) · [MLU-Explain: Linear Regression](https://mlu-explain.github.io/linear-regression/)
 
 #### CV &amp; Grid Search
 
@@ -124,11 +128,15 @@ Put scalers inside `Pipeline` so preprocessing statistics fit strictly on traini
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter03_Cross_Validation_and_Grid_Search.ipynb)
 
+**Go deeper:** [scikit-learn: Cross-Validation](https://scikit-learn.org/stable/modules/cross_validation.html) · [scikit-learn: Common Pitfalls (data leakage)](https://scikit-learn.org/stable/common_pitfalls.html)
+
 #### Evaluation Metrics
 
 Accuracy misleads on imbalanced classes. Track Precision $= \frac{TP}{TP+FP}$, Recall $= \frac{TP}{TP+FN}$, F1, and threshold-free ROC-AUC.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter04_Evaluation_Metrics.ipynb)
+
+**Go deeper:** [scikit-learn: Metrics and Scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) · [Metrics Reloaded (biomedical image analysis)](https://metrics-reloaded.dkfz.de/) · [TRIPOD+AI reporting guideline](https://www.tripod-statement.org/)
 
 ### Module 2: Unsupervised &amp; Imaging Features
 
@@ -138,11 +146,15 @@ Pick $k$ by pairing the inertia elbow curve with silhouette score (higher means 
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter05_Cluster_Analysis.ipynb)
 
+**Go deeper:** [scikit-learn: Clustering](https://scikit-learn.org/stable/modules/clustering.html) · [Silhouette Analysis Example](https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_silhouette_analysis.html)
+
 #### Image Processing for ML
 
 Sliding small kernels across padded pixels extracts edges via gradient magnitude $\sqrt{G\_x^2 + G\_y^2}$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter06_Digital_Image_Processing_for_ML.ipynb)
+
+**Go deeper:** [scikit-image: Examples Gallery](https://scikit-image.org/docs/stable/auto_examples/index.html) · [IBSI: Image Biomarker Standardisation Initiative](https://theibsi.github.io/)
 
 ### Module 3: Regularization &amp; Ensembles
 
@@ -152,12 +164,23 @@ Ridge (L2) shrinks correlated weights smoothly; Lasso (L1) zeroes out irrelevant
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter07_Regularization_Ridge_Lasso.ipynb)
 
+**Go deeper:** [An Introduction to Statistical Learning (free PDF)](https://www.statlearning.com/) · [The Elements of Statistical Learning (free PDF)](https://hastie.su.domains/ElemStatLearn/)
+
 #### Trees &amp; Random Forests
 
 Single decision trees have high variance and overfit easily; Random Forests average decorrelated trees to boost generalization.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-machine-learning/blob/main/Chapter08_Decision_Trees_and_Random_Forests.ipynb)
 
+**Go deeper:** [scikit-learn: Ensembles](https://scikit-learn.org/stable/modules/ensemble.html) · [MLU-Explain: Random Forest](https://mlu-explain.github.io/random-forest/) · [XGBoost: Introduction to Boosted Trees](https://xgboost.readthedocs.io/en/stable/tutorials/model.html)
+
+
+## Further Study
+
+- [An Introduction to Statistical Learning](https://www.statlearning.com/): free textbook with Python and R labs
+- [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html): method descriptions with runnable examples
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course): short interactive modules
+- [Stanford CS229](https://cs229.stanford.edu/): mathematical treatment with lecture notes
 
 ## Running the Notebooks
 

@@ -1,7 +1,7 @@
 ---
 title: "Introduction to Deep Learning"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T15:30:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Introduction to Deep Learning**. NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, regularization, and Transformers, GPT &amp; LLMs. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 640 (Fall 2021))*.
+**Introduction to Deep Learning**. NumPy, PyTorch tensors, autograd, gradient descent, MLPs, CNNs, transfer learning, regularization, and Transformers, GPT &amp; LLMs. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/intro-deep-learning](https://github.com/choilab-jefferson/intro-deep-learning)
 
@@ -111,17 +111,23 @@ Replace Python element loops with BLAS-backed matrix operations (`X @ w`). Alway
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter01_NumPy_and_Matplotlib.ipynb)
 
+**Go deeper:** [NumPy: Absolute Basics for Beginners](https://numpy.org/doc/stable/user/absolute_beginners.html) · [NumPy: Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)
+
 #### PyTorch Tensors &amp; Autograd
 
 Setting `requires_grad=True` records operations so `.backward()` computes exact gradients via reverse-mode autodiff.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter02_Tensors_and_Autograd.ipynb)
 
+**Go deeper:** [PyTorch: Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) · [PyTorch: Autograd Mechanics](https://docs.pytorch.org/docs/stable/notes/autograd.html)
+
 #### Linear Regression &amp; GD
 
 Iteratively update $w \leftarrow w - \eta \cdot \nabla w$. Always plot loss curves to diagnose too-small or exploding learning rates $\eta$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter03_Linear_Regression_GD.ipynb)
+
+**Go deeper:** [Dive into Deep Learning: Optimization](https://d2l.ai/chapter_optimization/index.html) · [Why Momentum Really Works (Distill)](https://distill.pub/2017/momentum/)
 
 ### Module 2: Neural Network Architectures
 
@@ -131,11 +137,15 @@ Nonlinear hidden activations (`tanh`, `ReLU`) break linear separability limits s
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter04_MLP_and_Backpropagation.ipynb)
 
+**Go deeper:** [3Blue1Brown: Neural Networks](https://www.3blue1brown.com/topics/neural-networks) · [Karpathy: Neural Networks, Zero to Hero](https://karpathy.ai/zero-to-hero.html)
+
 #### CNNs &amp; Training Loop
 
 Always follow `zero_grad() → forward → loss → backward() → step()`. Forgetting `zero_grad()` accumulates stale gradients.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter05_CNN_Image_Classification.ipynb)
+
+**Go deeper:** [Stanford CS231n Notes: Convolutional Networks](https://cs231n.github.io/convolutional-networks/) · [Karpathy: A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/)
 
 ### Module 3: Modern Practices
 
@@ -145,11 +155,15 @@ Freeze pretrained backbone weights (`requires_grad=False`) when data is small an
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter06_Transfer_Learning.ipynb)
 
+**Go deeper:** [PyTorch: Transfer Learning Tutorial](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) · [MONAI Tutorials (medical imaging)](https://github.com/Project-MONAI/tutorials)
+
 #### Regularization &amp; Checkpointing
 
 Switch `model.eval()` before validation so BatchNorm uses running stats and Dropout disables. Reload safely with `weights_only=True`.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter07_Regularization_and_Checkpointing.ipynb)
+
+**Go deeper:** [Dropout (Srivastava et al., JMLR 2014)](https://jmlr.org/papers/v15/srivastava14a.html) · [PyTorch: Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html) · [PyTorch: Reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html)
 
 #### Transformers, GPT &amp; LLMs
 
@@ -162,6 +176,15 @@ Switch `model.eval()` before validation so BatchNorm uses running stats and Drop
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-deep-learning/blob/main/Chapter08_Transformers_GPT_and_LLMs.ipynb)
 
+**Go deeper:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) · [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/chapter1/1)
+
+
+## Further Study
+
+- [Dive into Deep Learning](https://d2l.ai/): free interactive textbook with runnable code
+- [Understanding Deep Learning (Prince)](https://udlbook.github.io/udlbook/): free PDF textbook with notebooks
+- [Practical Deep Learning for Coders](https://course.fast.ai/): hands-on course starting from working models
+- [Stanford CS231n](https://cs231n.stanford.edu/): deep learning for computer vision
 
 ## Running the Notebooks
 

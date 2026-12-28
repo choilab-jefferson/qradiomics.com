@@ -1,7 +1,7 @@
 ---
 title: "Bridging AI and Quantum Computing for Precision Radiotherapy"
 date: "2026-12-24T15:40:00.000-05:00"
-lastmod: "2026-12-24T17:30:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -87,5 +87,17 @@ Public lecture notes grounded in **Wookjin Choi, Ph.D.**'s lecture *Bridging AI 
     </a>
   </div>
 </div>
+
+## Further Study
+
+- [IBM Quantum Learning](https://quantum.cloud.ibm.com/learning/en): free courses from single qubits to variational algorithms
+- [PennyLane Codebook](https://pennylane.ai/codebook): interactive exercises on circuits and quantum machine learning
+- [Quantum Country](https://quantum.country/qcvc): illustrated essay on qubits, gates and measurement
+- [Lecture notes by John Preskill](https://www.preskill.caltech.edu/ph229/): graduate-level quantum computation
+- [Quantum Computing in the NISQ Era and Beyond](https://arxiv.org/abs/1801.00862): the paper that defined the NISQ era
+- [A Quantum Approximate Optimization Algorithm](https://arxiv.org/abs/1411.4028): the original QAOA paper
+- [VQE](https://arxiv.org/abs/1304.3061): the original variational eigensolver paper
+- [Ising Formulations of Many NP Problems](https://arxiv.org/abs/1302.5843): how to write combinatorial problems as QUBO or Ising models
+- [D-Wave Ocean Documentation](https://docs.dwavequantum.com/en/latest/): QUBO modeling and annealing tools
 
 - **Related lecture:** [AI in Radiation Oncology](/courses/ai-in-radiation-oncology/).

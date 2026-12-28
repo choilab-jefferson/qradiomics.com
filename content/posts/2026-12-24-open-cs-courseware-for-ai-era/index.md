@@ -1,7 +1,7 @@
 ---
 title: "Why We Open-Sourced Our CS and Medical AI Courseware for the AI Era"
 date: "2026-12-24T15:30:00.000-05:00"
-lastmod: "2026-12-24T17:25:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "news"
   - "open-source"
@@ -52,20 +52,20 @@ Each topic pairs two connected layers so learners grasp the structure first and 
 
 ## The 8 Core CS Courses (66 Labs)
 
-| Course | Structure | Historical Reference |
-|---|---|---|
-| [Introduction to Programming](/courses/programming/) | 4 modules / 8 labs | VSU CSCI 150 (Fall 2020) |
-| [Discrete Structures](/courses/discrete-structures/) | 4 modules / 9 labs | VSU CSCI 281 (Spring 2020, 2021) |
-| [Data Structures](/courses/data-structures/) | 3 modules / 8 labs | VSU CSCI 287 (Fall 2019, 2020) |
-| [Algorithms &amp; Advanced Data Structures](/courses/algorithms/) | 4 modules / 9 labs | VSU CSCI 392/592 (Fall 2019, Spring 2020, 2021) |
-| [Computer Networks](/courses/computer-networks/) | 4 modules / 8 labs | VSU CSCI 445/545 (Fall 2020) |
-| [Parallel &amp; Distributed Programming](/courses/parallel-programming/) | 3 modules / 8 labs | VSU CSCI 471 (Fall 2021) |
-| [Introduction to Machine Learning](/courses/machine-learning/) | 3 modules / 8 labs | VSU CSCI 643 (Spring 2021) |
-| [Introduction to Deep Learning](/courses/deep-learning/) | 3 modules / 8 labs (incl. Transformers, GPT &amp; LLMs) | VSU CSCI 640 (Fall 2021) |
+| Course | Structure |
+|---|---|
+| [Introduction to Programming](/courses/programming/) | 4 modules / 8 labs |
+| [Discrete Structures](/courses/discrete-structures/) | 4 modules / 9 labs |
+| [Data Structures](/courses/data-structures/) | 3 modules / 8 labs |
+| [Algorithms &amp; Advanced Data Structures](/courses/algorithms/) | 4 modules / 9 labs |
+| [Computer Networks](/courses/computer-networks/) | 4 modules / 8 labs |
+| [Parallel &amp; Distributed Programming](/courses/parallel-programming/) | 3 modules / 8 labs |
+| [Introduction to Machine Learning](/courses/machine-learning/) | 3 modules / 8 labs |
+| [Introduction to Deep Learning](/courses/deep-learning/) | 3 modules / 8 labs (incl. Transformers, GPT &amp; LLMs) |
 
 ## Beyond These 8 Courses: Other Essential CS Foundations
 
-The courses above reflect the classes I taught directly. Several other core CS subjects are just as important for medical AI research and working effectively with AI:
+Several other core CS subjects are just as important for medical AI research and working effectively with AI:
 
 | Core CS Subject | Why It Matters for Medical AI &amp; Working with AI |
 |---|---|

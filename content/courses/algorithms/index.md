@@ -1,7 +1,7 @@
 ---
 title: "Algorithms & Advanced Data Structures"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T15:30:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Algorithms &amp; Advanced Data Structures**. Generics, recursion, Big-O, sorting, hashing, BSTs, heaps, graphs, MST, greedy, D&C, and P vs NP. Organized into **4 modules (9 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 392 / 592 (Fall 2019, Spring 2020, Spring 2021))*.
+**Algorithms &amp; Advanced Data Structures**. Generics, recursion, Big-O, sorting, hashing, BSTs, heaps, graphs, MST, greedy, D&C, and P vs NP. Organized into **4 modules (9 focused single-topic Colab labs)** with matching theory notes below.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/algorithms](https://github.com/choilab-jefferson/algorithms)
 
@@ -125,11 +125,15 @@ ADTs separate interface from storage. Implementing `__iter__` and `__next__` int
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter01_Foundations_and_Generics.ipynb)
 
+**Go deeper:** [Python typing: Generics](https://docs.python.org/3/library/typing.html#generics) · [Iterator Types](https://docs.python.org/3/library/stdtypes.html#iterator-types)
+
 #### Recursion &amp; Big-O
 
 Caching subproblems turns naive $O(2^n)$ Fibonacci into $O(n)$. Asymptotic growth orders $O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2) < O(2^n)$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter02_Recursion_and_Complexity.ipynb)
+
+**Go deeper:** [Erickson, Algorithms (free textbook)](https://jeffe.cs.illinois.edu/teaching/algorithms/) · [functools.cache](https://docs.python.org/3/library/functools.html#functools.cache)
 
 ### Module 2: Linear &amp; Associative Structures
 
@@ -139,11 +143,15 @@ Use `collections.deque.popleft()` ($O(1)$) instead of `list.pop(0)` ($O(n)$) for
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter03_Linear_Data_Structures.ipynb)
 
+**Go deeper:** [MIT 6.006 Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/) · [VisuAlgo: Linked Lists](https://visualgo.net/en/list)
+
 #### Hash Tables, BST &amp; Heaps
 
 Hash tables stay $O(1)$ average when load factor $n/m$ is small. In-order BST walks emit sorted keys; `heapq` runs priority-queue ops in $O(\log n)$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter05_HashTables_BST_Heaps.ipynb)
+
+**Go deeper:** [Princeton Algorithms: Hash Tables](https://algs4.cs.princeton.edu/34hash/) · [Princeton Algorithms: Balanced Search Trees](https://algs4.cs.princeton.edu/33balanced/)
 
 ### Module 3: Sorting &amp; Design Paradigms
 
@@ -153,11 +161,15 @@ Binary search runs in $O(\log n)$ on sorted arrays. Merge Sort guarantees $O(n \
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter04_Searching_and_Sorting.ipynb)
 
+**Go deeper:** [VisuAlgo: Sorting](https://visualgo.net/en/sorting) · [Python Sorting Techniques](https://docs.python.org/3/howto/sorting.html) · [bisect module](https://docs.python.org/3/library/bisect.html)
+
 #### Greedy &amp; Divide and Conquer
 
 Greedy choices are optimal for Activity Selection but fail on coins `[1, 3, 4]` for target `6`. Divide &amp; Conquer solves Maximum Subarray in $O(n \log n)$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter08_Greedy_and_Divide_Conquer.ipynb)
+
+**Go deeper:** [MIT 6.046J Design and Analysis of Algorithms](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/) · [Erickson, Greedy Algorithms (PDF)](https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf)
 
 ### Module 4: Graphs &amp; Complexity Classes
 
@@ -167,11 +179,15 @@ BFS handles unweighted shortest paths; Dijkstra uses a min-heap for $O((V+E)\log
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter06_Graphs_and_Dijkstra.ipynb)
 
+**Go deeper:** [CP-Algorithms: Dijkstra](https://cp-algorithms.com/graph/dijkstra.html) · [VisuAlgo: Single-Source Shortest Paths](https://visualgo.net/en/sssp)
+
 #### Minimum Spanning Trees
 
 Sorting edges and merging distinct components via Union-Find (path compression + union by rank) finds an MST in $O(E \log E)$ time.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter07_Minimum_Spanning_Tree.ipynb)
+
+**Go deeper:** [CP-Algorithms: Disjoint Set Union](https://cp-algorithms.com/data_structures/disjoint_set_union.html) · [VisuAlgo: Minimum Spanning Tree](https://visualgo.net/en/mst)
 
 #### Complexity Classes (P vs. NP)
 
@@ -179,6 +195,14 @@ Problems in P are solvable in polynomial time; NP solutions are verifiable in po
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/algorithms/blob/main/Chapter09_Complexity_Classes.ipynb)
 
+**Go deeper:** [Clay Mathematics Institute: P vs NP](https://www.claymath.org/millennium/p-vs-np/) · [OR-Tools: Traveling Salesperson Problem](https://developers.google.com/optimization/routing/tsp)
+
+
+## Further Study
+
+- [MIT 6.006 Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/): full lecture videos, notes and problem sets
+- [Algorithms (Jeff Erickson)](https://jeffe.cs.illinois.edu/teaching/algorithms/): free textbook, including dynamic programming and NP-hardness
+- [CP-Algorithms](https://cp-algorithms.com/): implementation-level articles with proofs of correctness
 
 ## Running the Notebooks
 

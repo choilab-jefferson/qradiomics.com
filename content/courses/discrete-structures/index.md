@@ -1,7 +1,7 @@
 ---
 title: "Discrete Structures"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T15:30:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Discrete Structures**. Logic, proofs, sets, number theory, induction, recursion, regex, relations, FSMs, and combinatorics. Organized into **4 modules (9 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 281 (Spring 2020, Spring 2021))*.
+**Discrete Structures**. Logic, proofs, sets, number theory, induction, recursion, regex, relations, FSMs, and combinatorics. Organized into **4 modules (9 focused single-topic Colab labs)** with matching theory notes below.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/discrete-structures](https://github.com/choilab-jefferson/discrete-structures)
 
@@ -125,17 +125,23 @@ Python comprehensions mirror mathematical set-builder notation, and tuple update
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter01_Python_Basics.ipynb)
 
+**Go deeper:** [Python Tutorial: List Comprehensions](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions) · [itertools](https://docs.python.org/3/library/itertools.html)
+
 #### Logic &amp; Proofs
 
 Implication $p \to q$ equals $\neg p \lor q$ and matches its contrapositive $\neg q \to \neg p$ (not its converse $q \to p$). Universal ($\forall$) maps to `all(...)`; existential ($\exists$) maps to `any(...)`.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter02_Logic_and_Proofs.ipynb)
 
+**Go deeper:** [Levin, Discrete Mathematics (open textbook)](https://discrete.openmathbooks.org/) · [Book of Proof (Hammack, free PDF)](https://richardhammack.github.io/BookOfProof/)
+
 #### Set Theory
 
 Set operations map directly to Python operators (`|`, `&`, `-`, `^`). A finite set of size $n$ has power set cardinality $|\mathcal{P}(S)| = 2^n$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter03_Set_Theory.ipynb)
+
+**Go deeper:** [Python set types](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset) · [Stanford Encyclopedia: Set Theory](https://plato.stanford.edu/entries/set-theory/)
 
 ### Module 2: Number Theory &amp; Counting
 
@@ -145,11 +151,15 @@ The Euclidean algorithm computes $\gcd(a,b)$ in $O(\log(\min(a,b)))$ steps. Exte
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter04_Number_Theory.ipynb)
 
+**Go deeper:** [CP-Algorithms: Extended Euclid](https://cp-algorithms.com/algebra/extended-euclid-algorithm.html) · [CP-Algorithms: Modular Inverse](https://cp-algorithms.com/algebra/module-inverse.html) · [RFC 8017: RSA](https://www.rfc-editor.org/rfc/rfc8017.html)
+
 #### Combinatorics &amp; Probability
 
 Permutations count ordered picks $P(n,k) = \frac{n!}{(n-k)!}$; combinations count unordered subsets $\binom{n}{k} = \frac{n!}{k!(n-k)!}$. Inclusion–Exclusion satisfies $|A \cup B| = |A| + |B| - |A \cap B|$. By $k = 23$, shared-birthday probability exceeds 50%.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter09_Combinatorics_and_Probability.ipynb)
+
+**Go deeper:** [MIT 18.05 Introduction to Probability and Statistics](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/) · [Seeing Theory (interactive)](https://seeing-theory.brown.edu/)
 
 ### Module 3: Induction &amp; Recursion
 
@@ -159,6 +169,8 @@ Weak induction steps from $P(k)$ to $P(k+1)$; strong induction assumes all prior
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter05_Induction_and_Recursion.ipynb)
 
+**Go deeper:** [MIT 6.042J Mathematics for Computer Science](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/) · [CP-Algorithms: Binary Exponentiation](https://cp-algorithms.com/algebra/binary-exp.html)
+
 ### Module 4: Formal Languages, Relations &amp; Automata
 
 #### Regular Expressions
@@ -167,11 +179,15 @@ Regular expressions describe regular languages with character classes (`[a-e]`, 
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter06_Regular_Expressions.ipynb)
 
+**Go deeper:** [Python Regex HOWTO](https://docs.python.org/3/howto/regex.html) · [regex101 (interactive tester)](https://regex101.com/)
+
 #### Relations &amp; Directed Graphs
 
 Binary relations $R \subseteq A \times A$ map to boolean matrices or directed graphs. Warshall's algorithm computes transitive closure $R^+$ in $O(n^3)$ time; setting the diagonal to 1 gives $R^*$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter07_Relations_and_Directed_Graphs.ipynb)
+
+**Go deeper:** [CP-Algorithms: Floyd–Warshall](https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html) · [NetworkX Tutorial](https://networkx.org/documentation/stable/tutorial.html)
 
 #### Finite State Machines (DFA)
 
@@ -179,6 +195,14 @@ A DFA is $(Q, \Sigma, \delta, q_0, F)$ with one transition per symbol per state.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/discrete-structures/blob/main/Chapter08_Finite_State_Machines.ipynb)
 
+**Go deeper:** [MIT 18.404J Theory of Computation (Sipser)](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/) · [Russ Cox: Regular Expression Matching Can Be Simple and Fast](https://swtch.com/~rsc/regexp/regexp1.html)
+
+
+## Further Study
+
+- [MIT 6.042J Mathematics for Computer Science](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/): lectures, notes and problem sets with full proofs
+- [Discrete Mathematics: An Open Introduction](https://discrete.openmathbooks.org/): open textbook with interactive exercises
+- [MIT 18.404J Theory of Computation](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/): automata, computability and complexity beyond DFAs
 
 ## Running the Notebooks
 
