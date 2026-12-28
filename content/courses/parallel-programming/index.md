@@ -1,7 +1,7 @@
 ---
 title: "Parallel & Distributed Programming"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T15:30:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Parallel &amp; Distributed Programming**. Amdahl's Law, threads, locks, multiprocessing, asyncio, deadlocks, MapReduce, and pipelines. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 471 (Fall 2021))*.
+**Parallel &amp; Distributed Programming**. Amdahl's Law, threads, locks, multiprocessing, asyncio, deadlocks, MapReduce, and pipelines. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/parallel-programming](https://github.com/choilab-jefferson/parallel-programming)
 
@@ -110,11 +110,15 @@ Amdahl's Law states $S(N) = \frac{1}{(1-p) + p/N}$, so the serial fraction $1-p$
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter01_Concurrency_Foundations.ipynb)
 
+**Go deeper:** [LLNL: Introduction to Parallel Computing](https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial) · [Python: Concurrent Execution](https://docs.python.org/3/library/concurrency.html)
+
 #### Threading &amp; Locks
 
 Wrap shared read-modify-write state in `with lock:` to stop race conditions. Use `queue.Queue` to coordinate producers and consumers safely.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter02_Threading_and_Synchronization.ipynb)
+
+**Go deeper:** [threading module](https://docs.python.org/3/library/threading.html) · [OSTEP: Locks (PDF)](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf)
 
 #### Concurrent I/O &amp; Futures
 
@@ -122,11 +126,15 @@ Blocking I/O releases CPython's GIL, letting worker threads overlap waits and sc
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter03_Concurrent_IO_and_Futures.ipynb)
 
+**Go deeper:** [concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html) · [Python free-threading HOWTO](https://docs.python.org/3/howto/free-threading-python.html)
+
 #### Deadlocks &amp; Semaphores
 
 Acquiring locks in a global order (`min(id) → max(id)`) eliminates circular-wait deadlocks. `Semaphore(k)` caps concurrent resource access.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter06_Deadlocks_and_Semaphores.ipynb)
+
+**Go deeper:** [OSTEP: Common Concurrency Problems (PDF)](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) · [The Little Book of Semaphores (Downey)](https://greenteapress.com/wp/semaphores/)
 
 ### Module 2: Processes &amp; Pipelines
 
@@ -136,11 +144,15 @@ Separate processes run Python bytecode truly in parallel across CPU cores. Keep 
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter04_Multiprocessing_and_IPC.ipynb)
 
+**Go deeper:** [multiprocessing module](https://docs.python.org/3/library/multiprocessing.html) · [multiprocessing.shared_memory](https://docs.python.org/3/library/multiprocessing.shared_memory.html)
+
 #### Parallel Sort &amp; Pipelines
 
 Chunk sorting amortizes thread overhead; bounded queues (`maxsize`) apply backpressure so fast producers cannot exhaust memory.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter08_Parallel_Merge_Sort_and_Pipeline.ipynb)
+
+**Go deeper:** [joblib: Embarrassingly Parallel Loops](https://joblib.readthedocs.io/en/stable/user_guide/parallel.html) · [Dask Tutorial](https://tutorial.dask.org/)
 
 ### Module 3: Async &amp; Distributed Patterns
 
@@ -150,12 +162,22 @@ Single-threaded cooperative multitasking handles thousands of lightweight networ
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter05_Async_Programming.ipynb)
 
+**Go deeper:** [Python asyncio HOWTO: Conceptual Overview](https://docs.python.org/3/howto/asyncio.html) · [Developing with asyncio](https://docs.python.org/3/library/asyncio-dev.html)
+
 #### MapReduce Pattern
 
 Separating stateless `map` from grouped `reduce` makes batch analytics easy to distribute across threads, processes, or cluster nodes.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/parallel-programming/blob/main/Chapter07_MapReduce_Pattern.ipynb)
 
+**Go deeper:** [MapReduce (Dean &amp; Ghemawat, OSDI 2004)](https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/) · [Apache Spark: RDD Programming Guide](https://spark.apache.org/docs/latest/rdd-programming-guide.html) · [MIT 6.5840 Distributed Systems](https://pdos.csail.mit.edu/6.824/)
+
+
+## Further Study
+
+- [OSTEP: Operating Systems, Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/): free textbook with a full concurrency part
+- [LLNL HPC Tutorials](https://hpc.llnl.gov/documentation/tutorials): MPI, OpenMP and parallel computing guides
+- [MIT 6.5840 Distributed Systems](https://pdos.csail.mit.edu/6.824/): fault tolerance, replication and consensus labs
 
 ## Running the Notebooks
 

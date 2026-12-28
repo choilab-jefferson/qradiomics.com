@@ -1,7 +1,7 @@
 ---
 title: "Open Computer Science Courses"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-25T18:20:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -20,6 +20,7 @@ These courses provide a **conceptual map** rather than every low-level detail:
 - **Big-picture map over exhaustive detail:** Understand what core building blocks exist and how they fit together.
 - **Foundation for medical AI research:** Connect CS fundamentals directly to imaging and clinical workflows.
 - **Working effectively with AI:** Frame problems clearly, audit generated code, and verify research outputs.
+- **Links for the details:** Each topic has a "Go deeper" line, and each course a "Further Study" section, pointing to public textbooks, courses, documentation and standards.
 
 **License:** MIT (code) · CC BY 4.0 (text) · **Meta Repo:** [choilab-jefferson/courses](https://github.com/choilab-jefferson/courses)
 
@@ -150,19 +151,6 @@ These fundamentals are the everyday building blocks behind open-source scientifi
 | **Parallel &amp; Distributed Programming** | Multi-core data processing, background jobs, and [`nexus-lite`](/nexus-lite/) / [`loom`](/loom/) |
 | **Machine Learning** | Cross-validation, leakage prevention, and evaluation metrics in [`qradiomics`](/qradiomics/) |
 | **Deep Learning** | PyTorch models, CNNs, transfer learning, and reproducible checkpoints in [`medimage`](/medimage/) |
-
-## Curriculum Reference
-
-| Course | Historical VSU Reference | Structure |
-|---|---|---|
-| [Introduction to Programming](/courses/programming/) | VSU CSCI 150 (Fall 2020) | 4 modules / 8 labs |
-| [Discrete Structures](/courses/discrete-structures/) | VSU CSCI 281 (Spring 2020, Spring 2021) | 4 modules / 9 labs |
-| [Data Structures](/courses/data-structures/) | VSU CSCI 287 (Fall 2019, Fall 2020) | 3 modules / 8 labs |
-| [Algorithms &amp; Advanced Data Structures](/courses/algorithms/) | VSU CSCI 392 / 592 (Fall 2019, Spring 2020, Spring 2021) | 4 modules / 9 labs |
-| [Computer Networks](/courses/computer-networks/) | VSU CSCI 445 / 545 (Fall 2020) | 4 modules / 8 labs |
-| [Parallel &amp; Distributed Programming](/courses/parallel-programming/) | VSU CSCI 471 (Fall 2021) | 3 modules / 8 labs |
-| [Introduction to Machine Learning](/courses/machine-learning/) | VSU CSCI 643 (Spring 2021) | 3 modules / 8 labs |
-| [Introduction to Deep Learning](/courses/deep-learning/) | VSU CSCI 640 (Fall 2021) | 3 modules / 8 labs |
 
 ---
 

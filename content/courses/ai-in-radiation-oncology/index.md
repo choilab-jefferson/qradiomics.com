@@ -1,7 +1,7 @@
 ---
 title: "AI in Radiation Oncology"
 date: "2026-12-24T15:40:00.000-05:00"
-lastmod: "2026-12-24T17:25:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -123,6 +123,22 @@ Run all cells and adjust the sliders and dropdowns. All labs use synthetic data 
     </a>
   </div>
 </div>
+
+## Further Study
+
+- [AAPM TG-263](https://www.aapm.org/pubs/reports/RPT_263.pdf): standard structure, target and DVH nomenclature
+- [IBSI](https://theibsi.github.io/): feature definitions, phantoms and reference values for radiomics
+- [FDA: AI-enabled medical devices](https://www.fda.gov/medical-devices/digital-health-center-excellence/super-intelligence-enabled-medical-devices): authorized device list and change-control guidance (FDA now titles this page "Super Intelligence-Enabled Medical Devices")
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework): voluntary framework for managing AI risk, with a playbook
+- [CLAIM checklist (2024 update)](https://doi.org/10.1148/ryai.240300): reporting items for AI in medical imaging studies
+- [On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599): ECE and temperature scaling, as used in Lab 01
+- [Metrics Reloaded](https://metrics-reloaded.dkfz.de/): choosing segmentation and detection metrics, relevant to Lab 02
+- [U-Net](https://arxiv.org/abs/1505.04597): the original segmentation paper
+- [nnU-Net](https://github.com/MIC-DKFZ/nnUNet): self-configuring segmentation baseline
+- [TotalSegmentator](https://github.com/wasserth/TotalSegmentator): open CT and MR multi-organ segmentation
+- [RTOG 0617 primary report](https://pubmed.ncbi.nlm.nih.gov/25601342/): the dose-escalation trial discussed above
+- [NVIDIA FLARE](https://nvflare.readthedocs.io/): open framework for federated learning
+- [The Cancer Imaging Archive](https://www.cancerimagingarchive.net/): public imaging and RTSTRUCT datasets
 
 ## Connection to Our Open-Source Ecosystem
 

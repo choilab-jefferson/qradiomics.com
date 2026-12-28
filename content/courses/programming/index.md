@@ -1,7 +1,7 @@
 ---
 title: "Introduction to Programming"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T15:30:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Introduction to Programming**. Variables, conditionals, loops, functions, collections, file I/O, OOP, and plotting with Python. Organized into **4 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 150 (Fall 2020))*.
+**Introduction to Programming**. Variables, conditionals, loops, functions, collections, file I/O, OOP, and plotting with Python. Organized into **4 modules (8 focused single-topic Colab labs)** with matching theory notes below.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/intro-programming](https://github.com/choilab-jefferson/intro-programming)
 
@@ -117,17 +117,23 @@ Variables bind names to typed values. `/` always returns `float`, `//` does floo
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter01_Variables_and_Expressions.ipynb)
 
+**Go deeper:** [Python Tutorial: An Informal Introduction](https://docs.python.org/3/tutorial/introduction.html) · [Floating-Point Issues and Limitations](https://docs.python.org/3/tutorial/floatingpoint.html)
+
 #### Conditionals &amp; Boolean Logic
 
 Branches run top-to-bottom and execute only the first match. `not` binds tightest, then `and`, then `or`. Short-circuit evaluation safely guards divisions.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter02_Conditionals_and_Boolean_Logic.ipynb)
 
+**Go deeper:** [Python Tutorial: Control Flow](https://docs.python.org/3/tutorial/controlflow.html) · [Think Python (3rd ed., free online)](https://allendowney.github.io/ThinkPython/)
+
 #### Loops &amp; Iteration
 
 Use `for` for known sequences and `while` for condition-driven loops (like Collatz reaching 1). Initialize accumulators outside the loop and always advance loop variables.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter03_Loops_and_Iteration.ipynb)
+
+**Go deeper:** [CS50P Week 2: Loops](https://cs50.harvard.edu/python/weeks/2/) · [Python Tutor (step-by-step visualizer)](https://pythontutor.com/)
 
 ### Module 2: Functions &amp; Data Collections
 
@@ -137,11 +143,15 @@ Well-named functions isolate one calculation, take explicit arguments, and `retu
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter04_Functions_and_Decomposition.ipynb)
 
+**Go deeper:** [Python Tutorial: Defining Functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions) · [pytest: Get Started](https://docs.pytest.org/en/stable/getting-started.html)
+
 #### Lists, Strings &amp; Dictionaries
 
 `list` and `dict` are mutable; `str` and `tuple` are immutable. Slicing (`seq[::-1]`) reverses cleanly; `dict` gives fast key-to-value lookup.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter05_Lists_Strings_and_Dictionaries.ipynb)
+
+**Go deeper:** [Python Tutorial: Data Structures](https://docs.python.org/3/tutorial/datastructures.html) · [Automate the Boring Stuff (free online)](https://automatetheboringstuff.com/)
 
 ### Module 3: Files, Safety &amp; Objects
 
@@ -151,11 +161,15 @@ Always use `with open(...)` so file handles close automatically. Catch narrow ex
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter06_File_IO_and_Exceptions.ipynb)
 
+**Go deeper:** [Python Tutorial: Errors and Exceptions](https://docs.python.org/3/tutorial/errors.html) · [csv module](https://docs.python.org/3/library/csv.html) · [pathlib](https://docs.python.org/3/library/pathlib.html)
+
 #### Introduction to OOP
 
 Classes bundle state and behavior cleanly. Initialize per-instance lists via `list(grades)` to avoid shared mutable defaults.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter07_Intro_OOP.ipynb)
+
+**Go deeper:** [Python Tutorial: Classes](https://docs.python.org/3/tutorial/classes.html) · [CS50P Week 8: Object-Oriented Programming](https://cs50.harvard.edu/python/weeks/8/)
 
 ### Module 4: Visualization
 
@@ -165,6 +179,14 @@ Label axes, set clear `ylim` bounds, and keep one visual message per chart so tr
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/intro-programming/blob/main/Chapter08_Data_Plotting.ipynb)
 
+**Go deeper:** [Matplotlib Quick Start](https://matplotlib.org/stable/users/explain/quick_start.html) · [Fundamentals of Data Visualization (Wilke)](https://clauswilke.com/dataviz/)
+
+
+## Further Study
+
+- [Harvard CS50P](https://cs50.harvard.edu/python/): full introductory Python course with lectures and problem sets
+- [Think Python, 3rd ed.](https://allendowney.github.io/ThinkPython/): free textbook in notebook form
+- [Official Python Tutorial](https://docs.python.org/3/tutorial/index.html): the language reference point for every topic above
 
 ## Running the Notebooks
 

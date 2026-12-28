@@ -1,7 +1,7 @@
 ---
 title: "Data Structures"
 date: "2026-12-24T12:00:00.000-05:00"
-lastmod: "2026-12-24T15:30:00.000-05:00"
+lastmod: "2026-12-28T12:00:00.000-05:00"
 categories:
   - "open-source"
 tags:
@@ -13,7 +13,7 @@ schema: "course"
 math: true
 ---
 
-**Data Structures**. Dynamic arrays, linked lists, stacks, circular queues, sets/maps, trees, heaps, tries, and graphs. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below *(historical curriculum reference: VSU CSCI 287 (Fall 2019, Fall 2020))*.
+**Data Structures**. Dynamic arrays, linked lists, stacks, circular queues, sets/maps, trees, heaps, tries, and graphs. Organized into **3 modules (8 focused single-topic Colab labs)** with matching theory notes below.
 
 **License:** MIT (code) / CC BY 4.0 (text) · **Course Hub:** [All Courses](/courses/) · **Repo:** [choilab-jefferson/data-structures](https://github.com/choilab-jefferson/data-structures)
 
@@ -112,11 +112,15 @@ Arrays give $O(1)$ random access. Doubling capacity on overflow spreads copy cos
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter01_Arrays_and_Dynamic_Lists.ipynb)
 
+**Go deeper:** [Python Wiki: Time Complexity](https://wiki.python.org/moin/TimeComplexity) · [Open Data Structures (free textbook)](https://opendatastructures.org/)
+
 #### Doubly Linked Lists
 
 Storing both `head` and `tail` gives $O(1)$ insertion and deletion at either end without shifting, trading off cache locality and random indexing.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter02_Linked_Lists.ipynb)
+
+**Go deeper:** [VisuAlgo: Linked Lists](https://visualgo.net/en/list) · [collections.deque](https://docs.python.org/3/library/collections.html#collections.deque)
 
 #### Stacks &amp; Circular Queues
 
@@ -124,11 +128,15 @@ Stacks (LIFO) evaluate postfix expressions in one pass. Circular queues wrap `he
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter03_Stacks_and_Queues.ipynb)
 
+**Go deeper:** [Problem Solving with Algorithms and Data Structures using Python](https://runestone.academy/ns/books/published/pythonds3/index.html) · [queue module](https://docs.python.org/3/library/queue.html)
+
 #### Sets, Maps &amp; Frequency Tables
 
 Hash-backed `set`/`dict` provide average $O(1)$ lookup, turning quadratic searches like Two-Sum into single-pass $O(n)$ code.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter04_Sets_and_Maps.ipynb)
+
+**Go deeper:** [VisuAlgo: Hash Tables](https://visualgo.net/en/hashtable) · [collections.Counter](https://docs.python.org/3/library/collections.html#collections.Counter)
 
 ### Module 2: Trees &amp; Priority Structures
 
@@ -138,11 +146,15 @@ DFS covers pre-order, in-order, and post-order walks; BFS uses a FIFO queue for 
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter05_Trees_and_Traversals.ipynb)
 
+**Go deeper:** [VisuAlgo: Binary Search Trees and AVL](https://visualgo.net/en/bst) · [OpenDSA (interactive textbooks)](https://opendsa-server.cs.vt.edu/)
+
 #### Binary Heaps &amp; Heapsort
 
 Flat-array indexing maps `parent = (i-1)//2`, `left = 2i+1`, `right = 2i+2`. Both `push` and `pop` take $O(\log n)$.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter06_Heaps_and_Priority_Queues.ipynb)
+
+**Go deeper:** [VisuAlgo: Binary Heap](https://visualgo.net/en/heap) · [heapq module and theory](https://docs.python.org/3/library/heapq.html)
 
 ### Module 3: Prefix Trees &amp; Graphs
 
@@ -152,12 +164,22 @@ Each edge represents one character, so lookup and prefix checks run in $O(L)$ ti
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter07_Tries.ipynb)
 
+**Go deeper:** [Princeton Algorithms: Tries](https://algs4.cs.princeton.edu/52trie/) · [CP-Algorithms: Aho–Corasick](https://cp-algorithms.com/string/aho_corasick.html)
+
 #### Graph Representations
 
 Adjacency lists take $O(V+E)$ space (best for sparse graphs); adjacency matrices take $O(V^2)$ space with $O(1)$ edge existence checks.
 
 [Open in Google Colab](https://colab.research.google.com/github/choilab-jefferson/data-structures/blob/main/Chapter08_Graph_Representations.ipynb)
 
+**Go deeper:** [VisuAlgo: Graph Data Structures](https://visualgo.net/en/graphds) · [SciPy: Sparse Graph Routines](https://docs.scipy.org/doc/scipy/reference/sparse.csgraph.html)
+
+
+## Further Study
+
+- [Open Data Structures](https://opendatastructures.org/): free textbook with analysis and source code
+- [OpenDSA](https://opendsa-server.cs.vt.edu/): interactive textbook with visualizations and exercises
+- [VisuAlgo](https://visualgo.net/en): step-through animations of the structures above
 
 ## Running the Notebooks
 
