@@ -23,7 +23,7 @@
     <text x="74" y="172" fill="#60a5fa" font-size="12" font-weight="700" letter-spacing="1.2">TIER 1 · CONTOUR HYGIENE &amp; QC</text>
     <text x="74" y="202" fill="#eef0f2" font-size="21" font-weight="700">Audit &amp; Harmonize</text>
     <line x1="74" y1="220" x2="356" y2="220" stroke="#3a4149" stroke-width="1"/>
-    <text x="74" y="250" fill="#c9cdd3" font-size="13.5">• qr longitudinal contour QC</text>
+    <text x="74" y="250" fill="#c9cdd3" font-size="13.5">• Longitudinal contour QC (in development)</text>
     <text x="74" y="278" fill="#c9cdd3" font-size="13.5">• TG-263 RAG-LLM ROI naming</text>
     <text x="74" y="306" fill="#c9cdd3" font-size="13.5">• Multi-reader ICC stability gate</text>
     <text x="74" y="346" fill="#8b9198" font-size="12.5">Filters contour jitter before modeling</text>
